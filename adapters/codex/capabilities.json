@@ -1,0 +1,122 @@
+[
+  {
+    "name": "transition-gates",
+    "available": true,
+    "classification": "ENFORCED",
+    "boundary": "Node engine API on validated events only",
+    "evidence": "tests/engine/conformance.test.mjs",
+    "fallback": "Refuse invalid event"
+  },
+  {
+    "name": "live-revision",
+    "available": true,
+    "classification": "ENFORCED",
+    "boundary": "Single-root readiness and audit through engine",
+    "evidence": "tools/engine.mjs and conformance N16",
+    "fallback": "Recheck changed product"
+  },
+  {
+    "name": "native-delegation",
+    "available": true,
+    "classification": "PROCEDURAL",
+    "boundary": "Actual thread dispatch, ownership instructions share host",
+    "evidence": "Current host qualification required",
+    "fallback": "Report unavailable and require direct authorization to change dispatch mode"
+  },
+  {
+    "name": "fresh-review",
+    "available": true,
+    "classification": "PROCEDURAL",
+    "boundary": "New conversation via fork_turns none. Provenance cross-checked by Director. No identity attestation or separate OS principal",
+    "evidence": "Current host qualification required",
+    "fallback": "Require human verification"
+  },
+  {
+    "name": "rendered-review",
+    "available": true,
+    "classification": "PROCEDURAL",
+    "boundary": "Requires available screenshot tools and independent judgment in the active host.",
+    "evidence": "Current host qualification required",
+    "fallback": "Block required creative review"
+  },
+  {
+    "name": "node-write-probe",
+    "available": false,
+    "classification": "UNSUPPORTED",
+    "boundary": "No portable host write isolation qualification",
+    "evidence": "Current host qualification required",
+    "fallback": "Require independently demonstrated isolation"
+  },
+  {
+    "name": "host-confinement",
+    "available": false,
+    "classification": "UNSUPPORTED",
+    "boundary": "Tool labels and path checks do not mediate direct shell access.",
+    "evidence": "Current host qualification required",
+    "fallback": "Block workloads needing OS isolation"
+  },
+  {
+    "name": "network-confinement",
+    "available": false,
+    "classification": "UNSUPPORTED",
+    "boundary": "No blanket block for the host",
+    "evidence": "Independent host qualification required",
+    "fallback": "Block sensitive network workloads"
+  },
+  {
+    "name": "separate-sandbox",
+    "available": true,
+    "classification": "UNVERIFIED",
+    "boundary": "Advertised CLI option. No independent operating system test",
+    "evidence": "codex exec --help",
+    "fallback": "Require a demonstrated boundary or block"
+  },
+  {
+    "name": "stop-dispatch",
+    "available": true,
+    "classification": "ENFORCED",
+    "boundary": "STOP closes a ledger to new assignments",
+    "evidence": "tests/engine/conformance.test.mjs N20",
+    "fallback": "Operator handles running tasks"
+  },
+  {
+    "name": "thread-interruption",
+    "available": true,
+    "classification": "UNVERIFIED",
+    "boundary": "Native interrupt available. Process-tree termination not demonstrated",
+    "evidence": "Current host qualification required",
+    "fallback": "Stop further dispatch and require operator confirmation"
+  },
+  {
+    "name": "signed-approval",
+    "available": false,
+    "classification": "UNSUPPORTED",
+    "boundary": "File records do not authenticate an actor",
+    "evidence": "Current host qualification required",
+    "fallback": "Check human decision in authoritative conversation"
+  },
+  {
+    "name": "hard-token-cap",
+    "available": false,
+    "classification": "UNSUPPORTED",
+    "boundary": "No trusted agent token and expense meter in this workflow",
+    "evidence": "tools/support.mjs",
+    "fallback": "Refuse a required hard cap"
+  },
+  {
+    "name": "git-history",
+    "available": false,
+    "classification": "UNSUPPORTED",
+    "boundary": "Git history is outside the checker. Respect host trust restrictions.",
+    "evidence": "Current host qualification required",
+    "fallback": "Content fingerprints for approved fixtures only"
+  },
+  {
+    "name": "release",
+    "available": false,
+    "classification": "UNSUPPORTED",
+    "boundary": "No executor, transition refused within engine",
+    "evidence": "tests/engine/conformance.test.mjs N13",
+    "fallback": "Separate human operation outside this baseline"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "author": "",
+  "audience": "",
+  "goals": [],
+  "constraints": [],
+  "unresolved": [],
+  "directions": [
+    { "id": "A", "interaction": "", "informationArchitecture": "", "layout": "", "story": "" },
+    { "id": "B", "interaction": "", "informationArchitecture": "", "layout": "", "story": "" }
+  ],
+  "selected": "",
+  "selectionRationale": "",
+  "decisions": {
+    "design": { "choice": "", "rationale": "" },
+    "interaction": { "choice": "", "rationale": "" },
+    "architecture": { "choice": "", "rationale": "" }
+  },
+  "critique": { "reviewer": "", "source": "", "findings": [], "blocking": [], "distinctness": [] },
+  "acceptance": [],
+  "digest": "",
+  "approval": { "actor": "", "source": "", "digest": "" }
+}

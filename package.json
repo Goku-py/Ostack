@@ -1,0 +1,29 @@
+{
+  "name": "software-factory",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/engine/*.test.mjs tests/v02/*.test.mjs tests/v03/*.test.mjs tests/factory/*.test.mjs adapters/opencode/check.test.mjs delegation/*.test.mjs",
+    "check:codex": "node adapters/codex/check.mjs",
+    "check:opencode": "node adapters/opencode/check.mjs"
+  },
+  "files": [
+    "AGENTS.md",
+    "FACTORY.md",
+    "MCP.md",
+    "README.md",
+    ".opencode/",
+    "adapters/",
+    "core/",
+    "delegation/",
+    "docs/",
+    "runtime/",
+    "templates/",
+    "tests/",
+    "tools/",
+    "PUBLIC-MANIFEST.json",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "license": "MIT"
+}

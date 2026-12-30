@@ -1,0 +1,55 @@
+{
+  "approved": {
+    "director": "director-session",
+    "writeRoots": ["src"],
+    "tools": ["read", "edit", "test"],
+    "roleTools": {
+      "builder": ["read", "edit", "test"],
+      "verifier": ["read", "test"],
+      "gardener": ["read"]
+    },
+    "maxConcurrent": 2,
+    "maxDispatches": 3
+  },
+  "plan": {
+    "completed": [],
+    "tasks": [
+      {
+        "id": "ui",
+        "actor": "ui-session",
+        "role": "builder",
+        "specialty": "Frontend engineering",
+        "objective": "Implement the search interface",
+        "dependsOn": [],
+        "writePaths": ["src/ui"],
+        "tools": ["read", "edit", "test"],
+        "criteria": ["Keyboard search works and empty results are visible"],
+        "seconds": 600
+      },
+      {
+        "id": "api",
+        "actor": "api-session",
+        "role": "builder",
+        "specialty": "Service API",
+        "objective": "Implement the agreed search API",
+        "dependsOn": [],
+        "writePaths": ["src/api"],
+        "tools": ["read", "edit", "test"],
+        "criteria": ["Invalid queries return the documented error"],
+        "seconds": 600
+      },
+      {
+        "id": "review",
+        "actor": "review-session",
+        "role": "verifier",
+        "specialty": "Integration verification",
+        "objective": "Verify the integrated search candidate",
+        "dependsOn": ["ui", "api"],
+        "writePaths": [],
+        "tools": ["read", "test"],
+        "criteria": ["Exercise success, empty and invalid query cases"],
+        "seconds": 300
+      }
+    ]
+  }
+}
