@@ -28,4 +28,7 @@ available are eligible under the product's explicit availability semantics.
 Retain valid contextual and contradictory citations. Availability does not
 establish factual truth or support for a hypothesis.
 
-Review this guidance after a comparable incident or a contrary observation.
+Provenance — V0.8 Incident Atlas accepted missing deployment reference C1
+before the decision validation repair. See the [independent recheck](../../evidence/observations/v08-incident-recheck-6e98aad1-c73e-4a11-9048-1fe16716ab5c/report.md).
+Applies to evidence-linked decisions. Review after the next comparable
+incident or on 2027-01-30, whichever comes first.

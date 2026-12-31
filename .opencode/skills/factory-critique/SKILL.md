@@ -1,16 +1,16 @@
 ---
 name: factory-critique
-description: Software Factory wrapper for the canonical critique skill. Review actual rendered states at desktop, tablet and mobile and report concrete prioritized defects.
+description: Ostack wrapper for the canonical critique skill. Review actual rendered states at desktop, tablet and mobile and report concrete prioritized defects.
 ---
 # factory-critique
 
-Thin project-local wrapper. The canonical procedure is `core/skills/critique.md`; read and follow it. The Universal Core stays canonical; creative references under `core/creative/` are authoritative, and this file only adds Software Factory routing and review discipline.
+Thin project-local wrapper. The canonical procedure is `core/skills/critique.md`; read and follow it. The Universal Core stays canonical; creative references under `core/creative/` are authoritative, and this file only adds Ostack routing and review discipline.
 
 ## Load with this skill
 - `core/skills/critique.md` and `core/skills/design.md`
 - `core/skills/design-references.md` when research provenance is part of the visual brief
 - `core/creative/visual-review.md`, `core/creative/responsive-design.md`, `core/creative/interaction-design.md`, `core/creative/motion-design.md` as relevant
-- `docs/engineering-principles.md` for provenance (reference leads only; do not fetch or copy external assets or passages)
+- `docs/engineering-principles.md` for provenance (Taste Skill, Cook and Impeccable informed; do not fetch or copy external assets or passages)
 
 ## Creative review requirements
 - Inspect the actual rendered interface, not just source or descriptions. Review desktop, tablet and mobile views, meaningful states, keyboard order/focus and reduced-motion behavior.

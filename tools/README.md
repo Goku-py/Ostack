@@ -1,22 +1,20 @@
 # Factory record checker
 
-The run paths below are examples. Create the approved task, product and ledger first. They are not included in the package.
-
 Run from the workspace root with Node.js 24 or newer. Commands use project-relative paths and forward slashes. There is no installer. Do not execute a product merely to inspect records.
 
 ```powershell
 node --test tests/engine/*.test.mjs
-node tools/factory.mjs validate task .factory/runs/example/task.json
-node tools/factory.mjs revision pilots/example
-node tools/factory.mjs history .factory/runs/example/events.jsonl
-node tools/factory.mjs audit .factory/runs/example/events.jsonl pilots/example
+node tools/factory.mjs validate task evidence/A/task.json
+node tools/factory.mjs revision pilots/duration-cli
+node tools/factory.mjs history evidence/A/events.jsonl
+node tools/factory.mjs audit evidence/A/events.jsonl pilots/duration-cli
 ```
 
 Validation and history are narrower than an audit. A successful audit means the recorded status can be reconstructed and the hashes checked against disk. **Inspect the returned status.** A blocked run can have intact evidence. Auditing does not rerun a test or inspect a screenshot. Use the project verification harness and an independent reviewer for those decisions.
 
 ## Operating a new run
 
-Use a fresh directory under `.factory/runs/`. One Director owns its JSONL ledger. Reserve the product path under `pilots/` and finish accepting the task before editing it. Preserve the input task as `task.json` beside the ledger. A task may declare several paths for planning, but the live gate currently requires a single product root.
+Use a fresh directory under `.factory/runs/`. One Director owns its JSONL ledger. For the retained samples the equivalent path is `evidence/<pilot>/`. Reserve the product path under `pilots/` and finish accepting the task before editing it. Preserve the input task as `task.json` beside the ledger. A task may declare several paths for planning, but the live gate currently requires a single product root.
 
 The example below shows the Director's calls. Each step is separate in practice. Record authorization only when the actual human decision covers the exact task. An independent reviewer must receive the original requirements and inspect the same revision. Use a different evidence file for each attempt. Never reinterpret an earlier attempt as a passing result.
 

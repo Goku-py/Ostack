@@ -1,10 +1,10 @@
 ---
 name: factory-garden
-description: Software Factory wrapper for the canonical garden skill. Link observed evidence to causes and propose at most one validated prevention for human approval.
+description: Ostack wrapper for the canonical garden skill. Link observed evidence to causes and propose at most one validated prevention for human approval.
 ---
 # factory-garden
 
-Thin project-local wrapper. The canonical procedure is `core/skills/garden.md`; read and follow it. The Universal Core stays canonical and this file only adds Software Factory routing and priorities.
+Thin project-local wrapper. The canonical procedure is `core/skills/garden.md`; read and follow it. The Universal Core stays canonical and this file only adds Ostack routing and priorities.
 
 ## Load with this skill
 - `core/skills/garden.md`

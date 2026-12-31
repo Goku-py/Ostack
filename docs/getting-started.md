@@ -5,7 +5,7 @@
 3. Choose supervised execution for plan approval or bounded automatic execution for already approved low-risk work.
 4. Review the proposed scope when required. Inspect the final checks, independent findings and visual evidence before accepting the exact candidate.
 
-    Read <factory-location>/FACTORY.md and use the Software Factory.
+    Read <factory-location>/FACTORY.md and use the Ostack.
     Goal: <describe the outcome>
     Project: <local project path>
     Mode: supervised

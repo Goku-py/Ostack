@@ -1,17 +1,17 @@
 ---
 name: factory-design
-description: Software Factory wrapper for the canonical design skill. Define product-specific direction, concepts, states and rendered review criteria.
+description: Ostack wrapper for the canonical design skill. Define product-specific direction, concepts, states and rendered review criteria.
 ---
 # factory-design
 
-Thin project-local wrapper. The canonical procedure is `core/skills/design.md`; read and follow it. The Universal Core stays canonical; creative references under `core/creative/` are authoritative, and this file only adds Software Factory routing and review discipline.
+Thin project-local wrapper. The canonical procedure is `core/skills/design.md`; read and follow it. The Universal Core stays canonical; creative references under `core/creative/` are authoritative, and this file only adds Ostack routing and review discipline.
 
 ## Load with this skill
 - `core/skills/design.md`
 - `core/skills/design-references.md` through `factory-design-references` when useful for visual work; skip for routine backend work
 - `core/creative/art-direction.md`, `core/creative/design-systems.md`, `core/creative/interaction-design.md`, `core/creative/responsive-design.md`, `core/creative/motion-design.md`, `core/creative/visual-review.md` as relevant
 - `core/workflows/creative-development.md`
-- `docs/engineering-principles.md` for provenance (reference leads only; do not fetch or copy external assets or passages)
+- `docs/engineering-principles.md` for provenance (Taste Skill, Cook and Impeccable informed; do not fetch or copy external assets or passages)
 
 ## Creative workflow requirements
 - Record the audience, usage frequency, primary journeys and information priorities before choosing visuals.

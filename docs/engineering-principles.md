@@ -1,7 +1,7 @@
 # Reference provenance
 
-The engineering procedures use original wording informed by Lauren Tan’s [pstack](https://github.com/cursor/plugins/blob/main/pstack/README.md). See [third-party notices](../THIRD-PARTY-NOTICES.md) for its MIT notice.
+The engineering procedures use original wording informed by Lauren Tan's pstack. The [README](https://github.com/cursor/plugins/blob/main/pstack/README.md), [Poteto Mode guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/02-poteto-mode.md) and relevant skill source were inspected. The pstack license identifies MIT and Lauren Tan, 2026. No code or instructional passages were copied.
 
-The procedures cover investigation, boundaries, invariants, small changes and verification. They are described in the [architecture reference](../core/engineering/architecture.md) and [Director role](../core/roles/director.md).
+The adapted principles are investigation before implementation, clear boundaries, explicit invariants, small changes, observable verification and review of actual failures. Their use is described in the [architecture reference](../core/engineering/architecture.md) and [Director role](../core/roles/director.md).
 
-Taste Skill, Cook and Impeccable are reference leads only. Their licenses have not been verified. The distribution does not include their code, assets or passages. Review their terms before any reuse.
+Creative references included available README material from Taste Skill, Cook and Impeccable. The factory's [art direction procedure](../core/creative/art-direction.md) uses product-specific hierarchy, justified design choices and rendered critique. No source assets or passages were incorporated. Licenses for those references were not independently established here; consult the relevant license before reuse.

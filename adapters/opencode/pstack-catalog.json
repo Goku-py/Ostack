@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "project": "Cursor Pstack",
+    "version": "0.15.51",
+    "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/LICENSE",
+    "agentSources": [
+      "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/agents/poteto-agent.md",
+      "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/agents/comment-sicko.md"
+    ]
+  },
+  "activation": {
+    "conditional": "Select only on a matching observable task kind or flag.",
+    "manual": "Explicit request only; no implicit execution or new permissions.",
+    "unsupported": "Reference only; not executable or routable in this adapter."
+  },
+  "skills": [
+    {
+      "id": "setup-pstack",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/setup-pstack/SKILL.md",
+      "sourceRoles": "Lead / operator",
+      "purpose": "Detect available models and map reasoning levels to roles; write a persistent model rule.",
+      "adaptation": "Adapt as optional OpenCode setup. Inherit the configured model by default; only use known available alternatives.",
+      "activation": "manual",
+      "wrapper": "factory-pstack-discovery"
+    },
+    {
+      "id": "poteto-mode",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/poteto-mode/SKILL.md",
+      "sourceRoles": "Lead",
+      "purpose": "Select a playbook, apply relevant principles, give delegates the shared rules, route skills, verify.",
+      "adaptation": "Adapt into automatic Lead routing; no mandatory slash command or Cursor-only tools.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-orchestration"
+    },
+    {
+      "id": "poteto-help",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/poteto-help/SKILL.md",
+      "sourceRoles": "Lead",
+      "purpose": "Answer workflow questions using the guide and suggest a suitable prompt.",
+      "adaptation": "On demand; help should not start implementation.",
+      "activation": "manual",
+      "wrapper": "factory-pstack-discovery"
+    },
+    {
+      "id": "in-your-own-words",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/in-your-own-words/SKILL.md",
+      "sourceRoles": "Lead",
+      "purpose": "Restate the objective and the problem before starting.",
+      "adaptation": "Automatic for substantial tasks; record assumptions.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-discovery"
+    },
+    {
+      "id": "sharpen",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/sharpen/SKILL.md",
+      "sourceRoles": "Lead",
+      "purpose": "Improve the brief with expert methods, raw sources, experimental choices and external checks.",
+      "adaptation": "Use for vague complex tasks without silently widening scope.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-discovery"
+    },
+    {
+      "id": "reframe",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/reframe/SKILL.md",
+      "sourceRoles": "Research Engineer",
+      "purpose": "Disambiguate the problem, identify expert vocabulary and adjacent-field patterns, verify references.",
+      "adaptation": "Use for poorly defined products; hand back language and actionable implications.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-discovery"
+    },
+    {
+      "id": "how",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/how/SKILL.md",
+      "sourceRoles": "Research Engineer / Architect",
+      "purpose": "Trace code ownership, layers and runtime flow through read-only investigation.",
+      "adaptation": "Use for unfamiliar code and system boundaries.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-discovery"
+    },
+    {
+      "id": "why",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/why/SKILL.md",
+      "sourceRoles": "Research Engineer / Architect",
+      "purpose": "Recover decision rationale from commits, PRs and other records, distinguishing inference.",
+      "adaptation": "Use only on accessible records; respect Git trust restrictions.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-discovery"
+    },
+    {
+      "id": "recall",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/recall/SKILL.md",
+      "sourceRoles": "Lead / Research Engineer",
+      "purpose": "Reconstruct current state from relevant prior conversations, sources and live state.",
+      "adaptation": "Use for resumed work with authorized history; avoid stale claims.",
+      "activation": "manual",
+      "wrapper": "factory-pstack-discovery"
+    },
+    {
+      "id": "ketchup",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/ketchup/SKILL.md",
+      "sourceRoles": "Lead",
+      "purpose": "Summarize changes since the user last spoke, visuals and decisions requiring input.",
+      "adaptation": "On demand progress briefing.",
+      "activation": "manual",
+      "wrapper": "factory-pstack-discovery"
+    },
+    {
+      "id": "ketchup-video",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/ketchup-video/SKILL.md",
+      "sourceRoles": "Lead",
+      "purpose": "Convert that briefing into a short subtitled slide video.",
+      "adaptation": "Optional presentation format; skip if rendering unavailable.",
+      "activation": "manual",
+      "wrapper": "factory-pstack-discovery"
+    },
+    {
+      "id": "blast-radius",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/blast-radius/SKILL.md",
+      "sourceRoles": "Architect / Verifier",
+      "purpose": "Trace non-obvious downstream failures and run the critical safety assumption.",
+      "adaptation": "Use for cross-boundary changes and risky diffs.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-architecture"
+    },
+    {
+      "id": "architect",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/architect/SKILL.md",
+      "sourceRoles": "Architect",
+      "purpose": "Compare two shapes around types, call sites and ownership; escalate contested designs to arena.",
+      "adaptation": "Use when interfaces, state or architecture materially change.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-architecture"
+    },
+    {
+      "id": "arena",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/arena/SKILL.md",
+      "sourceRoles": "Lead / Design Engineer / Architect",
+      "purpose": "Produce competing isolated artifacts, independently judge using a rubric, synthesize and verify.",
+      "adaptation": "Use two or three directions for substantial creative/architectural work, sequential if native parallelism is unavailable.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-design"
+    },
+    {
+      "id": "swarm",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/swarm/SKILL.md",
+      "sourceRoles": "Lead",
+      "purpose": "Partition independent work or race candidates, isolate output, aggregate actual evidence.",
+      "adaptation": "Use only when useful; parent owns task map and dispatch.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-orchestration"
+    },
+    {
+      "id": "interrogate",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/interrogate/SKILL.md",
+      "sourceRoles": "Verifier",
+      "purpose": "Challenge a proposed design or diff, keeping reproducible evidence and rerunning findings.",
+      "adaptation": "Use adversarial testing for contested or risky work; fresh reviewer remains read-only.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-verification"
+    },
+    {
+      "id": "automate-me",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/automate-me/SKILL.md",
+      "sourceRoles": "Gardener",
+      "purpose": "Mine working preferences, cluster them, draft a personal workflow skill with feedback.",
+      "adaptation": "Explicit request; propose and review before changing shared rules.",
+      "activation": "manual",
+      "wrapper": "factory-pstack-learning"
+    },
+    {
+      "id": "make-bot-ui",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/make-bot-ui/SKILL.md",
+      "sourceRoles": "Builder",
+      "purpose": "Wire a UI to wake a Grok bot through a server-side webhook, keep keys off the browser, optionally use Tailscale.",
+      "adaptation": "Reference only for an actual bot UI task; vendor integrations must be authorized and supported.",
+      "activation": "unsupported",
+      "wrapper": null
+    },
+    {
+      "id": "reflect",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/reflect/SKILL.md",
+      "sourceRoles": "Gardener",
+      "purpose": "Extract lasting lessons from the session, deduplicate against current skills, propose edits.",
+      "adaptation": "Use verified lessons after delivery, not every run.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-learning"
+    },
+    {
+      "id": "correct",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/correct/SKILL.md",
+      "sourceRoles": "Gardener / Architect",
+      "purpose": "Find recurring mistakes and prevent them using architecture, types/lint, tests or docs; demonstrate failure.",
+      "adaptation": "Propose one scoped prevention backed by good/bad cases.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-learning"
+    },
+    {
+      "id": "no-prose",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/no-prose/SKILL.md",
+      "sourceRoles": "Gardener",
+      "purpose": "Inventory agent-facing text, encode enforceable rules and evaluate whether remaining prose improves behavior.",
+      "adaptation": "On demand for bloated guidance; no mass deletion without explicit scope.",
+      "activation": "manual",
+      "wrapper": "factory-pstack-learning"
+    },
+    {
+      "id": "teach",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/teach/SKILL.md",
+      "sourceRoles": "Research Engineer / Lead",
+      "purpose": "Combine runtime explanation and historical rationale into understandable explanations.",
+      "adaptation": "On demand, e.g. explain a change with diagrams.",
+      "activation": "manual",
+      "wrapper": "factory-pstack-discovery"
+    },
+    {
+      "id": "tdd",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/tdd/SKILL.md",
+      "sourceRoles": "Builder / Verifier",
+      "purpose": "Write an inexpensive failing regression check first, repair it, rerun; use other executable proof when impractical.",
+      "adaptation": "Automatic for reproducible bugs with a cheap local test route.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-engineering"
+    },
+    {
+      "id": "benchmark-checklist",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/benchmark-checklist/SKILL.md",
+      "sourceRoles": "Performance Engineer / Verifier",
+      "purpose": "Check limiter, realistic settings, errors, repeatability, work performed and end-to-end relevance.",
+      "adaptation": "Use for any material performance claim; distinguish diagnostic cadence from GPU timing.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-performance"
+    },
+    {
+      "id": "no-comments",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/no-comments/SKILL.md",
+      "sourceRoles": "Verifier / Builder",
+      "purpose": "Review comments and suppressions, preserve legitimate external constraints, fix accepted underlying clarity issues.",
+      "adaptation": "Adapt as a review lens; no automatic deletion of valuable comments or public contracts.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-engineering"
+    },
+    {
+      "id": "typescript-best-practices",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/typescript-best-practices/SKILL.md",
+      "sourceRoles": "Builder / Architect",
+      "purpose": "Use discriminated unions, boundary parsing, meaningful types and real tests.",
+      "adaptation": "Load only for TypeScript; adapt to project conventions.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-engineering"
+    },
+    {
+      "id": "figure-it-out",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/figure-it-out/SKILL.md",
+      "sourceRoles": "Lead",
+      "purpose": "Develop a verifiable workflow if no playbook fits, isolate units, run hypothesis loops and log decisions.",
+      "adaptation": "Use for unusual complex work; avoid additional bureaucracy for small work.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-orchestration"
+    },
+    {
+      "id": "show-me-your-work",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/show-me-your-work/SKILL.md",
+      "sourceRoles": "Lead / Gardener",
+      "purpose": "Record a compact decision trail with timestamp, rationale, evidence and outcome.",
+      "adaptation": "Use for multi-phase or consequential decisions in the existing evidence ledger.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-orchestration"
+    },
+    {
+      "id": "create-verification-skill",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/create-verification-skill/SKILL.md",
+      "sourceRoles": "Verifier / Builder",
+      "purpose": "Create a project verification skill with launch, health check, feature map, evidence and cleanup; actually run it.",
+      "adaptation": "Use when a project lacks a repeatable real-artifact verification path; Builder owns authorized writes.",
+      "activation": "manual",
+      "wrapper": "factory-pstack-verification"
+    },
+    {
+      "id": "maintain-verification-skill",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/maintain-verification-skill/SKILL.md",
+      "sourceRoles": "Gardener / Verifier",
+      "purpose": "Compare feature map with source and run actual journeys; fix verification drift separately from product bugs.",
+      "adaptation": "Use when relevant product changes render the map stale.",
+      "activation": "manual",
+      "wrapper": "factory-pstack-verification"
+    },
+    {
+      "id": "create-formal-verification-skill",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/create-formal-verification-skill/SKILL.md",
+      "sourceRoles": "Architect / Verifier",
+      "purpose": "Choose a costly invariant, select model checker/prover or code verifier, prove scope and test deliberate breakage.",
+      "adaptation": "Conditional for high-risk concurrency, retry or parser logic; no tool installs by default.",
+      "activation": "manual",
+      "wrapper": "factory-pstack-verification"
+    },
+    {
+      "id": "maintain-formal-verification-skill",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/maintain-formal-verification-skill/SKILL.md",
+      "sourceRoles": "Gardener / Architect / Verifier",
+      "purpose": "Reconcile verified models with changed code, rerun and distinguish verification drift from product bugs.",
+      "adaptation": "Conditional for an existing formal proof artifact.",
+      "activation": "manual",
+      "wrapper": "factory-pstack-verification"
+    },
+    {
+      "id": "statechart",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/statechart/SKILL.md",
+      "sourceRoles": "Architect / Verifier",
+      "purpose": "Check TLA+ or Lean models and visualize transitions/proof trees, counterexamples and gaps.",
+      "adaptation": "Optional for formal-model tasks; simple state diagrams may be used without claiming formal proof.",
+      "activation": "manual",
+      "wrapper": "factory-pstack-verification"
+    },
+    {
+      "id": "unslop",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/unslop/SKILL.md",
+      "sourceRoles": "All roles",
+      "purpose": "Remove formulaic AI phrasing and preserve specific meaning and audience tone.",
+      "adaptation": "Apply to meaningful user-facing prose; design quality needs separate critique.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-engineering"
+    },
+    {
+      "id": "bro",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/bro/SKILL.md",
+      "sourceRoles": "Lead",
+      "purpose": "Explain prior output more simply in everyday language.",
+      "adaptation": "On demand, no technical work.",
+      "activation": "manual",
+      "wrapper": "factory-pstack-discovery"
+    },
+    {
+      "id": "technical-writing",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/technical-writing/SKILL.md",
+      "sourceRoles": "All roles",
+      "purpose": "Select the appropriate documentation mode and write precise technical instructions.",
+      "adaptation": "Use for docs, decisions, handovers and public setup text.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-engineering"
+    },
+    {
+      "id": "principle-laziness-protocol",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-laziness-protocol/SKILL.md",
+      "sourceRoles": "Lead / Builder / Architect",
+      "purpose": "Consolidate repeated decisions and minimize change size.",
+      "adaptation": "Prefer existing machinery for routine work.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-orchestration"
+    },
+    {
+      "id": "principle-foundational-thinking",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-foundational-thinking/SKILL.md",
+      "sourceRoles": "Architect / Builder",
+      "purpose": "Choose the data model and ownership before logic; scaffold common checks.",
+      "adaptation": "Use before stateful or cross-module implementation.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-architecture"
+    },
+    {
+      "id": "principle-redesign-from-first-principles",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-redesign-from-first-principles/SKILL.md",
+      "sourceRoles": "Architect / Builder",
+      "purpose": "Reconsider design with the new requirement treated as foundational.",
+      "adaptation": "Use when patches repeat; stay within approved scope.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-architecture"
+    },
+    {
+      "id": "principle-attack-the-premise",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-attack-the-premise/SKILL.md",
+      "sourceRoles": "Lead / Architect / Verifier",
+      "purpose": "When multiple fixes fail the same gate, explicitly test their shared assumption.",
+      "adaptation": "Use after repeated failure, e.g. MCP startup timing.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-architecture"
+    },
+    {
+      "id": "principle-subtract-before-you-add",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-subtract-before-you-add/SKILL.md",
+      "sourceRoles": "Builder / Gardener",
+      "purpose": "Remove dead and redundant layers before adding new ones.",
+      "adaptation": "Use for scoped simplification.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-engineering"
+    },
+    {
+      "id": "principle-minimize-reader-load",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-minimize-reader-load/SKILL.md",
+      "sourceRoles": "Builder / Architect / Verifier",
+      "purpose": "Reduce unnecessary forwarding layers and mutable state.",
+      "adaptation": "Use for confusing architecture or code review.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-architecture"
+    },
+    {
+      "id": "principle-outcome-oriented-execution",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-outcome-oriented-execution/SKILL.md",
+      "sourceRoles": "Lead / Architect",
+      "purpose": "Plan migrations around verifiable end-state boundaries and avoid unnecessary temporary adapters.",
+      "adaptation": "Use for scoped migrations; preserve required compatibility.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-architecture"
+    },
+    {
+      "id": "principle-experience-first",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-experience-first/SKILL.md",
+      "sourceRoles": "Design Engineer / Lead / Builder",
+      "purpose": "Prioritize the consumer’s experience, polish core journeys, match features to needs.",
+      "adaptation": "Automatic for visual and product work.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-design"
+    },
+    {
+      "id": "principle-exhaust-the-design-space",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-exhaust-the-design-space/SKILL.md",
+      "sourceRoles": "Design Engineer / Architect",
+      "purpose": "Prototype competing shapes and compare before committing.",
+      "adaptation": "Use for novel creative/architecture decisions.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-design"
+    },
+    {
+      "id": "principle-build-the-lever",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-build-the-lever/SKILL.md",
+      "sourceRoles": "Builder / Gardener / Performance Engineer",
+      "purpose": "Make small rerunnable tools for substantial repeatable work or proof.",
+      "adaptation": "Use when it earns its cost, no new framework by default.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-engineering"
+    },
+    {
+      "id": "principle-model-the-domain",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-model-the-domain/SKILL.md",
+      "sourceRoles": "Architect / Builder",
+      "purpose": "Represent states and relationships directly with appropriate structures.",
+      "adaptation": "Use when conditionals or state duplication signal modeling issues.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-architecture"
+    },
+    {
+      "id": "principle-boundary-discipline",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-boundary-discipline/SKILL.md",
+      "sourceRoles": "Architect / Builder / Verifier",
+      "purpose": "Parse external data and localize validation at trusted boundaries.",
+      "adaptation": "Use for API, config, input, authorization and error handling.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-architecture"
+    },
+    {
+      "id": "principle-type-system-discipline",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-type-system-discipline/SKILL.md",
+      "sourceRoles": "Architect / Builder",
+      "purpose": "Express legal states and semantic distinctions in types.",
+      "adaptation": "Use for typed code; verify boundary parsing.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-architecture"
+    },
+    {
+      "id": "principle-make-operations-idempotent",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-make-operations-idempotent/SKILL.md",
+      "sourceRoles": "Builder / Architect / Verifier",
+      "purpose": "Make retries and partial failures converge on the same correct result.",
+      "adaptation": "Use for sync, installs, retries and lifecycle operations.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-engineering"
+    },
+    {
+      "id": "principle-migrate-callers-then-delete-legacy-apis",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "sourceRoles": "Architect / Builder",
+      "purpose": "Move internal callers together and delete obsolete APIs when compatibility allows.",
+      "adaptation": "Conditional; never remove a public contract without approval.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-architecture"
+    },
+    {
+      "id": "principle-separate-before-serializing-shared-state",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md",
+      "sourceRoles": "Lead / Architect",
+      "purpose": "Assign independent write targets before introducing coordination; serialize necessary shared mutation.",
+      "adaptation": "Use across agent assignments and concurrent services.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-architecture"
+    },
+    {
+      "id": "principle-prove-it-works",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-prove-it-works/SKILL.md",
+      "sourceRoles": "All roles / Verifier",
+      "purpose": "Observe real artifacts and rerunnable checks rather than proxies.",
+      "adaptation": "Require evidence for claims of completion.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-verification"
+    },
+    {
+      "id": "principle-fix-root-causes",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-fix-root-causes/SKILL.md",
+      "sourceRoles": "Builder / Verifier / Architect",
+      "purpose": "Reproduce and trace first incorrect state; determine whether a guard deals with legitimate state.",
+      "adaptation": "Use for bugs and repeated defects.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-engineering"
+    },
+    {
+      "id": "principle-sequence-verifiable-units",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-sequence-verifiable-units/SKILL.md",
+      "sourceRoles": "Lead / Builder",
+      "purpose": "Break large work into small checked units; baseline before treatment.",
+      "adaptation": "Use for multi-step tasks.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-orchestration"
+    },
+    {
+      "id": "principle-test-behavior-not-implementation",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
+      "sourceRoles": "Verifier / Builder",
+      "purpose": "Assert observable contracts, catch broken behavior while surviving internal refactors.",
+      "adaptation": "Use for testing and review.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-verification"
+    },
+    {
+      "id": "principle-explain-the-number",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-explain-the-number/SKILL.md",
+      "sourceRoles": "Performance Engineer / Verifier",
+      "purpose": "Identify what the number measures, limiter, spread, noise and actual work.",
+      "adaptation": "Use before reporting speed or eval improvements.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-performance"
+    },
+    {
+      "id": "principle-guard-the-context-window",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-guard-the-context-window/SKILL.md",
+      "sourceRoles": "Lead",
+      "purpose": "Bound agent phases and preserve compact context with evidence pointers.",
+      "adaptation": "Use for wide or long-running work.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-orchestration"
+    },
+    {
+      "id": "principle-never-block-on-the-human",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-never-block-on-the-human/SKILL.md",
+      "sourceRoles": "Lead / all roles",
+      "purpose": "Proceed on reversible in-scope decisions and reserve questions for material preferences or authority.",
+      "adaptation": "Adapt with existing approval and permission boundaries intact.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-orchestration"
+    },
+    {
+      "id": "principle-encode-lessons-in-structure",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-encode-lessons-in-structure/SKILL.md",
+      "sourceRoles": "Gardener / Architect",
+      "purpose": "Encode repeatable lessons through checks or structure; document judgment when needed.",
+      "adaptation": "Use when the failure is evidenced and prevention is proportionate.",
+      "activation": "conditional",
+      "wrapper": "factory-pstack-learning"
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 ---
 name: factory-build
-description: Software Factory wrapper for the canonical build skill. Implement the smallest coherent change inside assigned paths and hand over real evidence.
+description: Ostack wrapper for the canonical build skill. Implement the smallest coherent change inside assigned paths and hand over real evidence.
 ---
 # factory-build
 
-Thin project-local wrapper. The canonical procedure is `core/skills/build.md`; read and follow it. The Universal Core stays canonical and this file only adds Software Factory routing and priorities.
+Thin project-local wrapper. The canonical procedure is `core/skills/build.md`; read and follow it. The Universal Core stays canonical and this file only adds Ostack routing and priorities.
 
 ## Load with this skill
 - `core/skills/build.md`

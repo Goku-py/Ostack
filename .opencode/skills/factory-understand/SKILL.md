@@ -1,10 +1,10 @@
 ---
 name: factory-understand
-description: Software Factory wrapper for the canonical understand skill. Restate the outcome, baseline and observable criteria before work.
+description: Ostack wrapper for the canonical understand skill. Restate the outcome, baseline and observable criteria before work.
 ---
 # factory-understand
 
-Thin project-local wrapper. The canonical procedure is `core/skills/understand.md`; read and follow it. The Universal Core stays canonical and this file only adds Software Factory routing and priorities.
+Thin project-local wrapper. The canonical procedure is `core/skills/understand.md`; read and follow it. The Universal Core stays canonical and this file only adds Ostack routing and priorities.
 
 ## Load with this skill
 - `core/skills/understand.md`

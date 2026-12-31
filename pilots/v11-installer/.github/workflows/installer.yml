@@ -1,0 +1,17 @@
+name: isolated-installer-checks
+on: [push, pull_request]
+jobs:
+  isolated:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Run isolated checks
+        run: node --test checks/installer.test.mjs
+

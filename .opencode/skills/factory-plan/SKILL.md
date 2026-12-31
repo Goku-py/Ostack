@@ -1,10 +1,10 @@
 ---
 name: factory-plan
-description: Software Factory wrapper for the canonical plan skill. Define a bounded task map, exclusive paths, checks and stop conditions.
+description: Ostack wrapper for the canonical plan skill. Define a bounded task map, exclusive paths, checks and stop conditions.
 ---
 # factory-plan
 
-Thin project-local wrapper. The canonical procedure is `core/skills/plan.md`; read and follow it. The Universal Core stays canonical and this file only adds Software Factory routing and priorities.
+Thin project-local wrapper. The canonical procedure is `core/skills/plan.md`; read and follow it. The Universal Core stays canonical and this file only adds Ostack routing and priorities.
 
 ## Load with this skill
 - `core/skills/plan.md`

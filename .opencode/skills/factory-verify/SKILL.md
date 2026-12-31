@@ -1,10 +1,10 @@
 ---
 name: factory-verify
-description: Software Factory wrapper for the canonical verify skill. Independently check original criteria against the exact candidate revision without editing the product.
+description: Ostack wrapper for the canonical verify skill. Independently check original criteria against the exact candidate revision without editing the product.
 ---
 # factory-verify
 
-Thin project-local wrapper. The canonical procedure is `core/skills/verify.md`; read and follow it. The Universal Core stays canonical and this file only adds Software Factory routing and priorities.
+Thin project-local wrapper. The canonical procedure is `core/skills/verify.md`; read and follow it. The Universal Core stays canonical and this file only adds Ostack routing and priorities.
 
 ## Load with this skill
 - `core/skills/verify.md`

@@ -12,7 +12,7 @@
     "implementation": "Identify bounded fields and conservation of input.",
     "verification": "Exercise immediately before, at and beyond each boundary.",
     "mistakes": "Only testing typical inputs.",
-    "provenance": "Local invariant guidance",
+    "provenance": "Operator §11 and pilot A seed",
     "review": "Review at the next baseline revision or after a contrary observation."
   },
   {

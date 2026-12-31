@@ -1,5 +1,6 @@
 // OpenCode representations only. Envelope labels are not runtime attestations.
 import {validateHandover, evaluateTransition} from '../../core/v03/contracts.mjs'
+import {isSpecialistAssignment, isFinalVerifierAssignment} from './team.mjs'
 
 const failure = error => ({ok:false,error})
 const text = value => typeof value === 'string' && value.trim().length > 0
@@ -44,11 +45,33 @@ export function capabilityDecision(envelope, enforcementRequired = false) {
   return {ok:true}
 }
 
-export function normalizeDecision(envelope) {
+// Advisory records are deliberately different from the final verification report.
+// Assignment identity is independently supplied context, not self-attestation.
+export function normalizeAdvisory(envelope, context) {
+  const a = unpack(envelope, 'advisory')
+  const fields = ['taskId','actor','agentId','decision','findings','recommendation','evidence','limitations']
+  if (!exact(a, fields) || !isSpecialistAssignment(context) ||
+      !['taskId','actor'].every(k => text(a[k]) && a[k] === context[k]) ||
+      a.agentId !== context.nativeAgentId ||
+      !['ADVISORY','BLOCKED'].includes(a.decision) ||
+      !text(a.recommendation) || !['findings','evidence','limitations'].every(k =>
+        Array.isArray(a[k]) && a[k].every(text))) return failure('invalid specialist advisory')
+  if (a.decision === 'ADVISORY' && (!a.findings.length || !a.evidence.length))
+    return failure('advisory requires findings and evidence')
+  if (a.decision === 'BLOCKED' && !a.limitations.length)
+    return failure('blocked advisory requires a limitation')
+  return {ok:true,value:structuredClone(a),provenance:'opencode'}
+}
+
+export function normalizeDecision(envelope, context) {
   const decision = unpack(envelope, 'decision')
   if (!decision) return failure('invalid decision envelope')
   const allowed = ['from','to','revision','verifiedRevision','attempts','maxRetries']
   if (!text(decision.from) || !text(decision.to) ||
       Object.keys(decision).some(key => !allowed.includes(key))) return failure('invalid decision')
+  // Only the actual fresh Verifier assignment may provide the final result;
+  // advisory specialist findings may inform review but cannot replace it.
+  if (decision.to === 'VERIFIED' && !isFinalVerifierAssignment(context))
+    return failure('final Verifier assignment required')
   return evaluateTransition(decision)
 }

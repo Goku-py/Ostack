@@ -1,0 +1,24 @@
+{
+  "version": "0.1",
+  "writeRoots": ["pilots"],
+  "protectedSegments": [".git", ".factory", ".codex", ".env", "tests", "verification", "contracts", "policies", "AGENTS.md"],
+  "tools": ["node", "edit"],
+  "buildRisk": ["R1", "R2"],
+  "human": "human",
+  "maxRetries": 2,
+  "releaseEnabled": false,
+  "transitions": {
+    "PROPOSED": ["APPROVED"],
+    "APPROVED": ["BUILDING"],
+    "BUILDING": ["CHECKING"],
+    "CHECKING": ["CHECKED"],
+    "CHECKED": ["VERIFYING"],
+    "VERIFYING": ["VERIFIED"],
+    "VERIFIED": ["READY_FOR_REVIEW"],
+    "REPAIR_REQUIRED": ["BUILDING"],
+    "READY_FOR_REVIEW": ["ACCEPTED"],
+    "ACCEPTED": ["RELEASED", "OBSERVED"],
+    "RELEASED": ["OBSERVED"],
+    "OBSERVED": ["LEARNING_COMPLETE"]
+  }
+}

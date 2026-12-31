@@ -1,12 +1,17 @@
-// Project-local Software Factory preflight. Verify the active runtime separately.
+// Project-local Ostack preflight. Verify the active runtime separately.
 // Reads installed CLI agent discovery and project files; writes no files.
 import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import {
-  normalizeHandover, normalizeCapability, normalizeDecision, capabilityDecision
+  normalizeHandover, normalizeCapability, normalizeDecision, normalizeAdvisory, capabilityDecision
 } from './normalize.mjs'
+import {
+  LEAD_AGENT_ID, FINAL_VERIFIER_ID, FACTORY_AGENT_IDS, FACTORY_AGENT_MODES,
+  SPECIALIST_IDS, SPECIALIST_SHELL_PATTERNS, specialistEvidencePattern
+} from './team.mjs'
+import { PSTACK_WRAPPERS } from './routing.mjs'
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 
@@ -31,7 +36,12 @@ export const REQUIRED_CAPABILITIES = [
 
 const LABELS = ['ENFORCED', 'PROCEDURAL', 'UNVERIFIED', 'UNSUPPORTED']
 // Historical citations describe observations shipped separately from the clean package.
-const HISTORICAL_CITATIONS = new Set()
+const HISTORICAL_CITATIONS = new Set([
+  'evidence/observations/opencode-native-20261229-01/builder/handover-stop.json',
+  'evidence/observations/opencode-native-20261229-01/native/pass1/director-1.jsonl',
+  'evidence/observations/opencode-native-20261229-01/native/pass1/probe-director-subagent.jsonl',
+  'evidence/observations/opencode-native-20261229-01/native/pass2/workflow-failure.json'
+])
 const CAPABILITY_KEYS = ['name', 'available', 'classification', 'boundary', 'evidence', 'fallback']
 const text = value => typeof value === 'string' && value.trim().length > 0
 
@@ -142,9 +152,16 @@ const hasRule = (agent, action, resource, effect) =>
 
 export function validateAgentConfig(input) {
   const errors = []
-  const agents = new Map((Array.isArray(input) ? input : Object.values(input || {}))
+  const items = (Array.isArray(input) ? input : Object.values(input || {}))
     .filter(agent => agent && typeof agent.id === 'string')
-    .map(agent => [agent.id, agent]))
+  const agents = new Map()
+  for (const agent of items) {
+    if (agent.id.startsWith('factory-')) {
+      if (!FACTORY_AGENT_IDS.includes(agent.id)) errors.push(`unexpected factory agent ${agent.id}`)
+      if (agents.has(agent.id)) errors.push(`duplicate factory agent ${agent.id}`)
+    }
+    agents.set(agent.id, agent)
+  }
   const requireRule = (id, action, resource, effect) => {
     const agent = agents.get(id)
     if (!agent) return
@@ -158,13 +175,7 @@ export function validateAgentConfig(input) {
     if (actual !== expected)
       errors.push(`${id}: expected ${action} "${resource}" -> ${expected}, got ${actual}`)
   }
-  const expectedModes = {
-    'factory-director': 'primary',
-    'factory-builder': 'subagent',
-    'factory-verifier': 'subagent',
-    'factory-gardener': 'subagent'
-  }
-  for (const [id, mode] of Object.entries(expectedModes)) {
+  for (const [id, mode] of Object.entries(FACTORY_AGENT_MODES)) {
     const agent = agents.get(id)
     if (!agent) { errors.push(`missing agent ${id}`); continue }
     if (agent.mode !== mode) errors.push(`${id}: mode ${agent.mode} != ${mode}`)
@@ -177,11 +188,20 @@ export function validateAgentConfig(input) {
   requireRule('factory-director', 'edit', '*', 'deny')
   requireRule('factory-director', 'edit', 'evidence/observations/*/director/**', 'allow')
   requireRule('factory-director', 'subagent', '*', 'deny')
-  for (const target of ['factory-builder', 'factory-verifier', 'factory-gardener'])
-    requireRule('factory-director', 'subagent', target, 'allow')
+  for (const target of FACTORY_AGENT_IDS.filter(id => id !== LEAD_AGENT_ID)) {
+    requireRule(LEAD_AGENT_ID, 'subagent', target, 'allow')
+    expectEffect(LEAD_AGENT_ID, 'subagent', target, 'allow')
+  }
+  expectEffect(LEAD_AGENT_ID, 'subagent', LEAD_AGENT_ID, 'deny')
+  for (const rule of agents.get(LEAD_AGENT_ID).permissions || []) {
+    if (rule.action === 'subagent' && rule.effect === 'allow' &&
+        (!FACTORY_AGENT_IDS.includes(rule.resource) || rule.resource === LEAD_AGENT_ID))
+      errors.push(`${LEAD_AGENT_ID}: unauthorized delegate ${rule.resource}`)
+  }
   requireRule('factory-director', 'shell', '*', 'deny')
   for (const pattern of ['node tools/factory.mjs revision *', 'node --test *',
-    'node adapters/opencode/check.mjs*', 'opencode debug agents*', 'opencode session export *'])
+    'node adapters/opencode/check.mjs*', 'opencode debug agents*', 'opencode session export *',
+    'node ../../../../adapters/opencode/validate-advisory.mjs', 'node adapters/opencode/routing.mjs *'])
     requireRule('factory-director', 'shell', pattern, 'allow')
   for (const action of ['webfetch', 'websearch', 'browser'])
     requireRule('factory-director', action, '*', 'deny')
@@ -198,6 +218,8 @@ export function validateAgentConfig(input) {
     ['shell', 'node adapters/opencode/check.mjs --help', 'allow'],
     ['shell', 'opencode debug agents --standalone', 'allow'],
     ['shell', 'opencode session export ses_1', 'allow'],
+    ['shell', 'node ../../../../adapters/opencode/validate-advisory.mjs', 'allow'],
+    ['shell', 'node adapters/opencode/routing.mjs creative --research --motion', 'allow'],
     ['shell', 'node -e "console.log(1)"', 'deny'],
     ['shell', 'git status', 'deny'],
     ['webfetch', 'https://example.invalid', 'deny'],
@@ -208,7 +230,8 @@ export function validateAgentConfig(input) {
   // Builder: edit allowed for assigned work, protected baseline denied, builder handover allowed.
   const protectedPaths = [
     'core/**', 'tests/**', 'tools/**', 'runtime/**', 'delegation/**', '.factory/**', '.git/**',
-    'AGENTS.md', 'FACTORY.md', 'README.md', 'package.json', 'docs/**', 'evidence/**'
+    'AGENTS.md', 'FACTORY.md', 'README.md', 'package.json', 'docs/**', 'evidence/**',
+    'adapters/**', '.opencode/**', 'opencode.json'
   ]
   for (const pattern of protectedPaths) requireRule('factory-builder', 'edit', pattern, 'deny')
   requireRule('factory-builder', 'edit', 'evidence/observations/*/builder/**', 'allow')
@@ -225,6 +248,10 @@ export function validateAgentConfig(input) {
     ['edit', 'README.md'],
     ['edit', 'package.json'],
     ['edit', 'docs/engineering-principles.md'],
+    ['edit', 'adapters/opencode/team.mjs'],
+    ['edit', '.opencode/agents/factory-director.md'],
+    ['edit', 'opencode.json'],
+    ['edit', 'evidence/A/task.json'],
     ['edit', 'evidence/other/task.json']
   ]) expectEffect('factory-builder', action, resource, 'deny')
   for (const [action, resource, expected] of [
@@ -282,6 +309,92 @@ export function validateAgentConfig(input) {
   for (const pattern of ['node --test *', 'node tools/factory.mjs revision *',
     'node adapters/opencode/check.mjs*', 'opencode debug agents*'])
     requireRule('factory-verifier', 'shell', pattern, 'allow')
+  // New specialist contexts are advisory reviewers with a narrow grant set,
+  // not alternative product writers, final verifiers or dispatchers.
+  for (const id of SPECIALIST_IDS) {
+    const area = specialistEvidencePattern(id)
+    requireRule(id, 'edit', '*', 'deny')
+    requireRule(id, 'edit', area, 'allow')
+    requireRule(id, 'subagent', '*', 'deny')
+    requireRule(id, 'shell', '*', 'deny')
+    for (const pattern of SPECIALIST_SHELL_PATTERNS) requireRule(id, 'shell', pattern, 'allow')
+    for (const action of ['webfetch', 'websearch', 'browser', 'question']) {
+      requireRule(id, action, '*', 'deny')
+      expectEffect(id, action, 'anything', 'deny')
+    }
+    expectEffect(id, 'edit', 'pilots/sample/file.mjs', 'deny')
+    expectEffect(id, 'edit', 'core/policies/baseline.json', 'deny')
+    expectEffect(id, 'edit', 'opencode.json', 'deny')
+    expectEffect(id, 'edit', '.opencode/agents/factory-director.md', 'deny')
+    expectEffect(id, 'edit', 'evidence/observations/run/verifier/report.json', 'deny')
+    for (const other of SPECIALIST_IDS) {
+      const example = specialistEvidencePattern(other).replace('*', 'run').replace('**', 'advisory.json')
+      expectEffect(id, 'edit', example, other === id ? 'allow' : 'deny')
+    }
+    for (const target of [...FACTORY_AGENT_IDS, 'general'])
+      expectEffect(id, 'subagent', target, 'deny')
+    for (const example of ['node --test pilots/sample/spec.test.mjs', 'node tools/factory.mjs revision pilots/sample'])
+      expectEffect(id, 'shell', example, 'allow')
+    for (const example of ['git status', 'npm install', 'node -e "console.log(1)"', 'opencode session export ses_1'])
+      expectEffect(id, 'shell', example, 'deny')
+    // Sampling alone can miss a narrow malicious grant. Reject every explicit
+    // extra allow rule for privileged actions, except the prepended default.
+    for (const [index, rule] of (agents.get(id).permissions || []).entries()) {
+      if (rule.effect !== 'allow') continue
+      if (index === 0 && rule.action === '*' && rule.resource === '*') continue
+      if (rule.action === 'edit' && rule.resource === area) continue
+      if (rule.action === 'shell' && SPECIALIST_SHELL_PATTERNS.includes(rule.resource)) continue
+      if (!['*','edit','shell','subagent','webfetch','websearch','browser','question'].includes(rule.action)) continue
+      errors.push(`${id}: unauthorized grant ${rule.action} "${rule.resource}"`)
+    }
+  }
+  return errors
+}
+
+export function validateDefaultAgent(root = ROOT) {
+  try {
+    const config = JSON.parse(readFileSync(join(root, 'opencode.json'), 'utf8'))
+    return config?.default_agent === LEAD_AGENT_ID ? [] :
+      [`opencode.json: default_agent must be ${LEAD_AGENT_ID}`]
+  } catch (error) {
+    return ['opencode.json: ' + error.message]
+  }
+}
+
+export function validatePstackFiles(root = ROOT) {
+  const errors = []
+  let catalog
+  try { catalog = JSON.parse(readFileSync(join(root, 'adapters/opencode/pstack-catalog.json'), 'utf8')) }
+  catch (error) { return ['Pstack catalog: ' + error.message] }
+  if (!Array.isArray(catalog?.skills) || !/^[a-f0-9]{40}$/.test(catalog?.source?.commit || ''))
+    return ['invalid Pstack catalog inventory or source revision']
+  const groupNames = new Set(PSTACK_WRAPPERS)
+  const ids = new Set()
+  for (const skill of catalog.skills) {
+    if (!skill || !/^[a-z0-9-]+$/.test(skill.id || '') || ids.has(skill.id)) {
+      errors.push('invalid or duplicate Pstack skill id')
+      continue
+    }
+    ids.add(skill.id)
+    const expected = `https://github.com/cursor/plugins/blob/${catalog.source.commit}/pstack/skills/${skill.id}/SKILL.md`
+    if (skill.source !== expected) errors.push(`${skill.id}: unpinned or incorrect Pstack skill link`)
+    if (!['conditional', 'manual', 'unsupported'].includes(skill.activation) ||
+        (skill.activation === 'unsupported' ? skill.wrapper !== null : !groupNames.has(skill.wrapper)))
+      errors.push(`${skill.id}: invalid Pstack activation or wrapper`)
+  }
+  for (const name of groupNames) {
+    const file = join(root, '.opencode', 'skills', name, 'SKILL.md')
+    if (!existsSync(file)) { errors.push(`missing skill file .opencode/skills/${name}/SKILL.md`); continue }
+    const parsed = parseFrontmatter(readFileSync(file, 'utf8'))
+    if (!parsed) { errors.push(`missing frontmatter in .opencode/skills/${name}/SKILL.md`); continue }
+    const { attributes, body } = parsed
+    if (attributes.name !== name || !text(attributes.description)) errors.push(`${name}: invalid frontmatter`)
+    if (attributes.permissions !== undefined || attributes.permission !== undefined)
+      errors.push(`${name}: skill should not carry agent permissions`)
+    for (const skill of catalog.skills.filter(s => s?.wrapper === name)) {
+      if (!body.includes(skill.source)) errors.push(`${name}: missing exact upstream link for ${skill.id}`)
+    }
+  }
   return errors
 }
 
@@ -314,7 +427,7 @@ export function validateSkillAndCommandFiles(root = ROOT) {
       if (!parsed.body.includes('FACTORY.md')) errors.push('factory command: body must mention FACTORY.md')
     }
   }
-  return errors
+  return [...errors, ...validatePstackFiles(root)]
 }
 
 // Validate only the documentation surface owned by this integration; external URLs are leads.
@@ -379,13 +492,15 @@ export function validateCapabilityRecords(records) {
     if (['host-confinement', 'network-confinement', 'signed-approval', 'hard-token-cap', 'git-history', 'release']
       .includes(name) && (record.available !== false || record.classification !== 'UNSUPPORTED'))
       errors.push(`capability ${name}: must be available=false UNSUPPORTED`)
-    if (name === 'handover-normalization' &&
+    // Retain the local baseline's recorded classification for the earlier observed agent roster.
+    // This validates historical records, not the current eight-agent runtime.
+    if (['project-local-agents', 'handover-normalization'].includes(name) &&
       (record.available !== true || record.classification !== 'ENFORCED'))
       errors.push(`capability ${name}: must be available=true ENFORCED`)
     if (['exclusive-write-ownership'].includes(name) &&
       (record.available !== true || record.classification !== 'PROCEDURAL'))
       errors.push(`capability ${name}: must be available=true PROCEDURAL`)
-    if (['project-local-agents', 'project-local-skills', 'native-delegation', 'verifier-product-readonly',
+    if (['project-local-skills', 'native-delegation', 'verifier-product-readonly',
       'narrow-shell-allowlist', 'fresh-review'].includes(name) &&
       (record.available !== true || record.classification !== 'UNVERIFIED'))
       errors.push(`capability ${name}: incomplete native fixture must be available=true UNVERIFIED`)
@@ -448,6 +563,21 @@ export function validateNormalizer() {
     errors.push('unavailable capability with ENFORCED classification accepted')
   const transition = normalizeDecision({ runtime: 'opencode', mode: 'native', decision: { from: 'APPROVED', to: 'BUILDING' } })
   if (!transition.ok) errors.push('valid transition rejected')
+  const final = { runtime: 'opencode', mode: 'native', decision: {
+    from: 'VERIFYING', to: 'VERIFIED', revision, verifiedRevision: revision
+  } }
+  if (!normalizeDecision(final, { nativeAgentId: FINAL_VERIFIER_ID, role: 'verifier' }).ok)
+    errors.push('final Verifier decision rejected')
+  if (normalizeDecision(final, { nativeAgentId: SPECIALIST_IDS[0], role: 'verifier' }).ok ||
+      normalizeDecision(final).ok) errors.push('unqualified final verification accepted')
+  const advisory = {
+    taskId: 'research', actor: 'research-1', agentId: SPECIALIST_IDS[0], decision: 'ADVISORY',
+    findings: ['sample observation'], recommendation: 'sample recommendation', evidence: ['sample evidence'], limitations: []
+  }
+  const specialist = { taskId: 'research', actor: 'research-1', nativeAgentId: SPECIALIST_IDS[0], role: 'verifier' }
+  if (!normalizeAdvisory({ runtime: 'opencode', mode: 'native', advisory }, specialist).ok ||
+      normalizeAdvisory({ runtime: 'opencode', mode: 'native', advisory: { ...advisory, decision: 'VERIFIED' } }, specialist).ok)
+    errors.push('specialist advisory normalization failed')
   const exhausted = normalizeDecision({
     runtime: 'opencode', mode: 'native',
     decision: { from: 'REPAIR_REQUIRED', to: 'BUILDING', attempts: 2, maxRetries: 2 }
@@ -482,6 +612,8 @@ export function runPreflight(root = ROOT) {
   const agents = discoverAgents(root)
   const errors = [
     ...validateAgentConfig(agents),
+    ...validateAgentConfig(readAgentFiles(root)),
+    ...validateDefaultAgent(root),
     ...validateSkillAndCommandFiles(root),
     ...validateDesignDocs(root),
     ...validateCapabilitiesFile(root),
@@ -504,7 +636,7 @@ if (isMain) {
       process.exitCode = 1
     } else {
       console.log('CLI', report.version)
-      console.log(`PASS preflight, ${report.agents.length} factory agents, ${Object.keys(SKILLS).length} skills, 1 command, ` +
+      console.log(`PASS preflight, ${report.agents.length} factory agents, ${Object.keys(SKILLS).length + PSTACK_WRAPPERS.length} skills, 1 command, ` +
         `${REQUIRED_CAPABILITIES.length} required capabilities and normalizer exports validated`)
     }
   } catch (error) {

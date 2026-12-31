@@ -20,7 +20,7 @@
     "available": true,
     "classification": "PROCEDURAL",
     "boundary": "Actual thread dispatch, ownership instructions share host",
-    "evidence": "Current host qualification required",
+    "evidence": "Native /root/press and /root/harness returns in this chat",
     "fallback": "Report unavailable and require direct authorization to change dispatch mode"
   },
   {
@@ -28,31 +28,31 @@
     "available": true,
     "classification": "PROCEDURAL",
     "boundary": "New conversation via fork_turns none. Provenance cross-checked by Director. No identity attestation or separate OS principal",
-    "evidence": "Current host qualification required",
+    "evidence": "Native /root/critic and evidence/B/critic1/report.json",
     "fallback": "Require human verification"
   },
   {
     "name": "rendered-review",
     "available": true,
     "classification": "PROCEDURAL",
-    "boundary": "Requires available screenshot tools and independent judgment in the active host.",
-    "evidence": "Current host qualification required",
+    "boundary": "Installed Chrome, native screenshot inspection and human or independent agent judgment",
+    "evidence": "evidence/B/critic1/report.json",
     "fallback": "Block required creative review"
   },
   {
     "name": "node-write-probe",
-    "available": false,
-    "classification": "UNSUPPORTED",
-    "boundary": "No portable host write isolation qualification",
-    "evidence": "Current host qualification required",
-    "fallback": "Require independently demonstrated isolation"
+    "available": true,
+    "classification": "ENFORCED",
+    "boundary": "Only the observed fs.writeFileSync in Node --permission",
+    "evidence": "evidence/runtime.md",
+    "fallback": "Do not run untrusted code"
   },
   {
     "name": "host-confinement",
     "available": false,
     "classification": "UNSUPPORTED",
-    "boundary": "Tool labels and path checks do not mediate direct shell access.",
-    "evidence": "Current host qualification required",
+    "boundary": "Unrestricted session, tool labels and path checks do not mediate a direct shell",
+    "evidence": "evidence/runtime.md",
     "fallback": "Block workloads needing OS isolation"
   },
   {
@@ -60,7 +60,7 @@
     "available": false,
     "classification": "UNSUPPORTED",
     "boundary": "No blanket block for the host",
-    "evidence": "Independent host qualification required",
+    "evidence": "Session permits network",
     "fallback": "Block sensitive network workloads"
   },
   {
@@ -84,7 +84,7 @@
     "available": true,
     "classification": "UNVERIFIED",
     "boundary": "Native interrupt available. Process-tree termination not demonstrated",
-    "evidence": "Current host qualification required",
+    "evidence": "Session tool inventory",
     "fallback": "Stop further dispatch and require operator confirmation"
   },
   {
@@ -92,7 +92,7 @@
     "available": false,
     "classification": "UNSUPPORTED",
     "boundary": "File records do not authenticate an actor",
-    "evidence": "Current host qualification required",
+    "evidence": "evidence/authorization.md",
     "fallback": "Check human decision in authoritative conversation"
   },
   {
@@ -107,8 +107,8 @@
     "name": "git-history",
     "available": false,
     "classification": "UNSUPPORTED",
-    "boundary": "Git history is outside the checker. Respect host trust restrictions.",
-    "evidence": "Current host qualification required",
+    "boundary": "Git denied access to this checkout",
+    "evidence": "evidence/runtime.md",
     "fallback": "Content fingerprints for approved fixtures only"
   },
   {

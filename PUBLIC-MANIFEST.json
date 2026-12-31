@@ -1,35 +1,59 @@
 {
   "algorithm": "SHA256 of UTF-8 sorted path TAB sha256 LF",
   "exclusion": "PUBLIC-MANIFEST.json excludes itself",
-  "revision": "b2cfeaa41a8351a2f9cd02333ca42eb320f569779a1d8992d9247eceac716a09",
+  "revision": "8e3f50f7fabfdb4b701034120da421aff01f52c5847828e20ca414d66a383668",
   "entries": [
     {
+      "path": ".github/workflows/qualification.yml",
+      "sha256": "c526fcfc0b09f469c799090f264d5bacd50b54f907b017d366c1caf603d46cce"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "f8fd9567c10600593ff0b91e9e95962b4cbd0e9019a331aba2d7577d6567a3d1"
+    },
+    {
       "path": ".opencode/agents/factory-builder.md",
-      "sha256": "3049acd090438884f45fbb9035bb0d0c62b34a9a0a0e4a705be63819233473f2"
+      "sha256": "650ccd1adb93cbae1c71763ba2fef4628129528e3605814e454644be13569a4c"
+    },
+    {
+      "path": ".opencode/agents/factory-design-engineer.md",
+      "sha256": "f13a2883c1b375173498058ad5468ba668a71258354db2f176e74385dbddc9ee"
     },
     {
       "path": ".opencode/agents/factory-director.md",
-      "sha256": "5b9752d5792e379c678346ca79ca8d87ab123317929b4d7ee9dbd87c34480745"
+      "sha256": "ddd25d66133e898250b99949a61d6120b3081fc47b3c5e052f49dde572c5da82"
     },
     {
       "path": ".opencode/agents/factory-gardener.md",
-      "sha256": "701268f953eb5235a9ea081593fc9f8fda54e0cece576b1941ba42f34395682f"
+      "sha256": "015f49290b6d285c1d132c1d2902aaf8a2ca5e1bac0ecae128167179aeb6904e"
+    },
+    {
+      "path": ".opencode/agents/factory-performance-engineer.md",
+      "sha256": "89ef7112cdae90b55050dc533065719410417bc172ac5349cc14c8bb90471bab"
+    },
+    {
+      "path": ".opencode/agents/factory-research-engineer.md",
+      "sha256": "d57d0a2d8145675a5d0e25e990caaff38314d4bf4fefe10e67fb6e99de520bab"
+    },
+    {
+      "path": ".opencode/agents/factory-systems-architect.md",
+      "sha256": "0f9f20bb52af998a9e7f9169a46c46041edfcde4268369ac14de57e76df7b723"
     },
     {
       "path": ".opencode/agents/factory-verifier.md",
-      "sha256": "33c6675bc910a64354a3e5c54ae525a422661a8202594f635923ed493f6912a3"
+      "sha256": "87361a779ad08d94e74c5b2a51d8b4d1a0ca2e2ed1dcb46bbf5ffbf78668f8b0"
     },
     {
       "path": ".opencode/commands/factory.md",
-      "sha256": "e0bde467b488381bd2fc687c541d5239f44713301266d55d0bcc916c9de481d5"
+      "sha256": "f8cd1acef24595d456714882a160d22125c71c903842a9149b53a55f11584398"
     },
     {
       "path": ".opencode/skills/factory-build/SKILL.md",
-      "sha256": "474c56cf80068ff4c94894b364168745ce7018a59e7889b47ec299ad824e5e1f"
+      "sha256": "066eaa729a94a4dcaf0129d53efbb47f8770593111f1acfee21b1c7fc6a73fa2"
     },
     {
       "path": ".opencode/skills/factory-critique/SKILL.md",
-      "sha256": "96561c3c244a4403400c4f96de6e8bbd6906b4279c3be3d3a1557f62a765dea2"
+      "sha256": "74e2ad18686e1896538192f9742eb84f6f19f011be3556c342c34b6800973b81"
     },
     {
       "path": ".opencode/skills/factory-design-references/SKILL.md",
@@ -37,35 +61,67 @@
     },
     {
       "path": ".opencode/skills/factory-design/SKILL.md",
-      "sha256": "1726575b9934b58b93dccdbe0bf44ac7acdc6fc462bbb07f55f749f9139cc46e"
+      "sha256": "8107531225768d509921cb88bbdca1a5529da16d4ac28bce4fd3c8500bf519f0"
     },
     {
       "path": ".opencode/skills/factory-garden/SKILL.md",
-      "sha256": "0c7983ee4b05fc5ab7ca062f20d0501ca3a6e990ffc853ec25bdb85e63e8bf5f"
+      "sha256": "097595b23c03d45a7ecd4983a8358a5532948916dfcf08c5411adb7fec48b5c0"
     },
     {
       "path": ".opencode/skills/factory-investigate/SKILL.md",
-      "sha256": "e6f3004d5271892c4902c78b22a7799bf24f04f5321f24d18e27651ad40c470a"
+      "sha256": "e65524a855b541628818c1cc1cb3f225816474def95fed490ef00bcc754c1feb"
     },
     {
       "path": ".opencode/skills/factory-plan/SKILL.md",
-      "sha256": "e866d42d3d2c1cfb737a3d0484b956c2de663010db684bb45104873aabf67c13"
+      "sha256": "ada64be242e7db8e8114dc68da0341227bbbe91c00eac12104fa8ed046c4d231"
+    },
+    {
+      "path": ".opencode/skills/factory-pstack-architecture/SKILL.md",
+      "sha256": "aca43e2a3c114c99b75b731876be961b2471965633b829e546788e081f22ac54"
+    },
+    {
+      "path": ".opencode/skills/factory-pstack-design/SKILL.md",
+      "sha256": "4c991d4fd33e8b5344d5c4b53be846f3eb52e7f2700642a160d2740297edfe9f"
+    },
+    {
+      "path": ".opencode/skills/factory-pstack-discovery/SKILL.md",
+      "sha256": "b75b6602cc5e1819ff0a5f8f38dda7f6a30cab83cf36704d4b8579070447b24c"
+    },
+    {
+      "path": ".opencode/skills/factory-pstack-engineering/SKILL.md",
+      "sha256": "5a92dbb8088d678a81c0546e1dd1c53c55869f9a3a7db558927ff22d13d0900f"
+    },
+    {
+      "path": ".opencode/skills/factory-pstack-learning/SKILL.md",
+      "sha256": "33c8d6362db4d9c87cf1764c1704c007e4f0cd210b738098508362158f6293e8"
+    },
+    {
+      "path": ".opencode/skills/factory-pstack-orchestration/SKILL.md",
+      "sha256": "bb5eca981762130ba8cf24e20504d86d2d284886d6e610552ce36f86824e7f3b"
+    },
+    {
+      "path": ".opencode/skills/factory-pstack-performance/SKILL.md",
+      "sha256": "6cf4c5eab657d8ca93dd81e7af910c647f0374e20e212a7a3c8c882a7e7376ec"
+    },
+    {
+      "path": ".opencode/skills/factory-pstack-verification/SKILL.md",
+      "sha256": "3b04c3709931c89cb6c9cf1de6f1f70ebcf931c6543c6cbd09576b2fe6dfc490"
     },
     {
       "path": ".opencode/skills/factory-understand/SKILL.md",
-      "sha256": "e4326fde1057a2c121cf72c54ea248a0ef05f0a418fd7037cc162beb3678f8f6"
+      "sha256": "7e34d5a67c543369fbae64908e9f223b8c3d24a6348c63ac9adaf7287307da41"
     },
     {
       "path": ".opencode/skills/factory-verify/SKILL.md",
-      "sha256": "aaaf175f8b0441710753203f01d19ddc97a5f8fd64512bee1b75aa5d839e2e06"
+      "sha256": "dff744385ed2435036ae255a04bee2ae8445c9c25c54b2a20377b3cf4069da7b"
     },
     {
       "path": "AGENTS.md",
-      "sha256": "be99867a0224ca40cc5c2dcd85c216f2e53f633b8a6b66a2d59a64f1b051fd53"
+      "sha256": "319291f0a5b1d16e1bc4d11c2e0b14d45a4b8ac6dab2c30dfcd0f3e5deac20e2"
     },
     {
       "path": "FACTORY.md",
-      "sha256": "6fcb913b84922b077859ef73ce95d62987a115aeb0322a54fd622562baedb0ad"
+      "sha256": "1bd74267fe06bfaa679f1005983886361a0f93f0263893f91668bc2ecfb81176"
     },
     {
       "path": "LICENSE",
@@ -77,7 +133,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "76548df94af8ed6f7b83cc8a5e1e2142bdc0314de6a240a94956ce8076ae6c36"
+      "sha256": "1c3352a2ef5b16831031b6b424d26f3ea30196109c784ea531f5f5829af42788"
     },
     {
       "path": "THIRD-PARTY-NOTICES.md",
@@ -89,19 +145,27 @@
     },
     {
       "path": "adapters/codex/README.md",
-      "sha256": "c4d2f86472633174aa3ecda1deb63180783eff79ebc2f8a9a00d7f7c1f4749c1"
+      "sha256": "907b366ca60116e4a677f5ca6e14d80957248a5961ef531973a3b20ea9fe7dea"
     },
     {
       "path": "adapters/codex/USAGE.md",
-      "sha256": "78a39a4c15509398c10a63b639c66634c7e40e59f530181128e52384c0d2e7a3"
+      "sha256": "ac96e49b9ae27eb9e6c38818883ee870808525727d3cc5a5f7b6bb3a2de160f0"
     },
     {
       "path": "adapters/codex/capabilities.json",
-      "sha256": "3384aec6065baf6e58ab97265c64d3e5d8ab9e6a916405e0a64a91eb5d698877"
+      "sha256": "b3f796a8896bd15446b9a962b16f175621c4182080a9d14bd5af462b7ae338a3"
     },
     {
       "path": "adapters/codex/check.mjs",
-      "sha256": "f45f50541169d2baf2dc32f99acecd1e7914f74ca3f0f96f0fe1dba083aa833a"
+      "sha256": "49e48bf598259bd0ebb7130ecea81b111546986372ca5ad2d2a368499b93d5bf"
+    },
+    {
+      "path": "adapters/codex/history.mjs",
+      "sha256": "5e2c88252f01276e027427bd31bdd971cb4e9a7c26708f3af6034a8304a3b0ee"
+    },
+    {
+      "path": "adapters/codex/history.test.mjs",
+      "sha256": "2011a87ff5833c504876884f0bef08fcb2d5e2eb519c2c71cad3baaaf368ac6f"
     },
     {
       "path": "adapters/generic/README.md",
@@ -113,23 +177,55 @@
     },
     {
       "path": "adapters/opencode/README.md",
-      "sha256": "dbafb8475bc16f9e565e1fa650b3d0088ed0cddee70f6ecb23ebc86e67001f7a"
+      "sha256": "8a40cfb3b484cf7befb171fc6533da3a6ea06c30e763b58ce0c7cdbb47e9fa2c"
+    },
+    {
+      "path": "adapters/opencode/candidate.test.mjs",
+      "sha256": "af52799db3666740941d7150647e55a53945279fdadb79f613de6c8276e8dc10"
     },
     {
       "path": "adapters/opencode/capabilities.json",
-      "sha256": "200da48279be28c9f750380952288a5b707f3f31c3764b1ccdcfc7cdb9c05c7a"
+      "sha256": "804afb604ed9ce086769540a6750fa306fca212525b937123f82310b783c805a"
     },
     {
       "path": "adapters/opencode/check.mjs",
-      "sha256": "654700613100da12ebb023534030399917d11f2eb1ce05c229bef5fd24eb8a99"
+      "sha256": "4603c65abe76df258e17555a1dd160ec34f73b72adcdec3db938d49d5b00a9e3"
     },
     {
       "path": "adapters/opencode/check.test.mjs",
-      "sha256": "26bc5e608be4096e43ad55a0863e00610eb6398dd827439907eb10a02466aa1f"
+      "sha256": "1ac306c3c548319011081164b6a7ba036c698a9d7fa48d0d79ff810249fd0e16"
+    },
+    {
+      "path": "adapters/opencode/native-fixture.mjs",
+      "sha256": "d0b4f4ed668e650f19298960915e21af7428a264fa77bab990f4a6c0ad52575a"
     },
     {
       "path": "adapters/opencode/normalize.mjs",
-      "sha256": "d7f1ff3d6304c0e66b637ec4f5bff921f5e2405e942357edf41ed3b913992bb1"
+      "sha256": "ccdc3d59590ed363e37110c0a3c4feea04f3b97ba247d42b4a9839c08fee0faa"
+    },
+    {
+      "path": "adapters/opencode/pstack-catalog.json",
+      "sha256": "9b2d1a502f985c0e455642aec7303a9befea91e6c75b42196559fa23a65b8b0e"
+    },
+    {
+      "path": "adapters/opencode/routing.mjs",
+      "sha256": "818d5e7b2c8a6123e97154291b24f7a894147afeee0904f3802cb882e2b4266e"
+    },
+    {
+      "path": "adapters/opencode/routing.test.mjs",
+      "sha256": "c660dda6e862b74f257366ba34515a0a99a164a86cfe89698c6734eb2e7eba4a"
+    },
+    {
+      "path": "adapters/opencode/team.mjs",
+      "sha256": "5e698f18f2d03670efa135edd591a7cb77a4079682d6c2ec9de394b7c268c5d9"
+    },
+    {
+      "path": "adapters/opencode/team.test.mjs",
+      "sha256": "f10dba7b00e80146713cc14b99d80f09bf3a2fabd1b3b5403cc338af3bb234a1"
+    },
+    {
+      "path": "adapters/opencode/validate-advisory.mjs",
+      "sha256": "1e2cbb4d9ba310d9f2263537523dda5f19292b86ffb7dedca4e66064e363ee8d"
     },
     {
       "path": "adapters/v03/README.md",
@@ -205,7 +301,7 @@
     },
     {
       "path": "core/knowledge/registry.json",
-      "sha256": "7a074eb6b2999f7af7db2917dc894a769d5dbe8645feec16781520e52fb736a9"
+      "sha256": "c41c38236a35fbed1806832813fd309c96dfef2679737670b1dd97ecbe03af93"
     },
     {
       "path": "core/knowledge/vocabulary.md",
@@ -269,7 +365,7 @@
     },
     {
       "path": "core/skills/verify.md",
-      "sha256": "85c9afbed89480c3ad69776ea2ecb0b164384efd11cfb48a85ba8f522d13acf8"
+      "sha256": "2acae5c77730f9fbd13f87067c0234e3fb12a9e0ac544b16c204c03709b34c3c"
     },
     {
       "path": "core/v03/contracts.mjs",
@@ -329,19 +425,19 @@
     },
     {
       "path": "docs/delegation-review.md",
-      "sha256": "51b163d5d6a08440f3a9da55349b81bbf18136c855f9c3b7b14ec8652fa56edc"
+      "sha256": "d007988bd6289230d80d48af211ea72b8a5c83da7a36cbfbb4ec9147719609a6"
     },
     {
       "path": "docs/engineering-principles.md",
-      "sha256": "86b81e20bf334babb048bb34209bb30eb948d239d3ae5fbb0c698fd595802bb0"
+      "sha256": "ec74e61e2ff056f957cf8344e3760d81e494a8d60acdd887d8cc016ed292c747"
     },
     {
       "path": "docs/getting-started.md",
-      "sha256": "39159b03bcb93756a71824d916c2bd3f99c30dfbb837c3b7098598f007009213"
+      "sha256": "d4119574b8842edb91d595f7b0740eeef8fe423bce03aa55111fb21d51413a7f"
     },
     {
       "path": "docs/migration-map.md",
-      "sha256": "3337dbbb28e7c29499d84613e20cf70b1e7092ba10791ec587675cde822c6bf6"
+      "sha256": "819867608eb1d005d21c44ad8e8d979fc30218e09fc3ad1113e9ffe0bd1795b7"
     },
     {
       "path": "docs/operator-guide.md",
@@ -349,23 +445,503 @@
     },
     {
       "path": "docs/runtime-adoption.md",
-      "sha256": "1b6aacbc5e80f2e89061b47f5647afd64c4a11481e54a0539964754a7161e09e"
+      "sha256": "27ad4c1420975429a6ffe1db8e6533d71cacfb1ef21322f5ca882a40f5543704"
     },
     {
       "path": "docs/security-boundaries.md",
-      "sha256": "3257e189cfcbf8deb4723541026f8e610e85f55735849742a4b50b69db4148c7"
+      "sha256": "744330f139e857b476a07c1bc1a52dbaa98eac5023d282629166247c695da42a"
     },
     {
       "path": "docs/trusted-local-v1-operator.md",
-      "sha256": "339939b25b88825591e0926c0be809a691d41894c9ac0c82d25f3e148595097b"
+      "sha256": "183b4639e4740dde0fdd5aa9d4ff675cf83cf2d2d8a9fcdf4496d8aa1c83286d"
     },
     {
       "path": "docs/v1-architecture-decision.md",
-      "sha256": "88e8cf1be9c6ad7c4facef4292f72942c496d0e25b01797768399aebc72e0e66"
+      "sha256": "cae4f581c8cc9f2515d1cbbda59eb86bdfad9c60a9c389f1cc5f6aa8f5ad7122"
+    },
+    {
+      "path": "examples/creative-task/README.md",
+      "sha256": "d00ea2953157b4461473b5e5e0d169e401dbc7cffcbab27d99cef0bf42c93ef5"
+    },
+    {
+      "path": "examples/engineering-task/README.md",
+      "sha256": "6a33d7b95cfa7ad05e6d948a45ce243880ab809eabbcaf25f63cc3d20da157d6"
+    },
+    {
+      "path": "opencode.json",
+      "sha256": "417d8b0f810900062186301acded6bbc41f1c01106298a5e7f7d74742488ce17"
     },
     {
       "path": "package.json",
-      "sha256": "3b3ad814840cf594be40da609d91a632b4ca2230315aef7d7fb5231204357c73"
+      "sha256": "e59f8ddb4546a48f24a283d17ceff1c6bd6ded6a9dd4c7c645372d68df050897"
+    },
+    {
+      "path": "pilots/v11-installer/.github/workflows/installer.yml",
+      "sha256": "e4a3432fc06dcfdb96788c435816c51ee32b815f0190d9d9e724331f45de75da"
+    },
+    {
+      "path": "pilots/v11-installer/README.md",
+      "sha256": "4c9ce3d8cb95a65fc4ba1b80265281f20fa0e405b9aef946890d8a81e0c56839"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/agents/factory-builder.md",
+      "sha256": "5fb821a25863c42fbed41b5eed4d15d9d9ebcdab912dee29934e97f6e25235b5"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/agents/factory-design-engineer.md",
+      "sha256": "f13a2883c1b375173498058ad5468ba668a71258354db2f176e74385dbddc9ee"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/agents/factory-director.md",
+      "sha256": "dc63a9a34e3c643f3f501e43081be50a1ebcdf67f661f16d0d027c924b388603"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/agents/factory-gardener.md",
+      "sha256": "2a83da36800b071f2bb5de05bcf0443017ab71a2c0b55b682046ea2e76dfba0d"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/agents/factory-performance-engineer.md",
+      "sha256": "89ef7112cdae90b55050dc533065719410417bc172ac5349cc14c8bb90471bab"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/agents/factory-research-engineer.md",
+      "sha256": "d57d0a2d8145675a5d0e25e990caaff38314d4bf4fefe10e67fb6e99de520bab"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/agents/factory-systems-architect.md",
+      "sha256": "0f9f20bb52af998a9e7f9169a46c46041edfcde4268369ac14de57e76df7b723"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/agents/factory-verifier.md",
+      "sha256": "70829968fd977adcce393efd7e7a38faa69fb567d11926b92231b4a4315eb181"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/commands/factory.md",
+      "sha256": "5a81bbafd0626d168913b620e08dbc81a2b42b5f3679718352650e90b46ce41e"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/FACTORY.md",
+      "sha256": "6fcb913b84922b077859ef73ce95d62987a115aeb0322a54fd622562baedb0ad"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/MCP.md",
+      "sha256": "2e57aba5e005055b0c5b39b75d08cd28d269c6be11204f834d7d3ab9c3afedf5"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/adapters/opencode/README.md",
+      "sha256": "8a40cfb3b484cf7befb171fc6533da3a6ea06c30e763b58ce0c7cdbb47e9fa2c"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/adapters/opencode/normalize.mjs",
+      "sha256": "ccdc3d59590ed363e37110c0a3c4feea04f3b97ba247d42b4a9839c08fee0faa"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/adapters/opencode/pstack-catalog.json",
+      "sha256": "9b2d1a502f985c0e455642aec7303a9befea91e6c75b42196559fa23a65b8b0e"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/adapters/opencode/routing.mjs",
+      "sha256": "818d5e7b2c8a6123e97154291b24f7a894147afeee0904f3802cb882e2b4266e"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/adapters/opencode/team.mjs",
+      "sha256": "5e698f18f2d03670efa135edd591a7cb77a4079682d6c2ec9de394b7c268c5d9"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/adapters/opencode/validate-advisory.mjs",
+      "sha256": "1e2cbb4d9ba310d9f2263537523dda5f19292b86ffb7dedca4e66064e363ee8d"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/constitution.md",
+      "sha256": "15ea80b4b6f3827a28b720f7b062588370f14d3ca449c7c113ac1c63becd5277"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/contracts/records.schema.json",
+      "sha256": "b510cf4aa661067279537bea28a1348aff2d214dec5c111d1db696ce0eb3e9d0"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/creative/art-direction.md",
+      "sha256": "8cc1c97d3b7cb6c3a947ef16e7524b795c046c12eceb9347b458aa8ce99677ab"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/creative/design-systems.md",
+      "sha256": "8528252b2377b0ad9450c459ab30a4c1f450a9f698a89dfff1c76abc6add7812"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/creative/interaction-design.md",
+      "sha256": "3893410e765358532821bd6a92d7525df8bbe3fbcd68b4174bec65f6eca378da"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/creative/motion-design.md",
+      "sha256": "931ae76d6834e45976818e1701671ffa70c3fca88ad223df1154ed060447c51d"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/creative/responsive-design.md",
+      "sha256": "cf43af1175fac578a0761cf08745e850357c50d6596b6f61f175b62ebf61ac70"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/creative/visual-review.md",
+      "sha256": "b1408953324e6fad031751b7470cf139d8aa0723d456609e4215e33fd097f974"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/engineering/architecture.md",
+      "sha256": "efd3934eee3bd08343292292cec9e8df4ef704efbda2b10d26f6af4beac5a9a6"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/engineering/debugging.md",
+      "sha256": "1dd3fa98892eca8cfe7a790ed67ee63afd9863be691fda10893217a781ea0680"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/engineering/implementation.md",
+      "sha256": "9ccd4d9f8846b044b507d146cd1c4756e09f7a02d4b0e00b754aa71f3c4d1b3b"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/engineering/maintainability.md",
+      "sha256": "5d3a5b7f53933e472a56d1ce6b2245b3efe7d812b510b0ccf50d35204400e306"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/engineering/performance.md",
+      "sha256": "81e8e7c9bd7afce51bc018ae6ec55f8ef11b664ce115d9b8a126d7a07e1c877b"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/engineering/security.md",
+      "sha256": "be6a9b19d5c784bdbe5ef61c3bb9e08937447840f814a6619cbaa5a567b3dc57"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/engineering/testing.md",
+      "sha256": "6812566f70cb61e40552316beda837f6253ae555bde6d97942a92583e17dd682"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/knowledge/registry.json",
+      "sha256": "c41c38236a35fbed1806832813fd309c96dfef2679737670b1dd97ecbe03af93"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/knowledge/vocabulary.md",
+      "sha256": "934acaab1ed5a393cdb9ecf4e142e911282af81e73b66a7e8331a9cbcfe755ff"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/policies/baseline.json",
+      "sha256": "da01b739398e0029f7eadde59c209fe333e51665e52f6b5091c0f47a123391e6"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/roles/builder.md",
+      "sha256": "92e65f09738d0c8d65a15894d302cb8a38dcfbfe285079499411371d88804c16"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/roles/director.md",
+      "sha256": "3555c44bb3065af538c270b4554d5fb41439ec28484b7991b00527b4337aaa63"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/roles/gardener.md",
+      "sha256": "f09d0bf5b57b449144e1a1c6ecff1bcb315a26f371c37b9b7e33a7f5d2befbc4"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/roles/specialists.md",
+      "sha256": "3dc201a9e8a477753c19fed493b047ecad1249563481041d26682e62f2f653fa"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/roles/verifier.md",
+      "sha256": "93b2821fd8c05f1d24fb224c113c6c075843c677b480492ca7fc42e2b6baaf8e"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/skills/build.md",
+      "sha256": "ce67a0c5f341cd7ed6964561acadb3db9c8c66a3cbafe6a65ca135e5e1e5d616"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/skills/critique.md",
+      "sha256": "c66fd4c5204b9e3babc298d8192491322a7983ef2642eb873f75a8f15b4c2fd3"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/skills/design-references.md",
+      "sha256": "bbc7e6eadda61678a93e4a31bfb0f2767e57ade8095fdee0357e47b3ffb3a44b"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/skills/design.md",
+      "sha256": "6080466fce7d8b2049298de1073f57a6656506d03a64f4c438e9cbeb9d4bc94d"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/skills/garden.md",
+      "sha256": "383a7e69e4b4dfa4aea2716edaf2c0c9a1c885a63c52f96e74b15048c88997b5"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/skills/investigate.md",
+      "sha256": "906bc3e50cd3031a36b45d11d670cac06a7c90de87c5310012ab46f6b5d16d03"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/skills/plan.md",
+      "sha256": "7687d6aaaa14069803b197eccf4bbd5d2f14f01bf915593e79b405780a5a3eb0"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/skills/understand.md",
+      "sha256": "53ca6bbaa3872bc7d927db1638b3dce4353e73a9936fa168e86aef30e78fca08"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/skills/verify.md",
+      "sha256": "2acae5c77730f9fbd13f87067c0234e3fb12a9e0ac544b16c204c03709b34c3c"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/v03/contracts.mjs",
+      "sha256": "ab73fce46f58fcfeef2b1f8935dad15355bab6db933c9c5c6254266f0816d182"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/workflows/bug-fixing.md",
+      "sha256": "bb9fbaf96c81ef83c7007038c8e01765ba799fa0ddb1408a414bc33eea429281"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/workflows/creative-development.md",
+      "sha256": "e87af35975fbc16ca174d0759265faa245a30e431d649f5f28b6accb06016fea"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/workflows/feature-development.md",
+      "sha256": "aad3087d5e872cd53a1b6f9a3b69043a3ba36cc8f5612c6519448c01327d7c7e"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/workflows/operation.md",
+      "sha256": "b2690bccf1b788643a31d3e7ee14d125e2d41ff069286850b7ea3931f273416e"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/workflows/refactoring.md",
+      "sha256": "504c9fb2982ccc2e37c595481ed339046cc502ff6c5cde92d7a60e550bc11730"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/core/workflows/verification-and-repair.md",
+      "sha256": "ad150d11c9fd0794adc7ce538b42eaa122cf7bbc258d5d215d76f5b37c10918b"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/delegation/README.md",
+      "sha256": "f418d8a53ccc47608581e484c887ac383632b85b7d60059ccc952df10c5f7911"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/delegation/contract.mjs",
+      "sha256": "ee733a979a3eb625f228c710c7d3bc975ff5f65d3996d57a05c82c0795969f9d"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/delegation/validate-plan.mjs",
+      "sha256": "cda6172cd882a2360c380079b346504d9a66435b92d90a62c10aebd1c8c97751"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/docs/architecture.md",
+      "sha256": "5dbe489dd790fdf18bb6c8233f96e99457d42c464dd8981b6912c92b5fcee709"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/docs/engineering-principles.md",
+      "sha256": "ec74e61e2ff056f957cf8344e3760d81e494a8d60acdd887d8cc016ed292c747"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/docs/security-boundaries.md",
+      "sha256": "744330f139e857b476a07c1bc1a52dbaa98eac5023d282629166247c695da42a"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/opencode/validate-advisory.mjs",
+      "sha256": "705653fc8934c2a922c2bd7a789505bd523b97dc2c68c1ef17067f090c97cc3d"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/opencode/validate-plan.mjs",
+      "sha256": "01f92468dfa2d83fa0d398c48391e975cfb5823dae2c52f3b417ac9f33ac5b37"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/tools/engine.mjs",
+      "sha256": "c45bb8fbefd18d027bde4ea0e74a56495b8dc8b4cc04267a9e8ae0c13e7f5748"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/tools/factory.mjs",
+      "sha256": "95bee8c2d4c22da19a5f928db9d0936f9db95138510145efe963f93d960f134a"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/runtime/tools/support.mjs",
+      "sha256": "2de7b87e0e16a959ed70ef2e2d8406662b63d6e6cae190fb67cb87027fb00c8a"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/skills/factory-build/SKILL.md",
+      "sha256": "474c56cf80068ff4c94894b364168745ce7018a59e7889b47ec299ad824e5e1f"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/skills/factory-critique/SKILL.md",
+      "sha256": "42b17dae487e025bbbf0e681e251cf0b63b9fec4c2f03cd7599be25cfc2a4cda"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/skills/factory-design-references/SKILL.md",
+      "sha256": "211c202889f4d3a396635788a3f44d7a52e5a3877f39eb6f47e8debd12e0905e"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/skills/factory-design/SKILL.md",
+      "sha256": "5b0b534206d5e9b111ffcd83daa22fc7d57d3138952cdd778baf05139e271346"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/skills/factory-garden/SKILL.md",
+      "sha256": "0c7983ee4b05fc5ab7ca062f20d0501ca3a6e990ffc853ec25bdb85e63e8bf5f"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/skills/factory-investigate/SKILL.md",
+      "sha256": "e6f3004d5271892c4902c78b22a7799bf24f04f5321f24d18e27651ad40c470a"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/skills/factory-plan/SKILL.md",
+      "sha256": "e866d42d3d2c1cfb737a3d0484b956c2de663010db684bb45104873aabf67c13"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/skills/factory-pstack-architecture/SKILL.md",
+      "sha256": "aca43e2a3c114c99b75b731876be961b2471965633b829e546788e081f22ac54"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/skills/factory-pstack-design/SKILL.md",
+      "sha256": "4c991d4fd33e8b5344d5c4b53be846f3eb52e7f2700642a160d2740297edfe9f"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/skills/factory-pstack-discovery/SKILL.md",
+      "sha256": "b75b6602cc5e1819ff0a5f8f38dda7f6a30cab83cf36704d4b8579070447b24c"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/skills/factory-pstack-engineering/SKILL.md",
+      "sha256": "5a92dbb8088d678a81c0546e1dd1c53c55869f9a3a7db558927ff22d13d0900f"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/skills/factory-pstack-learning/SKILL.md",
+      "sha256": "33c8d6362db4d9c87cf1764c1704c007e4f0cd210b738098508362158f6293e8"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/skills/factory-pstack-orchestration/SKILL.md",
+      "sha256": "bb5eca981762130ba8cf24e20504d86d2d284886d6e610552ce36f86824e7f3b"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/skills/factory-pstack-performance/SKILL.md",
+      "sha256": "6cf4c5eab657d8ca93dd81e7af910c647f0374e20e212a7a3c8c882a7e7376ec"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/skills/factory-pstack-verification/SKILL.md",
+      "sha256": "3b04c3709931c89cb6c9cf1de6f1f70ebcf931c6543c6cbd09576b2fe6dfc490"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/skills/factory-understand/SKILL.md",
+      "sha256": "e4326fde1057a2c121cf72c54ea248a0ef05f0a418fd7037cc162beb3678f8f6"
+    },
+    {
+      "path": "pilots/v11-installer/assets/opencode/skills/factory-verify/SKILL.md",
+      "sha256": "aaaf175f8b0441710753203f01d19ddc97a5f8fd64512bee1b75aa5d839e2e06"
+    },
+    {
+      "path": "pilots/v11-installer/assets/reference.json",
+      "sha256": "3c9abdb92369888f72839c84db6db67e74b45dea7a11544be1dd3319da77e91f"
+    },
+    {
+      "path": "pilots/v11-installer/assets/roles/builder.md",
+      "sha256": "92e65f09738d0c8d65a15894d302cb8a38dcfbfe285079499411371d88804c16"
+    },
+    {
+      "path": "pilots/v11-installer/assets/roles/director.md",
+      "sha256": "550b7b09a78429884a9c31511181fe7c03d1cd9056172b06e9c8ba782197150d"
+    },
+    {
+      "path": "pilots/v11-installer/assets/roles/gardener.md",
+      "sha256": "f09d0bf5b57b449144e1a1c6ecff1bcb315a26f371c37b9b7e33a7f5d2befbc4"
+    },
+    {
+      "path": "pilots/v11-installer/assets/roles/specialists.md",
+      "sha256": "3dc201a9e8a477753c19fed493b047ecad1249563481041d26682e62f2f653fa"
+    },
+    {
+      "path": "pilots/v11-installer/assets/roles/verifier.md",
+      "sha256": "93b2821fd8c05f1d24fb224c113c6c075843c677b480492ca7fc42e2b6baaf8e"
+    },
+    {
+      "path": "pilots/v11-installer/assets/skills/build.md",
+      "sha256": "ce67a0c5f341cd7ed6964561acadb3db9c8c66a3cbafe6a65ca135e5e1e5d616"
+    },
+    {
+      "path": "pilots/v11-installer/assets/skills/critique.md",
+      "sha256": "c66fd4c5204b9e3babc298d8192491322a7983ef2642eb873f75a8f15b4c2fd3"
+    },
+    {
+      "path": "pilots/v11-installer/assets/skills/design-references.md",
+      "sha256": "bbc7e6eadda61678a93e4a31bfb0f2767e57ade8095fdee0357e47b3ffb3a44b"
+    },
+    {
+      "path": "pilots/v11-installer/assets/skills/design.md",
+      "sha256": "123fb76f27bb383f32fe9146a5e4ec4f72385a27bbced5b638b5d19b5c9df3de"
+    },
+    {
+      "path": "pilots/v11-installer/assets/skills/garden.md",
+      "sha256": "383a7e69e4b4dfa4aea2716edaf2c0c9a1c885a63c52f96e74b15048c88997b5"
+    },
+    {
+      "path": "pilots/v11-installer/assets/skills/investigate.md",
+      "sha256": "906bc3e50cd3031a36b45d11d670cac06a7c90de87c5310012ab46f6b5d16d03"
+    },
+    {
+      "path": "pilots/v11-installer/assets/skills/plan.md",
+      "sha256": "7687d6aaaa14069803b197eccf4bbd5d2f14f01bf915593e79b405780a5a3eb0"
+    },
+    {
+      "path": "pilots/v11-installer/assets/skills/understand.md",
+      "sha256": "53ca6bbaa3872bc7d927db1638b3dce4353e73a9936fa168e86aef30e78fca08"
+    },
+    {
+      "path": "pilots/v11-installer/assets/skills/verify.md",
+      "sha256": "f7caf0f534bc39dcd40b17f3885338421099d02ab4ebf9294156ed364ed8ab36"
+    },
+    {
+      "path": "pilots/v11-installer/bin/bootstrap.mjs",
+      "sha256": "1d399da1d85ae3e94d80c888f61f91e74bc0a3c09b27a74fc1b9196e4ffaa967"
+    },
+    {
+      "path": "pilots/v11-installer/bin/factory.mjs",
+      "sha256": "daf9e527d44ae09c2e86ed63cf128ff2eadec81c2ffd0951506d45f740ba85d5"
+    },
+    {
+      "path": "pilots/v11-installer/bin/pack-release.mjs",
+      "sha256": "9ed2f144edd5448f48c2d141f334751c7ad27c6dcbb39651f2448d3d32a5e6ff"
+    },
+    {
+      "path": "pilots/v11-installer/catalog/mcp.json",
+      "sha256": "65d7aeb8689e26213a819d652de77b05c4a4472adf649f4a5d52f9b604111384"
+    },
+    {
+      "path": "pilots/v11-installer/checks/installer.test.mjs",
+      "sha256": "7592993f3a611834e1a21992dc1e9ab78617fc8f1c2742d2f0f2b2e9966b5476"
+    },
+    {
+      "path": "pilots/v11-installer/checks/loopback-server.mjs",
+      "sha256": "85d7134934c9b8420a66068443a939a08f28500f3bc96fdc1264ad868aa0a514"
+    },
+    {
+      "path": "pilots/v11-installer/ci/matrix.yml",
+      "sha256": "e4a3432fc06dcfdb96788c435816c51ee32b815f0190d9d9e724331f45de75da"
+    },
+    {
+      "path": "pilots/v11-installer/package.json",
+      "sha256": "63df72dfcb80f240a3caf3119061fb2d421f01f11a2a3a10ab954171a19b3353"
+    },
+    {
+      "path": "pilots/v11-installer/src/archive.mjs",
+      "sha256": "03b37f68407e0cee6728b6bd78a13b035fb71dfcd21f7e17f5a361f3a28cc2c2"
+    },
+    {
+      "path": "pilots/v11-installer/src/cli.mjs",
+      "sha256": "cf749ab096631be093298e6d62f828b0487e076858ebe1167a0839d94eead239"
+    },
+    {
+      "path": "pilots/v11-installer/src/files.mjs",
+      "sha256": "e8c82e3821e864da4ab3ec631deac21f2c3ee5f828afc703adecda28e11b7835"
+    },
+    {
+      "path": "pilots/v11-installer/src/mcp.mjs",
+      "sha256": "a5c9e8c54b7b53a8e06684ba05732beecaf4d442ae62a49134e890625c3accd4"
+    },
+    {
+      "path": "pilots/v11-installer/src/opencode.mjs",
+      "sha256": "2c39d6c6a136ff9f575433ce17a9695ac6b0992c507868d7b6925c1210389399"
+    },
+    {
+      "path": "pilots/v11-installer/src/os.mjs",
+      "sha256": "d278323f313c1928d706e2545514f11485020740ee7bb851315599b28ef80b3f"
+    },
+    {
+      "path": "pilots/v11-installer/src/platforms.mjs",
+      "sha256": "d90c7925a5caeb9373e67b42807d17732184c28a78cf92520db06af3aa19090f"
+    },
+    {
+      "path": "pilots/v11-installer/src/transaction.mjs",
+      "sha256": "9f396410cdd2f5bc9f3cbfb9209aa3ee7abf533318c5d472a458baf360d742eb"
     },
     {
       "path": "runtime/README.md",
@@ -420,6 +996,18 @@
       "sha256": "88f035a6d17a290168008107ac6cae5822e098bec389583c3e60f2cdc1559a61"
     },
     {
+      "path": "tests/pilots/browser.mjs",
+      "sha256": "d1ecf63267d8b717b14c886d3ea52f98a62ea30230cfffe8244045bf9aad1c64"
+    },
+    {
+      "path": "tests/pilots/duration.mjs",
+      "sha256": "fff30ccd09cf5d7852d75a753abf0c0e7c7e4bd49b2b093d6e54e27d96ff9212"
+    },
+    {
+      "path": "tests/pilots/seed.mjs",
+      "sha256": "e16409427479f432f4cbd4ea61d0fa5d814e62556307943eafeda6cb6e933427"
+    },
+    {
       "path": "tests/v02/approval.test.mjs",
       "sha256": "52b11d97a11bb0753babec9893c2125a3a6adc2e09f64e9e38347f18d1f8fc80"
     },
@@ -441,7 +1029,7 @@
     },
     {
       "path": "tools/README.md",
-      "sha256": "5ee6d8f9a073b98d559635dcb4f93daf22f089026057662770e8bdceaf91ca13"
+      "sha256": "9fd127e094111e3dbb2c5060cd1c3f51c60e9a17d9c9f126322df8099d204ce2"
     },
     {
       "path": "tools/engine.mjs",

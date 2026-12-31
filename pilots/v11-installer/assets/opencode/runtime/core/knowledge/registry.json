@@ -1,0 +1,113 @@
+[
+  {
+    "domain": "software engineering",
+    "definition": "An invariant is a condition that must hold across all reachable states.",
+    "problem": "Plausible units can compose into impossible outputs.",
+    "applies": "State transitions and normalization",
+    "excludes": "Subjective design preferences",
+    "roles": [
+      "Builder",
+      "Verifier"
+    ],
+    "implementation": "Identify bounded fields and conservation of input.",
+    "verification": "Exercise immediately before, at and beyond each boundary.",
+    "mistakes": "Only testing typical inputs.",
+    "provenance": "Operator §11 and pilot A seed",
+    "review": "Review at the next baseline revision or after a contrary observation."
+  },
+  {
+    "domain": "verification",
+    "definition": "A behavior map links a user action to a repeatable observation.",
+    "problem": "A green build may conceal wrong behavior.",
+    "applies": "Runtime products",
+    "excludes": "Pure documentation edits",
+    "roles": [
+      "Verifier"
+    ],
+    "implementation": "Capture exit, stderr, stdout and primary side effect.",
+    "verification": "Run a known failing case and a passing control.",
+    "mistakes": "Asserting only process success.",
+    "provenance": "Verification skill example, docs/references.md",
+    "review": "Review at the next baseline revision or after a contrary observation."
+  },
+  {
+    "domain": "web UI/UX",
+    "definition": "A thumbnail must communicate differences at its actual display size.",
+    "problem": "Complex art loses recognizability when reduced.",
+    "applies": "Visual browsing interfaces",
+    "excludes": "Text-only APIs",
+    "roles": [
+      "UI/UX Designer",
+      "Design Critic"
+    ],
+    "implementation": "Compare artwork and control at narrow widths.",
+    "verification": "Inspect controls after switching at 320 and 390 pixels.",
+    "mistakes": "Inferring legibility from desktop width.",
+    "provenance": "Operator §10 creative verification. Candidate applications require review.",
+    "review": "Review at the next baseline revision or after a contrary observation."
+  },
+  {
+    "domain": "motion",
+    "definition": "Interaction feedback indicates a state change over time.",
+    "problem": "Movement can obscure content or cause discomfort.",
+    "applies": "Animated interface updates",
+    "excludes": "Static reports",
+    "roles": [
+      "Motion Designer",
+      "Verifier"
+    ],
+    "implementation": "Keep an immediate state indicator and honor reduced motion.",
+    "verification": "Exercise both preferences and check the final state.",
+    "mistakes": "Depending on animation for correctness.",
+    "provenance": "Operator §10",
+    "review": "Review at the next baseline revision or after a contrary observation."
+  },
+  {
+    "domain": "product development",
+    "definition": "An outcome contract translates a wish into observed behavior.",
+    "problem": "Unmeasurable requests allow arbitrary completion claims.",
+    "applies": "An aspirational objective",
+    "excludes": "A fixed test rerun",
+    "roles": [
+      "Director",
+      "Product Strategist"
+    ],
+    "implementation": "Record baseline, target, limits and exclusions.",
+    "verification": "Trace each criterion to an observation.",
+    "mistakes": "Treating a desired speedup as achieved.",
+    "provenance": "Operator §9",
+    "review": "Review at the next baseline revision or after a contrary observation."
+  },
+  {
+    "domain": "security",
+    "definition": "Least authority confines each actor to required operations.",
+    "problem": "Broad ambient access exceeds the assigned work.",
+    "applies": "Tool dispatch and handoffs",
+    "excludes": "Visual quality scoring",
+    "roles": [
+      "Director",
+      "Security and Performance Reviewer"
+    ],
+    "implementation": "Map each permission to an actual enforcement boundary.",
+    "verification": "Probe a controlled denial inside a disposable fixture.",
+    "mistakes": "Confusing written policy with sandboxing.",
+    "provenance": "Operator §§16–17 and evidence/runtime.md",
+    "review": "Review at the next baseline revision or after a contrary observation."
+  },
+  {
+    "domain": "business automation",
+    "definition": "Idempotency makes a repeated action preserve the intended effect.",
+    "problem": "Retries can duplicate irreversible work.",
+    "applies": "Recoverable event processing",
+    "excludes": "Independent requests that should both execute",
+    "roles": [
+      "Automation Engineer",
+      "Verifier"
+    ],
+    "implementation": "Use stable business identifiers and define duplicate semantics.",
+    "verification": "Replay a synthetic event after simulated interruption.",
+    "mistakes": "Testing only clean first runs.",
+    "provenance": "Original design example for operator §11",
+    "review": "Review at the next baseline revision or after a contrary observation."
+  }
+]

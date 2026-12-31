@@ -1,10 +1,10 @@
 ---
 name: factory-investigate
-description: Software Factory wrapper for the canonical investigate skill. Trace the actual system and invariants before any edit.
+description: Ostack wrapper for the canonical investigate skill. Trace the actual system and invariants before any edit.
 ---
 # factory-investigate
 
-Thin project-local wrapper. The canonical procedure is `core/skills/investigate.md`; read and follow it. The Universal Core stays canonical and this file only adds Software Factory routing and priorities.
+Thin project-local wrapper. The canonical procedure is `core/skills/investigate.md`; read and follow it. The Universal Core stays canonical and this file only adds Ostack routing and priorities.
 
 ## Load with this skill
 - `core/skills/investigate.md`

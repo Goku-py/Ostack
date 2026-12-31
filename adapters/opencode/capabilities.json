@@ -2,25 +2,25 @@
   {
     "name": "project-local-agents",
     "available": true,
-    "classification": "UNVERIFIED",
-    "boundary": "Project agent files define tool permission rules. OpenCode 2.6.7 discovery was observed historically. Verify discovery and live tool enforcement on the active host. Tool rules do not confine OS processes.",
-    "evidence": "opencode debug agents --standalone; node adapters/opencode/check.mjs",
+    "classification": "ENFORCED",
+    "boundary": "Project .opencode/agents/*.md files are discovered by OpenCode v2.6.7 as custom agents; ordered permission rules are applied at the tool boundary with built-in defaults prepended. Boundary covers tool calls only, not OS processes.",
+    "evidence": "opencode debug agents --standalone; node adapters/opencode/check.mjs; evidence/observations/opencode-native-20261229-01/builder/handover-stop.json",
     "fallback": "Use the generic adapter with procedural roles or block mandatory native controls"
   },
   {
     "name": "project-local-skills",
     "available": true,
     "classification": "UNVERIFIED",
-    "boundary": "Project skill wrappers provide guidance. Confirm native skill loading in the active host.",
-    "evidence": "node adapters/opencode/check.mjs",
+    "boundary": "Project skill loading is visible in a partial Director session; the native fixture did not complete, and skill content is guidance, not an enforcement boundary.",
+    "evidence": "evidence/observations/opencode-native-20261229-01/native/pass1/director-1.jsonl; evidence/observations/opencode-native-20261229-01/builder/handover-stop.json; node adapters/opencode/check.mjs",
     "fallback": "Read canonical core/skills files directly and record the deviation"
   },
   {
     "name": "native-delegation",
     "available": true,
     "classification": "UNVERIFIED",
-    "boundary": "Native dispatch requires observation in the active host. Static permission rules do not authenticate actors or enforce task-specific scope.",
-    "evidence": "Current host qualification required",
+    "boundary": "A partial native Director session dispatched a Builder and recorded a child session; static permission rules restrict targets. A blocked/declined subagent probe did not establish an actual unauthorized-call denial, and no Verifier, repair or completed native workflow was observed. No actor authentication or task-scope enforcement.",
+    "evidence": "evidence/observations/opencode-native-20261229-01/native/pass1/director-1.jsonl; evidence/observations/opencode-native-20261229-01/native/pass1/probe-director-subagent.jsonl; evidence/observations/opencode-native-20261229-01/builder/handover-stop.json",
     "fallback": "Report delegation unavailable and require an approved sequential fallback with independent human review"
   },
   {
@@ -28,31 +28,31 @@
     "available": true,
     "classification": "PROCEDURAL",
     "boundary": "Task-scoped exclusive paths come from Director assignments and Builder cooperation; OpenCode edit permissions are role-level globs, not per-task reservations, and Builder can edit any non-protected path. Director inspects changed paths against the assignment.",
-    "evidence": ".opencode/agents/factory-builder.md; adapters/opencode/check.mjs",
+    "evidence": ".opencode/agents/factory-builder.md; adapters/opencode/check.mjs; evidence/observations/opencode-native-20261229-01/builder/handover-stop.json",
     "fallback": "Serialize tasks, use separate approved plans for sequential edits and require independent human review"
   },
   {
     "name": "verifier-product-readonly",
     "available": true,
     "classification": "UNVERIFIED",
-    "boundary": "Static verifier rules deny product edits and allow verifier evidence and narrow shell checks. Live enforcement requires independent qualification.",
-    "evidence": ".opencode/agents/factory-verifier.md; adapters/opencode/check.mjs",
+    "boundary": "Static factory-verifier rules deny product edits and allow only verifier evidence plus narrow shell checks; no fixture Verifier session or live Verifier product-write denial was observed. Tool rules do not confine allowed processes or OS access.",
+    "evidence": ".opencode/agents/factory-verifier.md; adapters/opencode/check.mjs; evidence/observations/opencode-native-20261229-01/builder/handover-stop.json",
     "fallback": "Stop and block verification if any product write succeeds or a mandatory check is unavailable; require human review"
   },
   {
     "name": "narrow-shell-allowlist",
     "available": true,
     "classification": "UNVERIFIED",
-    "boundary": "Static ordered shell rules deny unlisted commands. Pattern matching does not confine allowed commands or spawned processes.",
-    "evidence": ".opencode/agents/factory-verifier.md; adapters/opencode/check.test.mjs",
+    "boundary": "Static ordered shell permission rules deny unlisted commands; the incomplete fixture did not establish a completed live Verifier shell-allowlist probe. Pattern matching does not confine allowed commands, chained arguments or spawned processes.",
+    "evidence": ".opencode/agents/factory-verifier.md; adapters/opencode/check.test.mjs; evidence/observations/opencode-native-20261229-01/builder/handover-stop.json",
     "fallback": "Deny the operation, stop, and require a trusted reviewer for commands outside the observed allowlist"
   },
   {
     "name": "fresh-review",
     "available": true,
     "classification": "UNVERIFIED",
-    "boundary": "Require a fresh independent verifier context or independent human review. Sessions may share host files and permissions.",
-    "evidence": ".opencode/agents/factory-verifier.md",
+    "boundary": "Fresh independent Verifier contexts are required procedurally, but the native fixture stopped before any Verifier round. No identity attestation, signed record or separate OS principal is established; sessions share host files and permissions.",
+    "evidence": "evidence/observations/opencode-native-20261229-01/builder/handover-stop.json; .opencode/agents/factory-verifier.md",
     "fallback": "Obtain an independent human review before readiness"
   },
   {
@@ -60,7 +60,7 @@
     "available": true,
     "classification": "ENFORCED",
     "boundary": "adapters/opencode/normalize.mjs validates the exact supplied handover envelope against independently supplied context (task, actor, 64-hex revision, allowed paths, dependencies) using the neutral V0.3 validator. It does not attest runtime origin, command truth or evidence existence.",
-    "evidence": "node --test adapters/opencode/check.test.mjs; adapters/opencode/normalize.mjs",
+    "evidence": "node --test adapters/opencode/check.test.mjs; adapters/opencode/normalize.mjs; evidence/observations/opencode-native-20261229-01/builder/handover-stop.json",
     "fallback": "Reject the handover and recompute the live revision before any acceptance decision"
   },
   {
@@ -75,8 +75,8 @@
     "name": "session-interruption",
     "available": true,
     "classification": "UNVERIFIED",
-    "boundary": "Verify stop acknowledgement and residual processes in the active host.",
-    "evidence": "Current host qualification required",
+    "boundary": "CLI process control can stop a run, but no managed stop acknowledgement or residual-process audit was tested in this run.",
+    "evidence": "evidence/observations/opencode-native-20261229-01/native/pass2/workflow-failure.json; evidence/observations/opencode-native-20261229-01/builder/handover-stop.json",
     "fallback": "Stop dispatch, terminate managed processes and report residual uncertainty for human confirmation"
   },
   {
@@ -84,7 +84,7 @@
     "available": false,
     "classification": "UNSUPPORTED",
     "boundary": "Child sessions share the host and repository; permission rules are tool-layer controls, and allowed shell commands can run trusted code with host access. No OS sandbox, container or separate user principal is used.",
-    "evidence": ".opencode/agents/factory-builder.md; adapters/opencode/check.mjs",
+    "evidence": ".opencode/agents/factory-builder.md; adapters/opencode/check.mjs; evidence/observations/opencode-native-20261229-01/builder/handover-stop.json",
     "fallback": "Block workloads requiring OS isolation or untrusted code execution"
   },
   {
@@ -108,14 +108,14 @@
     "available": false,
     "classification": "UNSUPPORTED",
     "boundary": "OpenCode reports token usage in session records but enforces no per-task token cap; budgets are procedural wall-clock and repair-limit instructions.",
-    "evidence": "adapters/opencode/README.md",
+    "evidence": "adapters/opencode/README.md; evidence/observations/opencode-native-20261229-01/builder/handover-stop.json",
     "fallback": "Refuse a required hard token cap or require an external metered boundary"
   },
   {
     "name": "git-history",
     "available": false,
     "classification": "UNSUPPORTED",
-    "boundary": "Factory roles deny Git shell commands. Respect host trust restrictions and use content fingerprints for approved paths.",
+    "boundary": "No Git operations are used; this checkout has an unresolved Git ownership mismatch and factory roles deny git shell commands. Revisions use content hashes over tracked paths.",
     "evidence": "AGENTS.md; adapters/opencode/README.md; tools/support.mjs",
     "fallback": "Use deterministic manifest and content hashes for approved fixtures only"
   },

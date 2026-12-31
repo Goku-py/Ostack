@@ -1,19 +1,22 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
   ROOT, parseFrontmatter, readAgentFiles, validateAgentConfig, effectiveEffect, globMatch,
   validateCapabilityRecords, validateCapabilityEvidence, validateCapabilitiesFile,
-  validateSkillAndCommandFiles, validateDesignDocs, validateNormalizer
+  validateSkillAndCommandFiles, validateDesignDocs, validateNormalizer, validateDefaultAgent, validatePstackFiles
 } from './check.mjs'
 import {
   normalizeHandover, normalizeCapability, normalizeDecision, capabilityDecision
 } from './normalize.mjs'
+import { FACTORY_AGENT_IDS, SPECIALIST_IDS, FINAL_VERIFIER_ID, LEAD_AGENT_ID } from './team.mjs'
 
 const wrap = (type, value) => ({ runtime: 'opencode', mode: 'native', [type]: value })
 const revision = 'a'.repeat(64)
 const stale = 'b'.repeat(64)
+const finalContext = { nativeAgentId: FINAL_VERIFIER_ID, role: 'verifier' }
 const handover = {
   taskId: 'fixture-build',
   actor: 'builder-impl',
@@ -75,10 +78,10 @@ test('OpenCode decisions enforce transitions, stale verification and repair exha
   assert.equal(normalizeDecision(wrap('decision', { from: 'APPROVED', to: 'READY_FOR_REVIEW' })).ok, false)
   assert.equal(normalizeDecision(wrap('decision', {
     from: 'VERIFYING', to: 'VERIFIED', revision, verifiedRevision: revision
-  })).ok, true)
+  }), finalContext).ok, true)
   assert.equal(normalizeDecision(wrap('decision', {
     from: 'VERIFYING', to: 'VERIFIED', revision, verifiedRevision: stale
-  })).ok, false)
+  }), finalContext).ok, false)
   assert.equal(normalizeDecision(wrap('decision', {
     from: 'VERIFIED', to: 'READY_FOR_REVIEW', revision: stale, verifiedRevision: revision
   })).ok, false)
@@ -127,14 +130,22 @@ test('project capabilities.json records validate and classify boundaries honestl
     assert.equal(capabilityDecision(wrap('capability', record), true).ok, false, record.name)
   }
   const byName = Object.fromEntries(records.map(record => [record.name, record]))
-  for (const name of ['handover-normalization'])
+  for (const name of ['project-local-agents', 'handover-normalization'])
     assert.equal(byName[name].classification, 'ENFORCED', name)
   for (const name of ['exclusive-write-ownership'])
     assert.equal(byName[name].classification, 'PROCEDURAL', name)
-  for (const name of ['project-local-agents', 'project-local-skills', 'native-delegation', 'verifier-product-readonly',
+  for (const name of ['project-local-skills', 'native-delegation', 'verifier-product-readonly',
     'narrow-shell-allowlist', 'fresh-review'])
     assert.equal(byName[name].classification, 'UNVERIFIED', name)
   assert.deepEqual(validateCapabilityEvidence(records), [])
+  const historicalCitation = [{ ...capability,
+    evidence: 'evidence/observations/opencode-native-20261229-01/builder/handover-stop.json' }]
+  assert.ok(validateCapabilityEvidence(historicalCitation, join(ROOT, 'missing-fixture'),
+    { historical:true }).some(error => error.includes('missing evidence')))
+  assert.deepEqual(validateCapabilityEvidence(historicalCitation, join(ROOT, 'missing-fixture')), [])
+  assert.ok(validateCapabilityEvidence([{ ...capability,
+    evidence: 'evidence/observations/opencode-native-20261229-01/native/pass1/workflow-summary.json'
+  }]).some(error => error.includes('missing evidence')))
   const missingCitation = [{ ...capability, evidence: 'adapters/missing-fixture.json' }]
   assert.ok(validateCapabilityEvidence(missingCitation).some(error => error.includes('missing evidence')))
   assert.ok(validateCapabilityRecords(records.map(record => record.name === 'verifier-product-readonly'
@@ -266,8 +277,9 @@ test('permission helpers apply last-match-wins and reject broken factory configu
     'edit', 'pilots/p/file.mjs'), 'deny')
 
   const files = readAgentFiles()
-  assert.deepEqual(files.map(agent => agent.id).sort(),
-    ['factory-builder', 'factory-director', 'factory-gardener', 'factory-verifier'])
+  assert.deepEqual(files.map(agent => agent.id).sort(), [...FACTORY_AGENT_IDS].sort())
+  assert.deepEqual(validateDefaultAgent(), [])
+  assert.deepEqual(validatePstackFiles(), [])
   assert.deepEqual(validateAgentConfig(files), [])
 
   const missing = structuredClone(files).filter(agent => agent.id !== 'factory-verifier')
@@ -283,11 +295,45 @@ test('permission helpers apply last-match-wins and reject broken factory configu
     .permissions.find(rule => rule.action === 'edit' && rule.resource === 'core/**').effect = 'allow'
   assert.ok(validateAgentConfig(builderEscape).some(error => error.startsWith('factory-builder:')))
 
+  for (const resource of ['adapters/**', '.opencode/**', 'opencode.json']) {
+    const configLeak = structuredClone(files)
+    configLeak.find(agent => agent.id === 'factory-builder')
+      .permissions.find(rule => rule.action === 'edit' && rule.resource === resource).effect = 'allow'
+    assert.ok(validateAgentConfig(configLeak).some(error => error.startsWith('factory-builder:')), resource)
+  }
+  const dir = mkdtempSync(join(tmpdir(), 'factory-default-'))
+  try {
+    writeFileSync(join(dir, 'opencode.json'), JSON.stringify({default_agent:'factory-builder'}))
+    assert.ok(validateDefaultAgent(dir).some(error => error.includes('default_agent must be')))
+    writeFileSync(join(dir, 'opencode.json'), JSON.stringify({default_agent:LEAD_AGENT_ID}))
+    assert.deepEqual(validateDefaultAgent(dir), [])
+  } finally { rmSync(dir, {recursive:true,force:true}) }
+
   const directorDelegate = structuredClone(files)
   directorDelegate.find(agent => agent.id === 'factory-director')
     .permissions.find(rule => rule.action === 'subagent' && rule.resource === '*').effect = 'allow'
   assert.ok(validateAgentConfig(directorDelegate).some(error => error.startsWith('factory-director:')))
 
+  for (const specialist of SPECIALIST_IDS) {
+    const leak = structuredClone(files)
+    leak.find(agent => agent.id === specialist).permissions.push({
+      action: 'edit', resource: 'pilots/unrelated/should-not-be-written.js', effect: 'allow'
+    })
+    assert.ok(validateAgentConfig(leak).some(error => error.includes('unauthorized grant')), specialist)
+    const shellLeak = structuredClone(files)
+    shellLeak.find(agent => agent.id === specialist).permissions.push({
+      action: 'shell', resource: 'git log --since=yesterday', effect: 'allow'
+    })
+    assert.ok(validateAgentConfig(shellLeak).some(error => error.includes('unauthorized grant')), specialist)
+    const delegate = structuredClone(files)
+    delegate.find(agent => agent.id === LEAD_AGENT_ID).permissions =
+      delegate.find(agent => agent.id === LEAD_AGENT_ID).permissions.filter(rule =>
+        !(rule.action === 'subagent' && rule.resource === specialist && rule.effect === 'allow'))
+    assert.ok(validateAgentConfig(delegate).some(error => error.includes('missing rule subagent')), specialist)
+  }
+  assert.ok(validateAgentConfig([...files, files[0]]).some(error => error.includes('duplicate factory agent')))
+  assert.ok(validateAgentConfig([...files, { ...files[0], id: 'factory-unexpected' }])
+    .some(error => error.includes('unexpected factory agent')))
   const wrongMode = structuredClone(files)
   wrongMode.find(agent => agent.id === 'factory-director').mode = 'subagent'
   assert.ok(validateAgentConfig(wrongMode).some(error => error.includes('mode subagent != primary')))

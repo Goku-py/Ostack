@@ -1,4 +1,4 @@
-name: Factory V1.1 isolated qualification
+name: Ostack V1.1 isolated qualification
 on:
   workflow_dispatch:
 permissions:
@@ -18,5 +18,5 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24
-      - name: Isolated offline bootstrap and lifecycle
-        run: node qualify.mjs
+      - name: Portable regression suite
+        run: npm test

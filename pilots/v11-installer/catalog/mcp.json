@@ -1,0 +1,29 @@
+{
+  "notice": "Candidates only. Verify official documentation, permission scope, dependencies, cost and compatibility before approval.",
+  "candidates": [
+    {
+      "name": "Playwright MCP",
+      "need": "Browser testing",
+      "source": "https://github.com/microsoft/playwright-mcp",
+      "permissions": "Browser access to selected sites",
+      "dependencies": "Node.js and browser installation per upstream instructions",
+      "id": "browser"
+    },
+    {
+      "name": "GitHub MCP",
+      "need": "GitHub issues and pull requests",
+      "source": "https://github.com/github/github-mcp-server",
+      "permissions": "Scoped repository access",
+      "dependencies": "Server binary or hosted endpoint and GitHub authentication",
+      "id": "github"
+    },
+    {
+      "name": "Figma MCP",
+      "need": "Design handoff",
+      "source": "https://developers.figma.com/docs/figma-mcp-server/",
+      "permissions": "Authorized design files",
+      "dependencies": "Figma account and supported client",
+      "id": "figma"
+    }
+  ]
+}
