@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "taskId": "REPLACE_WITH_APPROVED_TASK_ID",
+  "revision": "REPLACE_WITH_CANDIDATE_SHA256",
+  "features": [
+    {
+      "id": "example-save",
+      "description": "Save a record",
+      "checks": [
+        { "id": "save-success", "kind": "success", "expected": "A valid record is saved." },
+        { "id": "save-invalid", "kind": "error", "expected": "Invalid input is rejected with an actionable message." },
+        { "id": "save-reload", "kind": "persistence", "expected": "The saved record remains after reload." },
+        { "id": "save-keyboard", "kind": "accessibility", "expected": "The form can be completed using the keyboard." }
+      ],
+      "notApplicable": {}
+    }
+  ]
+}

@@ -83,6 +83,10 @@ Skills are selected for the task. The [OpenCode router](adapters/opencode/routin
 - [Security boundaries](docs/security-boundaries.md) — what local checks can enforce
 - [Engineering principles](docs/engineering-principles.md) — Pstack provenance and adaptations
 
+## Verified delivery extension
+
+See the [V1.2 plan](docs/v1.2-delivery-plan.md) and [verified delivery guide](docs/verified-delivery.md) for opt-in feature checks, integration simulation and local fixtures.
+
 ## Verification and limits
 
 `npm test` checks local contracts and routing. Adapter preflights check configuration and available discovery; they do not establish that native delegation or independent review occurred. Verify the running product and record skipped or blocked checks.
