@@ -1,9 +1,41 @@
 import {hash} from './files.mjs';
+// Reviewed, pinned stdio launch recipes. Package retrieval occurs on first
+// OpenCode launch, after the user reviews the configuration and network access.
+export const LOCAL_RECIPES = Object.freeze({
+ playwright: ['npx','-y','@playwright/mcp@0.0.88'],
+ markitdown: ['uvx','--from','markitdown-mcp==0.0.1a9','markitdown-mcp'],
+});
+const ENV_HEADERS = Object.freeze({
+ FIRECRAWL_API_KEY: ['Authorization','Bearer ','https://mcp.firecrawl.dev/v2/mcp'],
+ CONTEXT7_API_KEY: ['Authorization','Bearer ','https://mcp.context7.com/mcp'],
+});
+export function serverConfig(spec) {
+ if(spec.local) return {type:'local',command:[...LOCAL_RECIPES[spec.local]]};
+ const config={type:'remote',url:spec.url};
+ if(spec.auth) {
+  const [header,prefix]=ENV_HEADERS[spec.auth.env];
+  config.oauth=false;
+  config.headers={[header]:prefix+'{env:'+spec.auth.env+'}'};
+ }
+ return config;
+}
 export function validateSpec(s) {
- if(!s || !/^[a-z][a-z0-9_-]{0,47}$/.test(s.name||'') || !['https:'].includes(new URL(s.url).protocol)) throw Error('MCP requires name and HTTPS URL');
+ if(!s || !/^[a-z][a-z0-9_-]{0,47}$/.test(s.name||'')) throw Error('Invalid MCP name');
+ if(Object.hasOwn(s,'local')) {
+  if(Object.keys(s).sort().join(',')!=='local,name' || !Object.hasOwn(LOCAL_RECIPES,s.local) || s.name!==s.local)
+   throw Error('Unsupported local MCP recipe');
+  return {name:s.name,local:s.local};
+ }
+ if(!['https:'].includes(new URL(s.url).protocol)) throw Error('MCP requires an HTTPS URL');
  const u=new URL(s.url);
  if(u.username||u.password||u.search||u.hash) throw Error('Credentials, queries and fragments are forbidden in MCP URLs');
- if(Object.keys(s).some(k=>!['name','url'].includes(k))) throw Error('Only name and url are supported');
+ if(Object.keys(s).some(k=>!['name','url','auth'].includes(k))) throw Error('Unsupported MCP fields');
+ if(s.auth) {
+  if(typeof s.auth!=='object' || Object.keys(s.auth).join(',')!=='env' || !Object.hasOwn(ENV_HEADERS,s.auth.env))
+   throw Error('Unsupported environment credential reference');
+  if(s.url!==ENV_HEADERS[s.auth.env][2]) throw Error('Credential reference does not match approved provider endpoint');
+  return {name:s.name,url:s.url,auth:{env:s.auth.env}};
+ }
  return {name:s.name,url:s.url};
 }
 export function validateSpecs(value) {
@@ -61,12 +93,13 @@ function editSourceProperty(source,keys,replacement,remove) {
  throw Error('Invalid MCP property');
 }
 export function editMcp(format,source,spec,previous=null,remove=false,schema='v2',pruneEmpty=false,preserveText=false) {
+ if(format!=='opencode' && (spec.local||spec.auth)) throw Error('Extended MCP recipes require OpenCode');
  if(preserveText && source!==null) {
   if(format!=='opencode') throw Error('Text-preserving MCP edit requires OpenCode');
   // Reuse the ordinary editor's ownership and schema checks.
   const checked=editMcp(format,source,spec,previous,remove,schema,pruneEmpty);
   const keys=schema==='v1'?['mcp',spec.name]:['mcp','servers',spec.name];
-  let text=editSourceProperty(source,keys,{type:'remote',url:spec.url},remove);
+  let text=editSourceProperty(source,keys,serverConfig(spec),remove);
   if(remove && pruneEmpty) {
    const obj=JSON.parse(text);
    const target=schema==='v1'?obj.mcp:obj.mcp?.servers;
@@ -103,7 +136,7 @@ export function editMcp(format,source,spec,previous=null,remove=false,schema='v2
  const old=target[name];
  if(previous ? old===undefined||hash(JSON.stringify(old))!==previous : old!==undefined) throw Error('MCP ownership conflict '+name);
   if(remove) delete target[name];
-  else target[name]=format==='claude'?{type:'http',url:spec.url}:{type:'remote',url:spec.url};
+  else target[name]=format==='claude'?{type:'http',url:spec.url}:serverConfig(spec);
   if(remove && pruneEmpty && Object.keys(target).length===0) {
    if(format==='claude') delete obj.mcpServers;
    else if(schema==='v2') {delete obj.mcp.servers;if(Object.keys(obj.mcp).length===0) delete obj.mcp;}

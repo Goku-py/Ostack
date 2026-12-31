@@ -26,6 +26,10 @@ EXTRA_LEADS = [
     {"id": "sentry", "name": "Sentry", "need": "Error monitoring",
      "source": "https://docs.sentry.io/product/sentry-mcp/", "permissions": "Selected projects and issues",
      "dependencies": "Review provider account and authorization"},
+    {"id": "markitdown", "name": "MarkItDown", "need": "Convert documents to Markdown",
+     "source": "https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp",
+     "permissions": "Read files accessible to the local process and fetch URLs",
+     "dependencies": "uvx (uv), Python 3.10+; package downloads on first launch"},
 ]
 REMOTE_PRESETS = {
     "github": ("https://api.githubcopilot.com/mcp/",
@@ -33,8 +37,22 @@ REMOTE_PRESETS = {
     "figma": ("https://mcp.figma.com/mcp",
               "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/"),
     "context7": ("https://mcp.context7.com/mcp/oauth",
-                 "https://github.com/upstash/context7/blob/master/plugins/agent-plugins/context7/README.md"),
+                 "https://github.com/upstash/context7/blob/master/docs/clients/opencode.mdx"),
+    "firecrawl": ("https://mcp.firecrawl.dev/v2/mcp-oauth",
+                  "https://github.com/firecrawl/firecrawl-mcp-server"),
     "sentry": ("https://mcp.sentry.dev/mcp", "https://mcp.sentry.dev/"),
+}
+LOCAL_RECIPES = {
+    "browser": {"name": "playwright", "runner": "npx",
+                "command": ["npx", "-y", "@playwright/mcp@0.0.88"],
+                "setup": "https://github.com/microsoft/playwright-mcp"},
+    "markitdown": {"name": "markitdown", "runner": "uvx",
+                   "command": ["uvx", "--from", "markitdown-mcp==0.0.1a9", "markitdown-mcp"],
+                   "setup": "https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp"},
+}
+ENV_PROVIDERS = {
+    "context7": ("https://mcp.context7.com/mcp", "CONTEXT7_API_KEY"),
+    "firecrawl": ("https://mcp.firecrawl.dev/v2/mcp", "FIRECRAWL_API_KEY"),
 }
 
 
@@ -46,7 +64,9 @@ def catalogue(repo):
     ids = {c["id"] for c in candidates}
     candidates += [dict(c) for c in EXTRA_LEADS if c["id"] not in ids] + [dict(CUSTOM)]
     return [{**c, **({"url": REMOTE_PRESETS[c["id"]][0], "setup": REMOTE_PRESETS[c["id"]][1]}
-                      if c["id"] in REMOTE_PRESETS else {})} for c in candidates]
+                      if c["id"] in REMOTE_PRESETS else {}),
+             **({"setup": LOCAL_RECIPES[c["id"]]["setup"]} if c["id"] in LOCAL_RECIPES else {})}
+            for c in candidates]
 
 
 def _unique(pairs):
@@ -126,15 +146,27 @@ def select(candidates, input_fn=input, output=print):
 
 
 def _validate_spec(data):
-    if not isinstance(data, dict) or set(data) != {"name", "url"}:
-        raise ValueError("Spec must contain only name and URL.")
-    if not isinstance(data["name"], str) or not re.fullmatch(r"[a-z][a-z0-9_-]{0,47}", data["name"]):
+    if not isinstance(data, dict):
+        raise ValueError("MCP spec must be an object.")
+    if not isinstance(data.get("name"), str) or not re.fullmatch(r"[a-z][a-z0-9_-]{0,47}", data["name"]):
         raise ValueError("Invalid MCP name.")
+    if set(data) == {"name", "local"}:
+        if data["local"] not in ("playwright", "markitdown") or data["name"] != data["local"]:
+            raise ValueError("Unsupported local MCP recipe.")
+        return data
+    if set(data) not in ({"name", "url"}, {"name", "url", "auth"}):
+        raise ValueError("Unsupported MCP fields.")
     if not isinstance(data["url"], str):
         raise ValueError("Invalid MCP URL.")
     url = urlsplit(data["url"])
     if url.scheme != "https" or not url.hostname or url.username or url.password or url.query or url.fragment:
         raise ValueError("Use an HTTPS endpoint without credentials, query or fragment.")
+    if "auth" in data:
+        allowed = {(url, key) for url, key in ENV_PROVIDERS.values()}
+        auth = data["auth"]
+        if (not isinstance(auth, dict) or set(auth) != {"env"} or not isinstance(auth["env"], str)
+                or (data["url"], auth["env"]) not in allowed):
+            raise ValueError("Credential reference must match the approved provider endpoint.")
     return data
 
 
@@ -154,7 +186,7 @@ def _json_objects(text):
 
 def _run_setup(repo, spec_path, extra, home=None, run=subprocess.run, batch=False):
     command = ["node", str(Path(repo) / "pilots/v11-installer/bin/factory.mjs"),
-               "setup", "--platform", "opencode", "--mcp-specs" if batch else "--mcp-spec",
+               "mcp", "--platform", "opencode", "--mcp-specs" if batch else "--mcp-spec",
                str(Path(spec_path).resolve())]
     if home:
         command += ["--home", str(Path(home).resolve())]
@@ -300,85 +332,7 @@ def authenticate_opencode(name, cwd, run=subprocess.run):
         return "CANCELLED_OR_FAILED"
 
 
-def onboard_mcp(repo, home=None, project=None, input_fn=input, output=print):
-    """Guide optional selection and one reviewed batch transaction."""
-    existing = inventory(home, project)
-    for entry in existing:
-        output(f"MCP {entry['scope']}: {entry['name'] or '(unreadable)'} — {entry['status']}")
-    if not existing:
-        output("No MCP configuration found in inspected sources.")
-    chosen = select(catalogue(repo), input_fn, output)
-    results, pending = [], []
-    for candidate in chosen:
-        output(f"{candidate['name']} — {candidate['permissions']}")
-        output(f"Dependencies: {candidate['dependencies']}")
-        output(f"Source: {candidate.get('setup') or candidate['source'] or 'user supplied'}")
-        output("Use the provider's secure authentication flow. Never enter a key here.")
-        try:
-            if candidate.get("url"):
-                pending.append((candidate["id"], _validate_spec({"name": candidate["id"], "url": candidate["url"]})))
-                continue
-            output("No supported remote preset. Supply a reviewed HTTPS spec or skip.")
-            spec = input_fn("Local reviewed HTTPS spec JSON path, or Enter to skip: ").strip()
-            if not spec:
-                results.append({"id": candidate["id"], "status": "SKIPPED"})
-                continue
-            pending.append((candidate["id"], _spec(spec)))
-        except (ValueError, OSError, RuntimeError, subprocess.SubprocessError, EOFError, KeyboardInterrupt):
-            output("Invalid or unavailable spec. Review the local file and existing configuration.")
-            results.append({"id": candidate["id"], "status": "BLOCKED"})
-    if pending:
-        ids = [key for key, _ in pending]
-        specs = [spec for _, spec in pending]
-        try:
-            with tempfile.TemporaryDirectory(prefix="ostack-mcp-") as tmp:
-                batch = Path(tmp) / "specs.json"
-                batch.write_text(json.dumps(specs), encoding="utf-8")
-                plan = preview_specs(repo, batch, home)
-                for spec in plan["specs"]:
-                    output(f"Review {spec['name']} at {spec['url']}")
-                if plan.get("unchanged"):
-                    status = "UNCHANGED"
-                else:
-                    output(f"Plan {plan['plan']}; MCP spec {plan['spec_sha256']}")
-                    for change in plan["changes"]:
-                        output(str(change.get("file", "(file)")))
-                    if input_fn("Apply this configuration? [y/N] ").strip().lower() == "y":
-                        status = apply_specs(repo, batch, plan["spec_sha256"], plan["plan"], home)
-                    else:
-                        status = "SKIPPED"
-                results.extend({"id": key, "status": status, "connectivity": "UNVERIFIED"} for key in ids)
-                output(f"{status}. Authenticate through the provider if required.")
-        except (ValueError, OSError, RuntimeError, subprocess.SubprocessError, EOFError, KeyboardInterrupt):
-            output("MCP batch setup was not completed. Review specs and existing configuration.")
-            results.extend({"id": key, "status": "BLOCKED", "connectivity": "UNVERIFIED"} for key in ids)
-        if home is None and any(r.get("status") in ("APPLIED", "UNCHANGED") for r in results):
-            for entry in results:
-                if entry["status"] not in ("APPLIED", "UNCHANGED") or entry["id"] not in REMOTE_PRESETS:
-                    continue
-                try:
-                    output("Authentication may open your browser and grant provider access.")
-                    consent = input_fn(f"Start OpenCode authentication for {entry['id']}? [y/N] ").strip().lower() == "y"
-                except (EOFError, KeyboardInterrupt):
-                    consent = False
-                entry["authentication"] = "NOT_RUN"
-                if consent:
-                    name = dict(pending)[entry["id"]]["name"]
-                    with tempfile.TemporaryDirectory(prefix="ostack-mcp-auth-") as unrelated:
-                        entry["authentication"] = authenticate_opencode(name, unrelated)
-                    output("Authentication: " + entry["authentication"] + ". Connection is not yet verified.")
-            try:
-                output("Native verification may contact ALL configured MCP servers.")
-                consent = input_fn("Run OpenCode connectivity check now? [y/N] ").strip().lower() == "y"
-            except (EOFError, KeyboardInterrupt):
-                consent = False
-            if consent:
-                exe = opencode_executable()
-                with tempfile.TemporaryDirectory(prefix="ostack-mcp-probe-") as unrelated:
-                    observed = verify_opencode(exe, unrelated, expected=[s["name"] for s in specs])
-                by_id = {key: spec["name"] for key, spec in pending}
-                for entry in results:
-                    if entry["id"] in by_id and entry["status"] in ("APPLIED", "UNCHANGED"):
-                        entry["connectivity"] = observed["servers"].get(by_id[entry["id"]], "UNVERIFIED")
-                output("Native probe: " + observed["status"] + ". Unlisted servers remain unverified.")
-    return {"configured_inventory": existing, "selections": results}
+def onboard_mcp(repo, home=None, project=None, input_fn=input, output=print, selected=None):
+    """Guide selected integrations through a reviewed global transaction."""
+    from .mcp_guided import onboard
+    return onboard(repo, home, project, input_fn, output, selected)

@@ -600,7 +600,7 @@ test('OpenCode upgrades an existing 1.1.0 installation to the current bundle and
   const stateFile=path.join(environment({},process.platform,h).state,'global','state.json');
   const prior=fs.readFileSync(stateFile,'utf8'); assert.equal(JSON.parse(prior).version,'1.1.0');
   approved(h,['setup','--platform','opencode']);
-  assert.equal(JSON.parse(fs.readFileSync(stateFile,'utf8')).version,'1.1.2');
+  assert.equal(JSON.parse(fs.readFileSync(stateFile,'utf8')).version,'1.1.3');
   assert.equal(call(h,['verify']).status,0);
   approved(h,['rollback']); assert.equal(fs.readFileSync(stateFile,'utf8'),prior);
  } finally {fs.rmSync(h,{recursive:true,force:true});}

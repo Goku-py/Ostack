@@ -1,7 +1,7 @@
 {
   "algorithm": "SHA256 of UTF-8 sorted path TAB sha256 LF",
   "exclusion": "PUBLIC-MANIFEST.json excludes itself",
-  "revision": "6847b5fb7a39e0b49d8ac9d1ad165857b946a38dcbb936323ee416e7b8744696",
+  "revision": "0705240aff6fe393b5a6d39ad74a147000904c6671ad876fd5cdd6085d845922",
   "entries": [
     {
       "path": ".github/workflows/qualification.yml",
@@ -41,7 +41,7 @@
     },
     {
       "path": ".opencode/agents/lead.md",
-      "sha256": "95de15621b9b0565dd719d83ed850f9928e7acaadfb53dbb69f0760795bd1eb7"
+      "sha256": "a156d2f3a869b01a97779952f96bf0a81af43cee92e782d1a4b39e8b650ffbf9"
     },
     {
       "path": ".opencode/commands/factory.md",
@@ -129,7 +129,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "d1a1e165e648282772913ba11a08c4f0c158763b5a642be9c0b92c267a07a8fa"
+      "sha256": "6b5603c3289b85104d0c50b703c259786891bbed5f4eb8ba45db58deaec5ea92"
     },
     {
       "path": "adapters/claude-code/README.md",
@@ -237,7 +237,7 @@
     },
     {
       "path": "bootstrap/coordinator.py",
-      "sha256": "aea0bf6d8ac5e924080346e35f5bb22dab06c1417e1191ceb350447552dce02c"
+      "sha256": "176bdec6e3b3569e0cd6aa2fd22a9202c69ce15a66e489819b66273b30ecd3d8"
     },
     {
       "path": "bootstrap/dependencies.py",
@@ -248,8 +248,12 @@
       "sha256": "b529b0c26375a81f53f2a98aaf4cbce6393ea762314fe4ecba2bbc05d962251a"
     },
     {
+      "path": "bootstrap/mcp_guided.py",
+      "sha256": "64ff20ac06b4c513add69e2b354887bd93839978bd1f2042b57b1d4965696237"
+    },
+    {
       "path": "bootstrap/mcp_onboarding.py",
-      "sha256": "a3f4fcdfdc87d0666ababff9b4ad08cc4122007a686c9c075740b670d1ff1a1c"
+      "sha256": "c4b73714543fa79077e6a5e00c414a06227958055eda868655f84b9fe9170308"
     },
     {
       "path": "bootstrap/repository.py",
@@ -469,7 +473,7 @@
     },
     {
       "path": "docs/installation.md",
-      "sha256": "07370e62cd0e3453a6483da207528c4c26680f35b37198f83fa6dba668479355"
+      "sha256": "2fcaed1ba9c01c3b89177168a6bcdd2bd54c686a614d744bee943c6d5aabe14c"
     },
     {
       "path": "docs/mcp.md",
@@ -525,7 +529,7 @@
     },
     {
       "path": "install-ostack.py",
-      "sha256": "cc9096338b624deaa785bbd6057cfde0762e8dc193f049b0a51b7b53282b8628"
+      "sha256": "cf26794b8f8eb94c5a7e5a6281f93736c934a05469791f77d93806fdf5f5cfaa"
     },
     {
       "path": "install.py",
@@ -577,7 +581,7 @@
     },
     {
       "path": "pilots/v11-installer/assets/opencode/agents/lead.md",
-      "sha256": "95de15621b9b0565dd719d83ed850f9928e7acaadfb53dbb69f0760795bd1eb7"
+      "sha256": "a156d2f3a869b01a97779952f96bf0a81af43cee92e782d1a4b39e8b650ffbf9"
     },
     {
       "path": "pilots/v11-installer/assets/opencode/commands/factory.md",
@@ -969,7 +973,7 @@
     },
     {
       "path": "pilots/v11-installer/checks/installer.test.mjs",
-      "sha256": "32565bcb37bf43be19bb6e25b1d50b5913ea57894a46873be1bf687ac62db429"
+      "sha256": "dd6a71d4750b748412a4b06f39879dc67c97a6ae9e4e957c99f7c264722b7489"
     },
     {
       "path": "pilots/v11-installer/checks/lead-upgrade.test.mjs",
@@ -980,20 +984,24 @@
       "sha256": "85d7134934c9b8420a66068443a939a08f28500f3bc96fdc1264ad868aa0a514"
     },
     {
+      "path": "pilots/v11-installer/checks/mcp-onboarding.test.mjs",
+      "sha256": "e0022f0c467c0d83fdd72f2381dbd41405ae2e0f2c0867e744d17e516196eeca"
+    },
+    {
       "path": "pilots/v11-installer/ci/matrix.yml",
       "sha256": "e4a3432fc06dcfdb96788c435816c51ee32b815f0190d9d9e724331f45de75da"
     },
     {
       "path": "pilots/v11-installer/package.json",
-      "sha256": "06ab886119543a399d41db266739fbb73da763a0356d8c74fd5ffaaa24198f8b"
+      "sha256": "e6c928780a9218fa4cc841441e02faaf3a2ba0c220442702847e80af56598d2e"
     },
     {
       "path": "pilots/v11-installer/src/archive.mjs",
-      "sha256": "ad0941abe0f3f7e341bedc92cbf0b5b8a1f18b361a9c5462d9c5019e3bae37ce"
+      "sha256": "94292dc5b5405b59e1c7e9066cc4e2643e897108e22e7d239a1bdfc723799db1"
     },
     {
       "path": "pilots/v11-installer/src/cli.mjs",
-      "sha256": "4a766ad0b1cf01932d553b66231cc23b5fde3d1624eeff81cd0c51ebadcd1458"
+      "sha256": "3bcdc43b73a0f6706912791aeb1fb6f2008a670140f21bfd9cd48f33a12e2bb6"
     },
     {
       "path": "pilots/v11-installer/src/files.mjs",
@@ -1001,7 +1009,7 @@
     },
     {
       "path": "pilots/v11-installer/src/mcp.mjs",
-      "sha256": "188b2a4b6bf04002bbbad43c4f30943462910aee111327bf737f2cb9361ce179"
+      "sha256": "00232172fe6063fb5b9042ea6814afac590ca7f8c900afc7cbf1a300f3509df1"
     },
     {
       "path": "pilots/v11-installer/src/migration.mjs",
@@ -1070,6 +1078,10 @@
     {
       "path": "tests/bootstrap/test_host_repository.py",
       "sha256": "9829b8619934c19a8691ef654c0d559c35a5850665f66ce197deaeb9183eb7b0"
+    },
+    {
+      "path": "tests/bootstrap/test_mcp_guided.py",
+      "sha256": "c4f40802dc32529f16bd69def6fc495d492a4e55943ebba357b2102db90542d3"
     },
     {
       "path": "tests/bootstrap/test_mcp_onboarding.py",

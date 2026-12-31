@@ -188,8 +188,10 @@ export async function main(args) {
  const cmd=positionals[0];
  if(v.version) {console.log(version);return;}
  if(v.help||!cmd) {console.log(help);return;}
- if(positionals.length!==1||!['doctor','setup','init','sync','verify','uninstall','rollback','migrate'].includes(cmd)) throw Error('Unknown command');
+ if(positionals.length!==1||!['doctor','setup','init','sync','verify','uninstall','rollback','migrate','mcp'].includes(cmd)) throw Error('Unknown command');
  if(v['mcp-spec'] && v['mcp-specs']) throw Error('Choose --mcp-spec or --mcp-specs, not both');
+ if(cmd==='mcp' && (v.project || !v['mcp-spec'] && !v['mcp-specs'] ||
+    v.platform && v.platform!=='opencode')) throw Error('mcp requires global OpenCode specs');
  if(v.home && !path.isAbsolute(v.home)) throw Error('--home must be absolute');
  const e=environment(v.home?{}:process.env,process.platform,v.home||os.homedir());
  const project=cmd==='init' ? (v.project && path.resolve(v.project)) : v.project ? path.resolve(v.project) : null;
@@ -291,8 +293,11 @@ export async function main(args) {
     }
    next.platforms=[]; next.version=null;
   } else {
+   const selected=cmd==='mcp'?['opencode']:(v.platform||((state.platforms||[]).join(','))||'').split(',').filter(Boolean);
+   if(cmd==='mcp' && (!state.version || !(state.platforms||[]).includes('opencode')))
+    throw Error('Install OpenCode support with setup before configuring managed MCPs');
+   if(cmd!=='mcp') {
    if(cmd==='setup' && project) throw Error('Use init for a project');
-   const selected=(v.platform||((state.platforms||[]).join(','))||'').split(',').filter(Boolean);
    if(!selected.length) {
     for(const n of Object.keys(adapters)) if(executable(n==='claude'?'claude':n)) selected.push(n);
    }
@@ -367,6 +372,7 @@ export async function main(args) {
      next.defaultAgent=file;
      if(!Object.hasOwn(next,'defaultCreated')) next.defaultCreated=read(file)===null;
     }
+   }
     if(v['mcp-spec']) {
     if(selected.length!==1) throw Error('MCP configuration requires exactly one platform');
     const spec=validateSpec(json(path.resolve(v['mcp-spec']),null));

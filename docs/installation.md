@@ -16,7 +16,26 @@ The installer runs static verification and offers a native discovery check. A na
 
 ## Optional MCPs
 
-Select integrations during setup or skip them. Review the displayed endpoint and permissions before approving a batch. Only supported remote HTTPS presets and user-supplied reviewed HTTPS specifications are configured automatically. Other integrations require their provider's instructions. Local servers, API-key headers and provider-specific policies are not inferred.
+Select integrations during setup or skip them. To configure MCPs later without reinstalling Ostack, run the following from the trusted checkout.
+
+```powershell
+py -3 install-ostack.py --mcp-only
+py -3 install-ostack.py --mcp-only --mcp-select playwright,github,context7,firecrawl,markitdown
+```
+
+On Linux and macOS use `python3` instead of `py -3`. The second command supplies the selections; configuration, authentication and connection checks still require separate review. The existing OpenCode Ostack installation is required.
+
+| Integration | Setup | Authentication |
+| --- | --- | --- |
+| Playwright | Local pinned npm package via `npx` | None; browser components may need installation |
+| GitHub | Hosted MCP | Browser OAuth |
+| Context7 | Hosted MCP | OAuth or `CONTEXT7_API_KEY` |
+| Firecrawl | Hosted MCP | OAuth, `FIRECRAWL_API_KEY`, or limited keyless access |
+| MarkItDown | Local pinned Python package via `uvx` | None |
+
+The local recipes download packages and dependencies on first launch. Install missing `npx` or `uvx` using the linked official instructions, then rerun onboarding. Ostack does not silently install system packages. Review the displayed endpoints, commands, access and transaction before approving a batch. Existing MCPs and unrelated settings are preserved. Unsupported custom integrations require a reviewed HTTPS spec; other transports need manual provider-specific setup.
+
+For OAuth, the installer prints `opencode mcp auth NAME` and can start it with permission. For an API-key option, set the indicated environment variable securely before starting OpenCode from that terminal. For example, in PowerShell 7 use `$env:FIRECRAWL_API_KEY = Read-Host -MaskInput "API key"`. The configuration contains an environment reference, never the key. On Linux/macOS in Bash use `read -rs FIRECRAWL_API_KEY; export FIRECRAWL_API_KEY; echo`. Check the installer output for the corresponding variable and command.
 
 Authentication is handled by the provider or OpenCode's supported authentication flow. Never paste tokens into the installer or chat. Connecting can disclose account or project data and may incur provider costs. Review access before signing in. A configured server may still need authentication or fail to connect. Native connectivity checks are optional because they can contact configured servers. Unverified results remain unverified.
 

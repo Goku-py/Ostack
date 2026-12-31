@@ -36,8 +36,10 @@ def parse_args(argv=None, launcher=None):
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--doctor", action="store_true", help="inspect the host without changes")
     mode.add_argument("--dry-run", action="store_true", help="preview without changes or network")
+    mode.add_argument("--mcp-only", action="store_true", help="configure optional global MCPs without reinstalling Ostack")
     p.add_argument("--update", action="store_true", help="offer a fast-forward update for an existing checkout")
     p.add_argument("--skip-mcp", action="store_true", help="skip optional MCP onboarding")
+    p.add_argument("--mcp-select", help="comma-separated MCP IDs, e.g. playwright,github,context7,firecrawl,markitdown")
     p.add_argument("--home", type=Path, help="isolated installer test home")
     p.add_argument("--replace-opencode-conflicts", action="store_true",
                    help="include backed-up OpenCode replacements in the preview")
@@ -45,6 +47,10 @@ def parse_args(argv=None, launcher=None):
     args.repo = args.repo.expanduser().absolute()
     if args.home is not None and not args.home.is_absolute():
         p.error("--home must be absolute")
+    if args.mcp_only and (args.skip_mcp or args.update or args.replace_opencode_conflicts):
+        p.error("--mcp-only cannot be combined with installation/update options")
+    if args.mcp_select and (args.doctor or args.dry_run or args.skip_mcp):
+        p.error("--mcp-select requires an interactive setup or --mcp-only")
     return args
 
 
@@ -146,6 +152,16 @@ def main(argv=None, launcher=None):
             return 1
         if args.doctor:
             return 0 if all(d["status"] == "READY" for d in deps) else 1
+        if args.mcp_only:
+            check = verify_manifest(args.repo)
+            if check["status"] != "PASS":
+                raise RuntimeError("Repository integrity check failed: " + str(check.get("reason", "see manifest")))
+            if any(d["status"] != "READY" for d in deps if d["name"] in ("node", "opencode")):
+                raise RuntimeError("Node.js and OpenCode must be ready before MCP setup.")
+            report = onboard_mcp(args.repo, home=args.home, selected=args.mcp_select)
+            print("MCP onboarding summary:", json.dumps(report, indent=2))
+            return 1 if any(r["status"] in ("BLOCKED", "PLAN_NOT_APPLIED") or
+                            r["status"].startswith("MISSING_") for r in report["selections"]) else 0
 
         missing = [d for d in deps if d["status"] != "READY"]
         if args.dry_run and missing:
@@ -224,7 +240,7 @@ def main(argv=None, launcher=None):
         else:
             print("Native discovery: NOT RUN")
         if not args.skip_mcp:
-            mcp_report = onboard_mcp(repo, home=args.home)
+            mcp_report = onboard_mcp(repo, home=args.home, selected=args.mcp_select)
             print("MCP onboarding summary:", json.dumps(mcp_report, indent=2))
         print("Setup finished. Review verification statuses above.")
         print("Open any project directory and run opencode. Use /factory to start.")

@@ -80,10 +80,12 @@ Preview `node pilots/v11-installer/bin/factory.mjs migrate --dry-run`, review th
 
 ### Optional MCP configuration
 
+Run `py -3 install-ostack.py --mcp-only` on Windows or `python3 install-ostack.py --mcp-only` on Linux/macOS to select and configure global OpenCode MCPs without reinstalling Ostack. Add `--mcp-select playwright,github,context7,firecrawl,markitdown` to supply selections. The installer reviews the plan, gives authentication instructions and offers a native connection check. See the [installation guide](docs/installation.md#optional-mcps).
+
 No MCP connection is required. Existing MCP settings are preserved. To add a reviewed HTTPS server, create a local JSON file such as `mcp-spec.json` containing `{"name":"my-docs","url":"https://your-provider.example/mcp"}`, then preview it.
 
 ```sh
-node pilots/v11-installer/bin/factory.mjs setup --platform opencode --mcp-spec mcp-spec.json --dry-run
+node pilots/v11-installer/bin/factory.mjs mcp --platform opencode --mcp-spec mcp-spec.json --dry-run
 ```
 
 Review the endpoint, `specSha256` and plan hash. Repeat with `--approve-mcp SPEC_SHA256 --approve PLAN_SHA256` to apply. The installer configures the endpoint; it does not install a server, authenticate or prove connectivity. Strict JSON in a sole global .jsonc file can be edited with backups. Comments, trailing commas and duplicate keys require manual review. Verify connectivity in OpenCode using your provider's instructions.
