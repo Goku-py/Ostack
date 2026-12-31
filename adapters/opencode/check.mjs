@@ -185,9 +185,9 @@ export function validateAgentConfig(input) {
   if (errors.some(error => error.startsWith('missing agent'))) return errors
 
   // Director: product read-only, director evidence only, limited delegates and shell.
-  requireRule('factory-director', 'edit', '*', 'deny')
-  requireRule('factory-director', 'edit', 'evidence/observations/*/director/**', 'allow')
-  requireRule('factory-director', 'subagent', '*', 'deny')
+  requireRule('lead', 'edit', '*', 'deny')
+  requireRule('lead', 'edit', 'evidence/observations/*/director/**', 'allow')
+  requireRule('lead', 'subagent', '*', 'deny')
   for (const target of FACTORY_AGENT_IDS.filter(id => id !== LEAD_AGENT_ID)) {
     requireRule(LEAD_AGENT_ID, 'subagent', target, 'allow')
     expectEffect(LEAD_AGENT_ID, 'subagent', target, 'allow')
@@ -198,13 +198,13 @@ export function validateAgentConfig(input) {
         (!FACTORY_AGENT_IDS.includes(rule.resource) || rule.resource === LEAD_AGENT_ID))
       errors.push(`${LEAD_AGENT_ID}: unauthorized delegate ${rule.resource}`)
   }
-  requireRule('factory-director', 'shell', '*', 'deny')
+  requireRule('lead', 'shell', '*', 'ask')
   for (const pattern of ['node tools/factory.mjs revision *', 'node --test *',
     'node adapters/opencode/check.mjs*', 'opencode debug agents*', 'opencode session export *',
     'node ../../../../adapters/opencode/validate-advisory.mjs', 'node adapters/opencode/routing.mjs *'])
-    requireRule('factory-director', 'shell', pattern, 'allow')
+    requireRule('lead', 'shell', pattern, 'allow')
   for (const action of ['webfetch', 'websearch', 'browser'])
-    requireRule('factory-director', action, '*', 'deny')
+    requireRule('lead', action, '*', 'deny')
   for (const [action, resource, expected] of [
     ['edit', 'pilots/opencode-native-fixture/slug.mjs', 'deny'],
     ['edit', 'evidence/observations/run/director/plan.md', 'allow'],
@@ -220,42 +220,41 @@ export function validateAgentConfig(input) {
     ['shell', 'opencode session export ses_1', 'allow'],
     ['shell', 'node ../../../../adapters/opencode/validate-advisory.mjs', 'allow'],
     ['shell', 'node adapters/opencode/routing.mjs creative --research --motion', 'allow'],
-    ['shell', 'node -e "console.log(1)"', 'deny'],
-    ['shell', 'git status', 'deny'],
+    ['shell', 'node -e "console.log(1)"', 'ask'],
+    ['shell', 'git status', 'allow'],
     ['webfetch', 'https://example.invalid', 'deny'],
     ['websearch', 'query', 'deny'],
     ['browser', 'https://example.invalid', 'deny']
-  ]) expectEffect('factory-director', action, resource, expected)
+  ]) expectEffect('lead', action, resource, expected)
 
   // Builder: edit allowed for assigned work, protected baseline denied, builder handover allowed.
   const protectedPaths = [
-    'core/**', 'tests/**', 'tools/**', 'runtime/**', 'delegation/**', '.factory/**', '.git/**',
-    'AGENTS.md', 'FACTORY.md', 'README.md', 'package.json', 'docs/**', 'evidence/**',
-    'adapters/**', '.opencode/**', 'opencode.json'
+    '.opencode/**', 'opencode.json', '.factory/**', '.git/**',
+    'AGENTS.md', 'FACTORY.md', 'evidence/**'
   ]
   for (const pattern of protectedPaths) requireRule('factory-builder', 'edit', pattern, 'deny')
   requireRule('factory-builder', 'edit', 'evidence/observations/*/builder/**', 'allow')
   for (const [action, resource] of [
-    ['edit', 'core/policies/baseline.json'],
-    ['edit', 'tests/engine/conformance.test.mjs'],
-    ['edit', 'tools/factory.mjs'],
-    ['edit', 'runtime/README.md'],
-    ['edit', 'delegation/contract.mjs'],
     ['edit', '.factory/runs/run/events.jsonl'],
     ['edit', '.git/config'],
     ['edit', 'AGENTS.md'],
     ['edit', 'FACTORY.md'],
-    ['edit', 'README.md'],
-    ['edit', 'package.json'],
-    ['edit', 'docs/engineering-principles.md'],
-    ['edit', 'adapters/opencode/team.mjs'],
-    ['edit', '.opencode/agents/factory-director.md'],
+    ['edit', '.opencode/agents/lead.md'],
     ['edit', 'opencode.json'],
     ['edit', 'evidence/A/task.json'],
     ['edit', 'evidence/other/task.json']
   ]) expectEffect('factory-builder', action, resource, 'deny')
   for (const [action, resource, expected] of [
     ['edit', 'pilots/opencode-native-fixture/slug.mjs', 'allow'],
+    ['edit', 'tests/feature.test.mjs', 'allow'],
+    ['edit', 'tools/build.mjs', 'allow'],
+    ['edit', 'core/feature.mjs', 'allow'],
+    ['edit', 'runtime/app.mjs', 'allow'],
+    ['edit', 'delegation/service.mjs', 'allow'],
+    ['edit', 'adapters/api.mjs', 'allow'],
+    ['edit', 'README.md', 'allow'],
+    ['edit', 'package.json', 'allow'],
+    ['edit', 'docs/guide.md', 'allow'],
     ['edit', 'evidence/observations/run/builder/handover.json', 'allow'],
     ['subagent', 'factory-builder', 'deny'],
     ['webfetch', 'https://example.invalid', 'deny'],
@@ -264,7 +263,7 @@ export function validateAgentConfig(input) {
     ['question', 'prompt', 'deny'],
     ['shell', 'node --test pilots/opencode-native-fixture/spec.test.mjs', 'allow'],
     ['shell', 'node tools/factory.mjs revision pilots/opencode-native-fixture', 'allow'],
-    ['shell', 'git status', 'deny'],
+    ['shell', 'git status', 'allow'],
     ['shell', 'git', 'deny'],
     ['shell', 'npm install left-pad', 'deny'],
     ['shell', 'npm i left-pad', 'deny'],
@@ -283,25 +282,25 @@ export function validateAgentConfig(input) {
       ['node --test pilots/opencode-native-fixture/spec.test.mjs',
         'node tools/factory.mjs revision pilots/opencode-native-fixture',
         'node adapters/opencode/check.mjs', 'opencode debug agents --standalone'],
-      ['node -e "console.log(1)"', 'node tools/factory.mjs audit a b', 'git status', 'opencode session export ses_1']],
+      ['node -e "console.log(1)"', 'node tools/factory.mjs audit a b', 'opencode session export ses_1']],
     ['factory-gardener', 'gardener',
       ['node --test pilots/opencode-native-fixture/spec.test.mjs', 'node adapters/opencode/check.mjs'],
-      ['node tools/factory.mjs revision pilots/opencode-native-fixture', 'node -e "console.log(1)"', 'git status']]
+      ['node tools/factory.mjs revision pilots/opencode-native-fixture', 'node -e "console.log(1)"']]
   ]) {
     requireRule(id, 'edit', '*', 'deny')
     requireRule(id, 'edit', `evidence/observations/*/${area}/**`, 'allow')
     requireRule(id, 'subagent', '*', 'deny')
     requireRule(id, 'shell', '*', 'deny')
     for (const action of ['webfetch', 'websearch', 'browser', 'question'])
-      requireRule(id, action, '*', 'deny')
+      requireRule(id, action, '*', id === 'factory-verifier' && action === 'browser' ? 'ask' : 'deny')
     expectEffect(id, 'edit', 'pilots/opencode-native-fixture/slug.mjs', 'deny')
     expectEffect(id, 'edit', `evidence/observations/run/${area}/report.json`, 'allow')
     expectEffect(id, 'edit', 'evidence/observations/run/other/report.json', 'deny')
     expectEffect(id, 'edit', 'core/policies/baseline.json', 'deny')
     expectEffect(id, 'subagent', 'factory-builder', 'deny')
     for (const action of ['webfetch', 'websearch', 'browser', 'question'])
-      expectEffect(id, action, 'https://example.invalid', 'deny')
-    for (const command of shells) expectEffect(id, 'shell', command, 'allow')
+      expectEffect(id, action, 'https://example.invalid', id === 'factory-verifier' && action === 'browser' ? 'ask' : 'deny')
+    for (const command of [...shells, 'git status', 'npm test', 'python -m unittest discover']) expectEffect(id, 'shell', command, 'allow')
     for (const command of deniedShells) expectEffect(id, 'shell', command, 'deny')
   }
   for (const pattern of ['node --test *', 'node adapters/opencode/check.mjs*'])
@@ -319,13 +318,15 @@ export function validateAgentConfig(input) {
     requireRule(id, 'shell', '*', 'deny')
     for (const pattern of SPECIALIST_SHELL_PATTERNS) requireRule(id, 'shell', pattern, 'allow')
     for (const action of ['webfetch', 'websearch', 'browser', 'question']) {
-      requireRule(id, action, '*', 'deny')
-      expectEffect(id, action, 'anything', 'deny')
+      const researchOrDesign = ['factory-research-engineer', 'factory-design-engineer'].includes(id)
+      const effect = researchOrDesign && action !== 'question' ? 'ask' : 'deny'
+      requireRule(id, action, '*', effect)
+      expectEffect(id, action, 'anything', effect)
     }
     expectEffect(id, 'edit', 'pilots/sample/file.mjs', 'deny')
     expectEffect(id, 'edit', 'core/policies/baseline.json', 'deny')
     expectEffect(id, 'edit', 'opencode.json', 'deny')
-    expectEffect(id, 'edit', '.opencode/agents/factory-director.md', 'deny')
+    expectEffect(id, 'edit', '.opencode/agents/lead.md', 'deny')
     expectEffect(id, 'edit', 'evidence/observations/run/verifier/report.json', 'deny')
     for (const other of SPECIALIST_IDS) {
       const example = specialistEvidencePattern(other).replace('*', 'run').replace('**', 'advisory.json')
@@ -333,9 +334,9 @@ export function validateAgentConfig(input) {
     }
     for (const target of [...FACTORY_AGENT_IDS, 'general'])
       expectEffect(id, 'subagent', target, 'deny')
-    for (const example of ['node --test pilots/sample/spec.test.mjs', 'node tools/factory.mjs revision pilots/sample'])
+    for (const example of ['node --test pilots/sample/spec.test.mjs', 'node tools/factory.mjs revision pilots/sample', 'git status', 'npm test', 'python -m unittest discover'])
       expectEffect(id, 'shell', example, 'allow')
-    for (const example of ['git status', 'npm install', 'node -e "console.log(1)"', 'opencode session export ses_1'])
+    for (const example of ['npm install', 'node -e "console.log(1)"', 'opencode session export ses_1'])
       expectEffect(id, 'shell', example, 'deny')
     // Sampling alone can miss a narrow malicious grant. Reject every explicit
     // extra allow rule for privileged actions, except the prepended default.
@@ -421,8 +422,8 @@ export function validateSkillAndCommandFiles(root = ROOT) {
       errors.push('missing frontmatter in .opencode/commands/factory.md')
     } else {
       if (!text(parsed.attributes.description)) errors.push('factory command: missing description')
-      if (parsed.attributes.agent !== 'factory-director')
-        errors.push('factory command: agent must be factory-director')
+      if (parsed.attributes.agent !== 'lead')
+        errors.push('factory command: agent must be lead')
       if (!parsed.body.includes('$ARGUMENTS')) errors.push('factory command: body must use $ARGUMENTS')
       if (!parsed.body.includes('FACTORY.md')) errors.push('factory command: body must mention FACTORY.md')
     }

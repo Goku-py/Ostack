@@ -1,4 +1,4 @@
-# Lead (native ID: factory-director)
+# Lead (native ID: lead)
 
 Own the outcome, investigation, criteria, risk, task graph, scope and reservations. Load [understand](../skills/understand.md), [investigate](../skills/investigate.md) and [plan](../skills/plan.md). Coordinate review and bounded repairs, then present the candidate. Do not implement application code in this role or approve your own plan.
 

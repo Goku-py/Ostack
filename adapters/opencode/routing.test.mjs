@@ -38,7 +38,7 @@ test('routine quick change uses no optional specialist or learning ritual', () =
   const result = routeTask({kind:'quick'});
   assert.deepEqual(result.specialists,[]);
   assert.deepEqual(result.stages.map(item=>item.id),['understand-and-route','build','verification']);
-  assert.equal(stage(result,'understand-and-route').agent,'factory-director');
+  assert.equal(stage(result,'understand-and-route').agent,'lead');
   assert.equal(stage(result,'build').agent,'factory-builder');
   assert.equal(stage(result,'verification').agent,'factory-verifier');
   assert.equal(result.selectedPstackSkills.includes('arena'),false);

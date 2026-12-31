@@ -92,7 +92,7 @@
     "available": false,
     "classification": "UNSUPPORTED",
     "boundary": "webfetch, websearch and browser tools are denied at the tool layer for factory agents, but there is no network sandbox; model provider access and allowed shell commands can reach the network.",
-    "evidence": ".opencode/agents/factory-director.md; adapters/opencode/README.md",
+    "evidence": ".opencode/agents/lead.md; adapters/opencode/README.md",
     "fallback": "Block workloads requiring network confinement or sensitive network operations"
   },
   {
@@ -124,7 +124,7 @@
     "available": false,
     "classification": "UNSUPPORTED",
     "boundary": "No merge, deploy or release executor exists in the factory or adapter; the workflow stops for a separate human acceptance decision.",
-    "evidence": "core/policies/baseline.json; adapters/opencode/README.md; .opencode/agents/factory-director.md",
+    "evidence": "core/policies/baseline.json; adapters/opencode/README.md; .opencode/agents/lead.md",
     "fallback": "Perform any release as a separate human operation outside this baseline"
   }
 ]

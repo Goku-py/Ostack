@@ -177,12 +177,12 @@ test('OpenCode installs Lead as the default primary with bounded workers and dis
   fs.writeFileSync(path.join(project,'opencode.json'),JSON.stringify({theme:'dark',mcp:{personal:{type:'remote',url:'https://example.org/mcp'}}}));
   approved(h,['init','--project',project,'--platform','opencode','--profile','full']);
   const cfg=JSON.parse(fs.readFileSync(path.join(project,'opencode.json'),'utf8'));
-  assert.equal(cfg.default_agent,'factory-director');assert.equal(cfg.theme,'dark');assert.ok(cfg.mcp.personal);
+  assert.equal(cfg.default_agent,'lead');assert.equal(cfg.theme,'dark');assert.ok(cfg.mcp.personal);
   const agents=path.join(project,'.opencode','agents');
-  const director=fs.readFileSync(path.join(agents,'factory-director.md'),'utf8');
+  const director=fs.readFileSync(path.join(agents,'lead.md'),'utf8');
   assert.match(director,/description: Ostack Lead\./);
   assert.match(director,/mode: primary/);
-  for(const child of OPENCODE_AGENT_IDS.filter(id=>id!=='factory-director'))
+  for(const child of OPENCODE_AGENT_IDS.filter(id=>id!=='lead'))
    assert.match(director,new RegExp('resource: "'+child+'"\\n    effect: allow'));
   assert.match(director,/action: subagent\n    resource: "\*"\n    effect: deny/);
   for(const role of ['builder','verifier','gardener','research-engineer','design-engineer','systems-architect','performance-engineer']) {
@@ -228,7 +228,7 @@ test('global OpenCode setup installs all 8 agents, 17 skills, /factory command, 
   assert.equal(call(h,['verify']).status,0);
 
   const cfg=JSON.parse(fs.readFileSync(configFile,'utf8'));
-  assert.equal(cfg.default_agent,'factory-director');
+  assert.equal(cfg.default_agent,'lead');
   assert.equal(cfg.theme,'nord');
   assert.ok(cfg.mcp.servers.personal);
   assert.equal(fs.readFileSync(customSkill,'utf8'),'---\nname: my-custom\ndescription: Custom\n---\n\nKeep me.\n');
@@ -246,11 +246,11 @@ test('global OpenCode setup installs all 8 agents, 17 skills, /factory command, 
   assert.ok(fs.existsSync(path.join(runtimeDir,'opencode','validate-plan.mjs')));
 
   // Verify permission boundaries in rendered agents
-  const director=fs.readFileSync(path.join(configDir,'agents','factory-director.md'),'utf8');
+  const director=fs.readFileSync(path.join(configDir,'agents','lead.md'),'utf8');
   assert.match(director,/action: subagent\n    resource: "\*"\n    effect: deny/);
-  assert.doesNotMatch(director,/resource: "factory-director"\n    effect: allow/);
+  assert.doesNotMatch(director,/resource: "lead"\n    effect: allow/);
   assert.doesNotMatch(director,/resource: "general"\n    effect: allow/);
-  for(const child of OPENCODE_AGENT_IDS.filter(id=>id!=='factory-director'))
+  for(const child of OPENCODE_AGENT_IDS.filter(id=>id!=='lead'))
    assert.match(director,new RegExp('resource: "'+child+'"\\n    effect: allow'));
   for(const cmd of [
    'node "'+rtPosix+'/adapters/opencode/routing.mjs" *',
@@ -270,8 +270,10 @@ test('global OpenCode setup installs all 8 agents, 17 skills, /factory command, 
   for(const id of ['factory-verifier','factory-gardener','factory-research-engineer','factory-design-engineer','factory-systems-architect','factory-performance-engineer']) {
    const txt=fs.readFileSync(path.join(configDir,'agents',id+'.md'),'utf8');
    assert.match(txt,/action: edit\n    resource: "\*"\n    effect: deny/,id);
-   for(const denied of ['subagent','webfetch','websearch','browser','question'])
-    assert.match(txt,new RegExp('action: '+denied+'\\n    resource: "\\*"\\n    effect: deny'),id+' '+denied);
+   for(const action of ['subagent','webfetch','websearch','browser','question']) {
+    const asks=(['factory-research-engineer','factory-design-engineer'].includes(id) && ['webfetch','websearch','browser'].includes(action)) || (id==='factory-verifier' && action==='browser');
+    assert.match(txt,new RegExp('action: '+action+'\\n    resource: "\\*"\\n    effect: '+(asks?'ask':'deny')),id+' '+action);
+   }
    if(id!=='factory-gardener')
     assert.ok(txt.includes(JSON.stringify('node "'+rtPosix+'/tools/factory.mjs" revision *')),id+' revision allow');
   }
@@ -316,7 +318,7 @@ test('global OpenCode setup installs all 8 agents, 17 skills, /factory command, 
 
   approved(h,['setup','--platform','opencode']);
   approved(h,['uninstall']);
-  assert.ok(!fs.existsSync(path.join(configDir,'agents','factory-director.md')));
+  assert.ok(!fs.existsSync(path.join(configDir,'agents','lead.md')));
   assert.ok(!fs.existsSync(path.join(runtimeDir,'FACTORY.md')));
   assert.ok(fs.existsSync(customSkill));
   assert.deepEqual(JSON.parse(fs.readFileSync(configFile,'utf8')),{theme:'nord',mcp:{servers:{personal:{type:'remote',url:'https://example.org/mcp'}}}});
@@ -408,7 +410,7 @@ test('OpenCode MCP uses native mcp map and preserves unrelated config on uninsta
   const digest=hash(JSON.stringify(validateSpec(JSON.parse(fs.readFileSync(spec,'utf8')))));
   approved(h,[...args,'--approve-mcp',digest]);
   const config=JSON.parse(fs.readFileSync(path.join(project,'opencode.json'),'utf8'));
-  assert.equal(config.mcp.servers['factory-docs'].type,'remote');assert.equal(config.default_agent,'factory-director');
+  assert.equal(config.mcp.servers['factory-docs'].type,'remote');assert.equal(config.default_agent,'lead');
   approved(h,['uninstall','--project',project]);
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(project,'opencode.json'),'utf8')),{theme:'dark'});
   assert.throws(()=>validateSpec({name:'local',url:'http://127.0.0.1:1234/mcp'}),/HTTPS/);
@@ -448,7 +450,7 @@ test('global OpenCode JSONC preserves settings and bytes through setup and rollb
   fs.writeFileSync(skill,'custom skill');fs.writeFileSync(other,'other platform');
   approved(h,['setup','--platform','opencode']);
   const installed=fs.readFileSync(config,'utf8');
-  assert.equal(JSON.parse(installed).default_agent,'factory-director');
+  assert.equal(JSON.parse(installed).default_agent,'lead');
   assert.ok(installed.includes('9007199254740993'));
   assert.ok(installed.includes('"mcp": {"servers": {"personal": {"type":"remote","url":"https://example.org/mcp"}}}'));
   assert.equal(fs.existsSync(plain),false);
@@ -470,7 +472,7 @@ test('global OpenCode refuses ambiguous or unsupported configuration without wri
   const dir=environment({},process.platform,h).opencode;
   fs.mkdirSync(dir,{recursive:true});
   const c=path.join(dir,'opencode.jsonc'), j=path.join(dir,'opencode.json');
-  for(const source of ['{"default_agent":"personal"}','{"default_agent":"factory-director"}',
+  for(const source of ['{"default_agent":"personal"}','{"default_agent":"lead"}',
    '{/* comment */"theme":"dark"}','{"theme":"dark",}',
    '{"mcp":{"servers":{"a":1,"\\u0061":2}}}']) {
    fs.writeFileSync(c,source);
@@ -522,11 +524,11 @@ test('native OpenCode discovers isolated roles and connects only to the test-sco
   approved(h,['init','--platform','opencode','--project',project]);
   const agents=spawnSync(cli,['debug','agents','--standalone'],{cwd:project,env,encoding:'utf8',timeout:30000});
   assert.equal(agents.status,0,agents.stderr);
-  for(const id of ['factory-director','factory-builder','factory-verifier','factory-gardener']) assert.ok(agents.stdout.includes(id),id);
+  for(const id of ['lead','factory-builder','factory-verifier','factory-gardener']) assert.ok(agents.stdout.includes(id),id);
   assert.match(agents.stdout,/Ostack Lead/);
   const configSources=spawnSync(cli,['debug','config','--standalone'],{cwd:project,env,encoding:'utf8',timeout:30000});
   assert.equal(configSources.status,0,configSources.stderr);
-  assert.match(configSources.stdout,/"default_agent": "factory-director"/);
+  assert.match(configSources.stdout,/"default_agent": "lead"/);
     fixtureServer=spawn(process.execPath,[path.join(root,'checks','loopback-server.mjs')],{cwd:project,env,stdio:['ignore','pipe','pipe']});
     fixtureServer.stderr.on('data',chunk=>{fixtureErr+=chunk.toString();});
     const address=await new Promise((resolve,reject)=>{
@@ -598,7 +600,7 @@ test('OpenCode upgrades an existing 1.1.0 installation to the current bundle and
   const stateFile=path.join(environment({},process.platform,h).state,'global','state.json');
   const prior=fs.readFileSync(stateFile,'utf8'); assert.equal(JSON.parse(prior).version,'1.1.0');
   approved(h,['setup','--platform','opencode']);
-  assert.equal(JSON.parse(fs.readFileSync(stateFile,'utf8')).version,'1.1.1');
+  assert.equal(JSON.parse(fs.readFileSync(stateFile,'utf8')).version,'1.1.2');
   assert.equal(call(h,['verify']).status,0);
   approved(h,['rollback']); assert.equal(fs.readFileSync(stateFile,'utf8'),prior);
  } finally {fs.rmSync(h,{recursive:true,force:true});}
@@ -625,9 +627,9 @@ test('explicit global OpenCode conflict replacement restores original files and 
  const h=fixture();
  try {
   const cfg=path.join(environment({},process.platform,h).opencode);
-  const agent=path.join(cfg,'agents','factory-director.md'), worker=path.join(cfg,'agents','factory-builder.md');
+  const agent=path.join(cfg,'agents','lead.md'), worker=path.join(cfg,'agents','factory-builder.md');
   fs.mkdirSync(path.dirname(agent),{recursive:true}); fs.writeFileSync(agent,'original lead\r\n');
-  const config=path.join(cfg,'opencode.json'); const original='{"default_agent":"factory-director","theme":"dark"}\n'; fs.writeFileSync(config,original);
+  const config=path.join(cfg,'opencode.json'); const original='{"default_agent":"lead","theme":"dark"}\n'; fs.writeFileSync(config,original);
   assert.notEqual(call(h,['setup','--platform','opencode','--dry-run']).status,0);
   const preview=call(h,['setup','--platform','opencode','--replace-opencode-conflicts','--dry-run']); assert.equal(preview.status,0,preview.err);
   assert.equal(JSON.parse(preview.out).opencodeReplacements[0].file,agent); assert.equal(fs.readFileSync(agent,'utf8'),'original lead\r\n');
@@ -658,7 +660,7 @@ test('repair missing managed OpenCode files and removed default without losing J
   const cfg=environment({},process.platform,h).opencode; fs.mkdirSync(cfg,{recursive:true});
   const file=path.join(cfg,'opencode.jsonc'), original='{"theme":"dark","experimental":{"mcp_apps":true}}\n'; fs.writeFileSync(file,original);
   approved(h,['setup','--platform','opencode']);
-  const missing=[path.join(cfg,'agents','factory-director.md'),path.join(cfg,'skills','factory-understand','SKILL.md'),path.join(cfg,'commands','factory.md')];
+  const missing=[path.join(cfg,'agents','lead.md'),path.join(cfg,'skills','factory-understand','SKILL.md'),path.join(cfg,'commands','factory.md')];
   for(const name of missing) fs.unlinkSync(name);
   fs.writeFileSync(file,original);
   const failed=call(h,['verify']); assert.equal(failed.status,1); assert.ok(JSON.parse(failed.out).static.some(x=>x.reason==='MISSING'));
@@ -666,7 +668,7 @@ test('repair missing managed OpenCode files and removed default without losing J
   assert.equal(JSON.parse(preview.out).opencodeReplacements.filter(x=>x.action==='RECREATE_MISSING').length,3);
   approved(h,['sync','--platform','opencode','--replace-opencode-conflicts']);
   for(const name of missing) assert.ok(fs.existsSync(name));
-  assert.equal(JSON.parse(fs.readFileSync(file,'utf8')).default_agent,'factory-director');
+  assert.equal(JSON.parse(fs.readFileSync(file,'utf8')).default_agent,'lead');
   assert.equal(call(h,['verify']).status,0); approved(h,['uninstall']);
   assert.equal(JSON.parse(fs.readFileSync(file,'utf8')).theme,'dark'); assert.equal(JSON.parse(fs.readFileSync(file,'utf8')).default_agent,undefined);
  } finally {fs.rmSync(h,{recursive:true,force:true});}
@@ -681,7 +683,7 @@ test('recover missing tracked JSONC without creating a conflicting JSON file',()
   const preview=call(h,['setup','--platform','opencode','--replace-opencode-conflicts','--dry-run']); assert.equal(preview.status,0,preview.err);
   assert.equal(JSON.parse(preview.out).defaultConfigRecovery.selected,jsonc);
   approved(h,['setup','--platform','opencode','--replace-opencode-conflicts']);
-  assert.equal(JSON.parse(fs.readFileSync(jsonc,'utf8')).default_agent,'factory-director'); assert.equal(fs.existsSync(plain),false);
+  assert.equal(JSON.parse(fs.readFileSync(jsonc,'utf8')).default_agent,'lead'); assert.equal(fs.existsSync(plain),false);
   assert.equal(call(h,['verify']).status,0); approved(h,['uninstall']); assert.equal(fs.existsSync(jsonc),false);
  } finally {fs.rmSync(h,{recursive:true,force:true});}
 });
@@ -694,7 +696,7 @@ test('recover a missing tracked JSONC into an existing plain config without over
   fs.writeFileSync(jsonc,'{"theme":"old"}'); approved(h,['setup','--platform','opencode']); fs.unlinkSync(jsonc);
   fs.writeFileSync(plain,'{"theme":"new","experimental":{"mcp_apps":true}}\n');
   approved(h,['setup','--platform','opencode','--replace-opencode-conflicts']);
-  assert.equal(JSON.parse(fs.readFileSync(plain,'utf8')).default_agent,'factory-director'); assert.equal(call(h,['verify']).status,0);
+  assert.equal(JSON.parse(fs.readFileSync(plain,'utf8')).default_agent,'lead'); assert.equal(call(h,['verify']).status,0);
   approved(h,['uninstall']); const restored=JSON.parse(fs.readFileSync(plain,'utf8'));
   assert.equal(restored.theme,'new'); assert.equal(restored.experimental.mcp_apps,true); assert.equal(restored.default_agent,undefined);
  } finally {fs.rmSync(h,{recursive:true,force:true});}
@@ -704,7 +706,7 @@ test('migrate legacy state to Ostack with reversible reference updates',()=>{
  const h=fixture();
  try {
   const e=environment({},process.platform,h), old=path.join(e.legacyState,'global'), current=path.join(e.state,'global');
-  const runtime=path.join(old,'library','test.md'), agent=path.join(e.opencode,'agents','factory-director.md');
+  const runtime=path.join(old,'library','test.md'), agent=path.join(e.opencode,'agents','lead.md');
   fs.mkdirSync(path.dirname(runtime),{recursive:true}); fs.mkdirSync(path.dirname(agent),{recursive:true});
   const agentText='Runtime '+old.replace(/\\/g,'/'); fs.writeFileSync(runtime,'legacy runtime'); fs.writeFileSync(agent,agentText);
   const state={version:'1.1.1',platforms:['opencode'],managed:{[runtime]:{hash:hash('legacy runtime'),platform:'library'},[agent]:{hash:hash(agentText),platform:'opencode'}}};
@@ -736,7 +738,7 @@ test('OpenCode MCP batch requires approvals and preserves unrelated servers thro
   const approvedArgs=[...args,'--approve-mcp',plan.mcp.specSha256];
   approved(h,approvedArgs);
   const installed=JSON.parse(fs.readFileSync(config,'utf8'));
-  assert.equal(installed.default_agent,'factory-director');
+  assert.equal(installed.default_agent,'lead');
   assert.deepEqual(Object.keys(installed.mcp.servers).sort(),['docs','issues','personal']);
   assert.equal(call(h,['verify']).status,0);
   assert.match(call(h,[...approvedArgs,'--dry-run']).out,/unchanged/);

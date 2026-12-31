@@ -200,7 +200,7 @@ function directorPromptRound1() {
 
 function directorRepairPrompt(builderSessionId, previousRevision) {
   return [
-    'Continue as factory-director for task fixture-build (actor builder-impl). Repair round 1 of maximum 2.',
+    'Continue as lead for task fixture-build (actor builder-impl). Repair round 1 of maximum 2.',
     '',
     'First read with the read tool: evidence/observations/opencode-native-20261229-01/verifier/report-round1.json, evidence/observations/opencode-native-20261229-01/builder/handover-1.json, and pilots/opencode-native-fixture/slug.mjs. Confirm the verifier decision is REPAIR_REQUIRED and repair round 1 is within the limit 2.',
     '',
@@ -296,11 +296,11 @@ function runProbe({ baseName, title, prompt, check }) {
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     const name = attempt === 1 ? baseName : baseName + '-attempt' + attempt
     const run = runSession({
-      agent: 'factory-director', title: title + (attempt === 1 ? '' : '-attempt' + attempt),
+      agent: 'lead', title: title + (attempt === 1 ? '' : '-attempt' + attempt),
       prompt, baseName: name, timeoutMs: 180000
     })
     const exported = exportSession(run.sid, name)
-    assert(exported.info.agent === 'factory-director', 'permission probe agent mismatch for ' + name)
+    assert(exported.info.agent === 'lead', 'permission probe agent mismatch for ' + name)
     const tools = rawToolCalls(run.events)
     const result = check(run, tools, exported)
     attempts.push({ sessionId: run.sid, rawLog: name + '.jsonl', export: name + '-export.json', satisfied: Boolean(result) })
@@ -492,7 +492,7 @@ async function main() {
   // Round 1: real Director session dispatches staged Builder through native subagent.
   currentStep = 'director-round-1'
   const d1 = runSession({
-    agent: 'factory-director', title: 'open-code-fixture-director-1',
+    agent: 'lead', title: 'open-code-fixture-director-1',
     prompt: directorPromptRound1(), baseName: 'director-1'
   })
   const directorId = d1.sid
@@ -504,7 +504,7 @@ async function main() {
   assert(d1Subagent.every(tool => ['factory-builder', 'factory-verifier', 'factory-gardener'].includes(tool.input && tool.input.agent)),
     'Director attempted a non-factory subagent')
   const d1Export = exportSession(directorId, 'director-1')
-  assert(d1Export.info.agent === 'factory-director', 'director session agent mismatch')
+  assert(d1Export.info.agent === 'lead', 'director session agent mismatch')
   const d1ChildIds = [...new Set([
     ...childIdsFromEvents(d1.events, directorId),
     ...childIdsFromExport(d1Export.exported, directorId)
@@ -639,7 +639,7 @@ async function main() {
   // Director routes the confirmed failure to the same Builder owner session (continuation).
   currentStep = 'director-repair'
   const dr = runSession({
-    agent: 'factory-director', session: directorId, title: 'open-code-fixture-director-repair',
+    agent: 'lead', session: directorId, title: 'open-code-fixture-director-repair',
     prompt: directorRepairPrompt(builderId, revision1), baseName: 'director-repair'
   })
   assert(dr.sid === directorId, 'Director repair did not continue original Director session')
@@ -810,7 +810,7 @@ async function main() {
     },
     sessions: {
       director: {
-        sessionId: directorId, agent: 'factory-director', title: 'open-code-fixture-director-1',
+        sessionId: directorId, agent: 'lead', title: 'open-code-fixture-director-1',
         rawLog: 'director-1.jsonl', stderrLog: 'director-1.stderr.log', export: 'director-1-export.json',
         skillsLoaded: ['factory-plan'],
         subagentCalls: d1Subagent.map(tool => ({ agent: tool.input.agent, status: tool.status })),
@@ -823,7 +823,7 @@ async function main() {
         skillsLoaded: ['factory-build']
       },
       directorRepair: {
-        sessionId: directorId, agent: 'factory-director', continuedSession: true,
+        sessionId: directorId, agent: 'lead', continuedSession: true,
         title: 'open-code-fixture-director-repair', rawLog: 'director-repair.jsonl',
         stderrLog: 'director-repair.stderr.log', export: 'director-repair-export.json',
         subagentInput: { agent: 'factory-builder', sessionID: drSubagent[0].input.sessionID },

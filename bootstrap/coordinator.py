@@ -98,7 +98,7 @@ def native_discovery(home=None, run=subprocess.run):
                     "XDG_DATA_HOME": str(root / ".local/share"),
                     "XDG_CACHE_HOME": str(root / ".cache"),
                     "XDG_STATE_HOME": str(root / ".local/state")})
-    expected = {"factory-director": "primary", **{
+    expected = {"lead": "primary", **{
         "factory-" + name: "subagent" for name in
         ("builder", "verifier", "gardener", "research-engineer", "design-engineer",
          "systems-architect", "performance-engineer")}}
@@ -127,7 +127,7 @@ def native_discovery(home=None, run=subprocess.run):
                     return {"status": "BLOCKED", "reason": item + " listing failed"}
                 results.append(json.loads(result.stdout))
         visit(results[0])
-        default_ok = isinstance(results[1], dict) and results[1].get("default_agent") == "factory-director"
+        default_ok = isinstance(results[1], dict) and results[1].get("default_agent") == "lead"
         return {"status": "PASS" if default_ok and all(found.get(k) for k in expected) else "INCOMPLETE",
                 "agents": {k: bool(found.get(k)) for k in expected}, "configured_default": default_ok,
                 "tui_selection": "UNVERIFIED"}

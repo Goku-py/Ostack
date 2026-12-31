@@ -57,7 +57,7 @@ class SetupTests(unittest.TestCase):
             self.assertEqual(list(home.iterdir()), [])
             applied = run("--approve", plan)
             self.assertEqual(applied.returncode, 0, applied.stderr)
-            self.assertTrue(any(home.rglob("factory-director.md")))
+            self.assertTrue(any(home.rglob("lead.md")))
             again = run()
             self.assertEqual(again.returncode, 0, again.stderr)
             self.assertEqual(json.loads(again.stdout)["status"], "unchanged")

@@ -68,11 +68,12 @@ class CoordinatorTests(unittest.TestCase):
     def test_native_discovery_checks_modes_and_default_without_exposing_config(self):
         names = ["director", "builder", "verifier", "gardener", "research-engineer",
                  "design-engineer", "systems-architect", "performance-engineer"]
-        agents = [{"id": "factory-" + name, "mode": "primary" if name == "director" else "subagent"}
+        agents = [{"id": "lead" if name == "director" else "factory-" + name,
+                   "mode": "primary" if name == "director" else "subagent"}
                   for name in names]
         import json
         responses = [subprocess.CompletedProcess([], 0, json.dumps(agents), ""),
-                     subprocess.CompletedProcess([], 0, json.dumps({"default_agent": "factory-director",
+                     subprocess.CompletedProcess([], 0, json.dumps({"default_agent": "lead",
                                                                      "private": "do-not-print"}), "")]
         with patch.object(c, "resolve_opencode", return_value="opencode"), \
              patch.dict(c.os.environ, {"OPENCODE_CONFIG": "private.json"}), \

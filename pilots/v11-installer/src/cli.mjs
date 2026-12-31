@@ -127,14 +127,33 @@ function locations(n,e,project) {
  if(project && n==='claude') a.config=path.join(project,'.mcp.json');
  return a;
 }
+// Replace only the top-level value while preserving unrelated JSONC bytes.
+function replaceDefaultAgent(source,value) {
+  parseUniqueJson(source);
+  const tokens=[...source.matchAll(/"(?:\\.|[^"\\])*"|[{}\[\],:]|[^\s{}\[\],:]+/g)];
+  let depth=0;
+  for(let i=0;i<tokens.length;i++) {
+    const t=tokens[i][0];
+    if(t==='{' || t==='[') depth++;
+    else if(t==='}' || t===']') depth--;
+    else if(depth===1 && t.startsWith('"') && JSON.parse(t)==='default_agent' && tokens[i+1]?.[0]===':') {
+      const v=tokens[i+2];
+      return source.slice(0,v.index)+JSON.stringify(value)+source.slice(v.index+v[0].length);
+    }
+  }
+  throw Error('OpenCode default agent ownership conflict');
+}
 function editDefaultAgent(source,owned,remove=false,preserveText=false) {
   const obj=source===null?{}:JSON.parse(source);
   if(!obj || Array.isArray(obj) || typeof obj!=='object') throw Error('Invalid OpenCode configuration');
-  if(owned ? obj.default_agent!=='factory-director' : obj.default_agent!==undefined)
+  if(owned ? !['lead','factory-director'].includes(obj.default_agent) : obj.default_agent!==undefined)
     throw Error('OpenCode default agent ownership conflict');
   if(preserveText && source!==null) {
    parseUniqueJson(source);
-   if(owned && !remove) return source;
+   if(owned && !remove) {
+       if(obj.default_agent==='lead') return source;
+       return replaceDefaultAgent(source,'lead');
+     }
    if(remove) {
     const tokens=[...source.matchAll(/"(?:\\.|[^"\\])*"|[{}\[\],:]|[^\s{}\[\],:]+/g)];
     let depth=0;
@@ -153,11 +172,11 @@ function editDefaultAgent(source,owned,remove=false,preserveText=false) {
    }
    const close=source.lastIndexOf('}'), prefix=source.slice(0,close);
    const whitespace=prefix.match(/\s*$/)[0], at=close-whitespace.length;
-   const entry='"default_agent": "factory-director"';
+   const entry='"default_agent": "lead"';
    return source.slice(0,at)+(Object.keys(obj).length?', ':'')+entry+source.slice(at);
   }
   if(remove) delete obj.default_agent;
-  else obj.default_agent='factory-director';
+  else obj.default_agent='lead';
   return JSON.stringify(obj,null,2)+'\n';
 }
 export async function main(args) {
@@ -267,8 +286,8 @@ export async function main(args) {
      if(!project && !samePath(locations('opencode',active,project).config,next.defaultAgent)) throw Error('OpenCode default agent scope conflict');
      const file=next.defaultAgent,before=staged(file);
      const after=editDefaultAgent(before,true,true,!project);
-     change(file,before,next.preexistingDefault?before:(next.defaultCreated && Object.keys(JSON.parse(after)).length===0?null:after));
-     delete next.defaultAgent;delete next.defaultCreated;delete next.preexistingDefault;
+     change(file,before,next.preexistingDefault?(next.preexistingDefaultValue?replaceDefaultAgent(before,next.preexistingDefaultValue):before):(next.defaultCreated && Object.keys(JSON.parse(after)).length===0?null:after));
+     delete next.defaultAgent;delete next.defaultCreated;delete next.preexistingDefault;delete next.preexistingDefaultValue;
     }
    next.platforms=[]; next.version=null;
   } else {
@@ -283,7 +302,7 @@ export async function main(args) {
    const pin=v['version-pin']||bundle.version;
    if(pin!==bundle.version) throw Error('Pinned version unavailable; supply matching verified archive');
    const bundleHash=hash(JSON.stringify(bundle.files));
-   const changesSharedState=Boolean(state.version && (pin!==state.version || profile!==state.profile || bundleHash!==state.bundleHash));
+   const changesSharedState=Boolean(state.version && (profile!==state.profile || bundleHash!==state.bundleHash));
    if(changesSharedState && (state.platforms||[]).some(n=>!selected.includes(n)))
     throw Error('Profile, version or release content changes require all installed platforms; include them in --platform');
    if(state.version===pin && state.bundleHash && state.bundleHash!==bundleHash)
@@ -316,7 +335,7 @@ export async function main(args) {
      const before=read(item.path), owned=next.managed[item.path];
      const conflict=owned ? fingerprint(before)!==owned.hash : before!==null;
      const rel=path.relative(active.opencode,item.path).split(path.sep).join('/');
-     const eligible=!project && n==='opencode' && /^(?:agents\/factory-[a-z0-9-]+\.md|skills\/factory-[a-z0-9-]+\/SKILL\.md|commands\/factory\.md)$/.test(rel);
+     const eligible=!project && n==='opencode' && /^(?:agents\/(?:lead|factory-[a-z0-9-]+)\.md|skills\/factory-[a-z0-9-]+\/SKILL\.md|commands\/factory\.md)$/.test(rel);
      if(conflict && !(v['replace-opencode-conflicts'] && eligible))
       throw Error('Existing or modified skill/agent preserved: '+item.path+' ('+(before===null?'missing managed file':'existing or modified file')+'; review with --replace-opencode-conflicts for global OpenCode files)');
      if(conflict) opencodeReplacements.push({file:item.path,previous:fingerprint(before),action:before===null?'RECREATE_MISSING':'BACKUP_AND_REPLACE',restoreOnUninstall:before!==null||typeof owned?.restoreOnUninstall==='string'});
@@ -338,9 +357,11 @@ export async function main(args) {
      } else if(next.defaultAgent) file=next.defaultAgent;
      const before=staged(file);
      const currentDefault=before===null?undefined:JSON.parse(before).default_agent;
-     const adoptDefault=!project && v['replace-opencode-conflicts'] && !next.defaultAgent && currentDefault==='factory-director';
+     const adoptDefault=!project && v['replace-opencode-conflicts'] && !next.defaultAgent && ['lead','factory-director'].includes(currentDefault);
      const repairDefault=!project && v['replace-opencode-conflicts'] && Boolean(next.defaultAgent) && currentDefault===undefined;
-     if(adoptDefault) next.preexistingDefault=true;
+     if((adoptDefault || next.preexistingDefault) && currentDefault==='factory-director')
+        next.preexistingDefaultValue=currentDefault;
+       if(adoptDefault) next.preexistingDefault=true;
      if(repairDefault) {delete next.preexistingDefault;next.defaultCreated=before===null;}
      change(file,before,editDefaultAgent(before,(Boolean(next.defaultAgent)&&!repairDefault)||adoptDefault,false,!project));
      next.defaultAgent=file;

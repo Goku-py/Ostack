@@ -26,13 +26,13 @@ are optional and require the authorized archive. See
 
 ## Native team
 
-The project `opencode.json` config selects **Lead** (`factory-director`) as
+The project `opencode.json` config selects **Lead** (`lead`) as
 the default primary agent. The other seven are subagents; stable IDs are the
 names used by native tasks and the existing `/factory` command.
 
 | Agent ID | Responsibility |
 | --- | --- |
-| `factory-director` | Lead: discovery, scope, routing, shared decisions, delegation and acceptance handback. |
+| `lead` | Lead: discovery, scope, routing, shared decisions, delegation and acceptance handback. |
 | `factory-builder` | Single scoped product writer, implementation and repair, candidate handover. |
 | `factory-verifier` | Fresh independent verification of the original criteria and exact revision. |
 | `factory-gardener` | Evidence-backed prevention or design-library proposal; no permanent changes without approval. |

@@ -111,7 +111,7 @@ Available research, browser tools and delegation depend on your host permissions
 
 | Agent | Responsibility |
 | --- | --- |
-| [Lead](.opencode/agents/factory-director.md) | Coordinates discovery, assignments and decisions. |
+| [Lead](.opencode/agents/lead.md) | Coordinates discovery, assignments and decisions. |
 | [Builder](.opencode/agents/factory-builder.md) | Implements the approved scope and hands over a revision. |
 | [Verifier](.opencode/agents/factory-verifier.md) | Independently checks the candidate against the criteria. |
 | [Gardener](.opencode/agents/factory-gardener.md) | Proposes reusable lessons from verified evidence. |

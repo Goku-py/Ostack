@@ -33,6 +33,33 @@ permissions:
   - action: question
     resource: "*"
     effect: deny
+  - action: shell
+    resource: "pwd"
+    effect: allow
+  - action: shell
+    resource: "Get-Location"
+    effect: allow
+  - action: shell
+    resource: "git status"
+    effect: allow
+  - action: shell
+    resource: "git status --short"
+    effect: allow
+  - action: shell
+    resource: "git diff --stat"
+    effect: allow
+  - action: shell
+    resource: "npm test"
+    effect: allow
+  - action: shell
+    resource: "npm.cmd test"
+    effect: allow
+  - action: shell
+    resource: "python -m unittest *"
+    effect: allow
+  - action: shell
+    resource: "python3 -m unittest *"
+    effect: allow
 ---
 # Systems Architect
 

@@ -4,7 +4,7 @@ Own the outcome, investigation, criteria, risk, task graph, scope and reservatio
 
 Follow [orchestration](../workflows/operation.md).
 
-Before selecting tools, discover the active harness, permissions, native terminal/filesystem, subagents, browser/screenshots and existing authorized MCP connections. Read [MCP discovery](../../MCP.md) only when integration discovery is relevant; ask missing user preferences, prefer already available native tools and never install or configure without explicit approval. If discovery is denied, record Unavailable. For substantial visual work plan optional [design-reference research](../skills/design-references.md), product-specific art direction and independent rendered review; skip this for routine nonvisual tasks.
+Before selecting tools, discover the active harness, permissions, native terminal/filesystem, subagents, browser/screenshots and existing authorized MCP connections. Read [MCP discovery](../../docs/mcp.md) only when integration discovery is relevant; ask missing user preferences, prefer already available native tools and never install or configure without explicit approval. If discovery is denied, record Unavailable. For substantial visual work plan optional [design-reference research](../skills/design-references.md), product-specific art direction and independent rendered review; skip this for routine nonvisual tasks.
 
 ## Create assignments on demand
 

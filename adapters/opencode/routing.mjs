@@ -99,8 +99,8 @@ export function routeTask(input) {
   if (performance) verifier.push('benchmark-checklist', 'principle-explain-the-number');
   if (kind === 'review') verifier.push('no-comments');
   if (kind === 'docs' || input.documentation) verifier.push('technical-writing', 'unslop');
-  const stages = [stage('understand-and-route', 'factory-director', coreBaseline, automatic(lead), 'before-dispatch')];
-  if (manualSkills.length) stages.push(stage('explicit-manual-request', 'factory-director', [], manualSkills, 'explicit-request-and-existing-authority'));
+  const stages = [stage('understand-and-route', 'lead', coreBaseline, automatic(lead), 'before-dispatch')];
+  if (manualSkills.length) stages.push(stage('explicit-manual-request', 'lead', [], manualSkills, 'explicit-request-and-existing-authority'));
   if (research) stages.push(stage('research', 'factory-research-engineer', prefix(['understand','investigate']), automatic(researcher), 'approved-read-only-assignment-and-authorized-sources'));
   if (architecture || input.migration) stages.push(stage('architecture', 'factory-systems-architect', prefix(['investigate','plan']), automatic(architect), 'approved-read-only-assignment'));
   if (creative) {
@@ -110,10 +110,10 @@ export function routeTask(input) {
     const design = automatic(['principle-experience-first', 'principle-exhaust-the-design-space', 'arena']);
     stages.push(stage('creative-directions', 'factory-design-engineer', designCore, design, 'approved-read-only-assignment; design reference research only when authorized'));
     stages.push(stage('concept-critique', 'factory-verifier', prefix(['critique','verify']), automatic(['interrogate','principle-experience-first','principle-exhaust-the-design-space']), 'fresh-independent-review-before-human-approval'));
-    stages.push(stage('creative-approval', 'factory-director', prefix(['plan']), [], 'human-approved-brief-and-digest'));
+    stages.push(stage('creative-approval', 'lead', prefix(['plan']), [], 'human-approved-brief-and-digest'));
   }
   if (build) stages.push(stage('build', 'factory-builder', prefix(['build']), automatic(unique([...engineer, 'principle-laziness-protocol','principle-prove-it-works'])), creative ? 'approved-creative-brief-and-dispatch-plan' : 'approved-scope-and-dispatch-plan'));
-  else if (engineer.length && !creative) stages.push(stage('technical-analysis', 'factory-director', prefix(['investigate','plan']), automatic(engineer), 'read-only-analysis'));
+  else if (engineer.length && !creative) stages.push(stage('technical-analysis', 'lead', prefix(['investigate','plan']), automatic(engineer), 'read-only-analysis'));
   if (performance) stages.push(stage('performance', 'factory-performance-engineer', prefix(['investigate','verify']), automatic(['benchmark-checklist','principle-explain-the-number','principle-build-the-lever']), build ? 'approved-read-only-assignment-on-candidate-with-comparable-baseline' : 'approved-read-only-assignment-on-observed-workload'));
   if (verification) stages.push(stage('verification', 'factory-verifier', prefix(['verify']), automatic(verifier), build ? 'fresh-independent-review-of-exact-candidate' : 'fresh-independent-review-of-original-evidence'));
   if (learn) stages.push(stage('learning', 'factory-gardener', prefix(['garden']), automatic(['reflect','correct','principle-encode-lessons-in-structure']), 'verified-evidence-only; proposal-not-activation'));

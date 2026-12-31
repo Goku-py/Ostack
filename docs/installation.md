@@ -10,7 +10,7 @@ From a trusted copy of the standalone file, run `py -3 install-ostack.py` on Win
 
 ## Global setup
 
-The installer writes the eight OpenCode agents, 17 skill wrappers, command and runtime to user-level locations. It selects `factory-director` as the primary agent. Existing configurations and custom skills are preserved unless a supported replacement is explicitly reviewed. The transaction engine records backups and supports rollback.
+The installer writes the eight OpenCode agents, 17 skill wrappers, command and runtime to user-level locations. It selects `lead` as the primary agent. Existing configurations and custom skills are preserved unless a supported replacement is explicitly reviewed. The transaction engine records backups and supports rollback.
 
 The installer runs static verification and offers a native discovery check. A native listing does not establish that delegation or a model-driven skill invocation occurred. Open a new OpenCode session in an unrelated project and check the default and skill selector. Use the [OpenCode guide](../adapters/opencode/README.md) for host-specific limits.
 

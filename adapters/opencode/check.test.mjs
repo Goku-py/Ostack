@@ -196,7 +196,7 @@ test('frontmatter parser, skill wrappers and factory command are valid and mappe
   assert.match(critique, /keyboard/i)
 
   const command = parseFrontmatter(readFileSync(join(ROOT, '.opencode/commands/factory.md'), 'utf8'))
-  assert.equal(command.attributes.agent, 'factory-director')
+  assert.equal(command.attributes.agent, 'lead')
   assert.ok(command.attributes.description.length > 0)
   assert.ok(command.body.includes('$ARGUMENTS'))
 })
@@ -209,7 +209,7 @@ test('design and MCP documents have mapped references and resolvable local links
 })
 
 test('agent instructions integrate the engineering priorities and role limits', () => {
-  const files = ['factory-director', 'factory-builder', 'factory-verifier', 'factory-gardener']
+  const files = ['lead', 'factory-builder', 'factory-verifier', 'factory-gardener']
   const agents = Object.fromEntries(files.map(name => [name,
     readFileSync(join(ROOT, '.opencode/agents', name + '.md'), 'utf8')]))
   for (const name of files) {
@@ -227,12 +227,12 @@ test('agent instructions integrate the engineering priorities and role limits', 
   assert.match(combined, /fix root causes|root causes, not symptoms/)
   assert.match(combined, /preventive checks?/)
   assert.match(agents['factory-builder'], /runtime":"opencode","mode":"native","handover"/)
-  assert.match(agents['factory-director'], /factory-builder.*factory-verifier.*factory-gardener/s)
+  assert.match(agents['lead'], /factory-builder.*factory-verifier.*factory-gardener/s)
 })
 
 test('Director skill routing maps observable work to canonical OpenCode wrappers', () => {
   const operation = readFileSync(join(ROOT, 'core/workflows/operation.md'), 'utf8')
-  const director = readFileSync(join(ROOT, '.opencode/agents/factory-director.md'), 'utf8')
+  const director = readFileSync(join(ROOT, '.opencode/agents/lead.md'), 'utf8')
   assert.match(operation, /Load understand and investigate/)
   assert.match(operation, /Use plan to/)
   const routes = [
@@ -292,10 +292,10 @@ test('permission helpers apply last-match-wins and reject broken factory configu
 
   const builderEscape = structuredClone(files)
   builderEscape.find(agent => agent.id === 'factory-builder')
-    .permissions.find(rule => rule.action === 'edit' && rule.resource === 'core/**').effect = 'allow'
+    .permissions.find(rule => rule.action === 'edit' && rule.resource === 'AGENTS.md').effect = 'allow'
   assert.ok(validateAgentConfig(builderEscape).some(error => error.startsWith('factory-builder:')))
 
-  for (const resource of ['adapters/**', '.opencode/**', 'opencode.json']) {
+  for (const resource of ['.opencode/**', 'opencode.json']) {
     const configLeak = structuredClone(files)
     configLeak.find(agent => agent.id === 'factory-builder')
       .permissions.find(rule => rule.action === 'edit' && rule.resource === resource).effect = 'allow'
@@ -310,9 +310,9 @@ test('permission helpers apply last-match-wins and reject broken factory configu
   } finally { rmSync(dir, {recursive:true,force:true}) }
 
   const directorDelegate = structuredClone(files)
-  directorDelegate.find(agent => agent.id === 'factory-director')
+  directorDelegate.find(agent => agent.id === 'lead')
     .permissions.find(rule => rule.action === 'subagent' && rule.resource === '*').effect = 'allow'
-  assert.ok(validateAgentConfig(directorDelegate).some(error => error.startsWith('factory-director:')))
+  assert.ok(validateAgentConfig(directorDelegate).some(error => error.startsWith('lead:')))
 
   for (const specialist of SPECIALIST_IDS) {
     const leak = structuredClone(files)
@@ -335,7 +335,7 @@ test('permission helpers apply last-match-wins and reject broken factory configu
   assert.ok(validateAgentConfig([...files, { ...files[0], id: 'factory-unexpected' }])
     .some(error => error.includes('unexpected factory agent')))
   const wrongMode = structuredClone(files)
-  wrongMode.find(agent => agent.id === 'factory-director').mode = 'subagent'
+  wrongMode.find(agent => agent.id === 'lead').mode = 'subagent'
   assert.ok(validateAgentConfig(wrongMode).some(error => error.includes('mode subagent != primary')))
 })
 

@@ -34,7 +34,7 @@ node adapters/opencode/check.mjs
 opencode
 ```
 
-The OpenCode configuration selects `factory-director` as the primary agent. The other seven Ostack agents are subagents. See the [OpenCode guide](../adapters/opencode/README.md) for host-specific capabilities and limits. Preflight checks configuration and discovery. It does not prove a model session, delegation or independent review ran.
+The OpenCode configuration selects `lead` as the primary agent. The other seven Ostack agents are subagents. See the [OpenCode guide](../adapters/opencode/README.md) for host-specific capabilities and limits. Preflight checks configuration and discovery. It does not prove a model session, delegation or independent review ran.
 
 Try this prompt in your coding agent.
 
@@ -48,7 +48,7 @@ The human owns scope and acceptance. Lead coordinates assignments and evidence. 
 
 | OpenCode agent | Responsibility |
 | --- | --- |
-| [Lead](../.opencode/agents/factory-director.md) · `factory-director` | Investigates, routes skills, plans work, coordinates decisions and presents the result. |
+| [Lead](../.opencode/agents/lead.md) · `lead` | Investigates, routes skills, plans work, coordinates decisions and presents the result. |
 | [Builder](../.opencode/agents/factory-builder.md) · `factory-builder` | Implements the scoped assignment and returns revision-bound handover evidence. |
 | [Verifier](../.opencode/agents/factory-verifier.md) · `factory-verifier` | Independently tests the candidate against original criteria. |
 | [Gardener](../.opencode/agents/factory-gardener.md) · `factory-gardener` | Proposes evidence-backed improvements for human review. |

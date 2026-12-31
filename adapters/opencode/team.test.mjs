@@ -24,7 +24,7 @@ const envelope = wrap('advisory',report)
 test('team IDs keep existing portable roles and map specialists to advisory verifier assignments', () => {
   assert.equal(FACTORY_AGENT_IDS.length,8)
   assert.equal(new Set(FACTORY_AGENT_IDS).size,8)
-  assert.equal(PORTABLE_ROLES['factory-director'],'director')
+  assert.equal(PORTABLE_ROLES['lead'],'director')
   assert.equal(PORTABLE_ROLES['factory-builder'],'builder')
   assert.equal(PORTABLE_ROLES['factory-gardener'],'gardener')
   assert.equal(PORTABLE_ROLES[FINAL_VERIFIER_ID],'verifier')

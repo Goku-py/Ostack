@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const assetsRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../assets/opencode');
 
 export const OPENCODE_AGENT_IDS = Object.freeze([
-  'factory-director',
+  'lead',
   'factory-builder',
   'factory-verifier',
   'factory-gardener',
@@ -63,6 +63,7 @@ export function buildRuntimePreamble(runtimeRoot) {
   const rt = toPosix(runtimeRoot);
   return [
     '> **Shared Ostack runtime (read-only):** `' + rt + '`',
+    '> Use native read/glob/grep for runtime documentation. Avoid PowerShell Get-Content and shell-based file reads. Request access only to the installed runtime if the host requires it.',
     '> **Active project workspace:** current working directory. Keep each project\'s implementation, approved scope, and `evidence/observations/<run>/...` separate; never write project code or evidence into `' + rt + '`.',
     '> - Revision check: `node "' + rt + '/tools/factory.mjs" revision <relative-product-path>` (forward slashes, relative to the active project root).',
     '> - Record validators: `node "' + rt + '/opencode/validate-advisory.mjs"` and `node "' + rt + '/opencode/validate-plan.mjs"` (run with shell workdir set to `<project>/evidence/observations/<run>/director`).',
@@ -103,8 +104,16 @@ export function adaptAgentFrontmatter(id, frontmatter, runtimeRoot, configDir) {
   const rt = toPosix(runtimeRoot);
   const cfg = toPosix(configDir);
   let out = frontmatter.replace(/\r\n/g, '\n');
+  // Restrict the external-directory exception to this installed runtime.
+  const readRuntime = [
+    permEntry('read', rt + '/**', 'allow'),
+    permEntry('external_directory', rt + '/**', 'allow'),
+  ].join('\n');
+  const permissionsEnd = 'permissions:\n';
+  out = out.replace(permissionsEnd, permissionsEnd + readRuntime + '\n');
 
-  if (id === 'factory-director') {
+
+  if (id === 'lead') {
     const extras = [
       permEntry('shell', 'node "' + rt + '/adapters/opencode/routing.mjs" *', 'allow'),
       permEntry('shell', 'node "' + rt + '/tools/factory.mjs" revision *', 'allow'),
@@ -113,7 +122,7 @@ export function adaptAgentFrontmatter(id, frontmatter, runtimeRoot, configDir) {
     ].join('\n');
     const anchor = '  - action: webfetch\n';
     const idx = out.indexOf(anchor);
-    if (idx === -1) throw new Error('Expected shell allowlist boundary in factory-director frontmatter');
+    if (idx === -1) throw new Error('Expected shell allowlist boundary in lead frontmatter');
     out = out.slice(0, idx) + extras + '\n' + out.slice(idx);
   } else if (id === 'factory-verifier' || SPECIALIST_IDS.has(id)) {
     const extra = permEntry('shell', 'node "' + rt + '/tools/factory.mjs" revision *', 'allow');

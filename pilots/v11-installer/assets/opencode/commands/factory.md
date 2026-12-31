@@ -1,6 +1,6 @@
 ---
-description: Start or continue Software Factory work with the Lead (factory-director) using the supplied request
-agent: factory-director
+description: Start or continue Software Factory work with the Lead (lead) using the supplied request
+agent: lead
 ---
 You are invoked through the project-local `/factory` command. The user's request follows as `$ARGUMENTS`.
 
