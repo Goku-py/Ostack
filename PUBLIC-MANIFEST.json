@@ -1,7 +1,7 @@
 {
   "algorithm": "SHA256 of UTF-8 sorted path TAB sha256 LF",
   "exclusion": "PUBLIC-MANIFEST.json excludes itself",
-  "revision": "68308d05052cc805e316e4d2748f20b5e70915a148d538613fc5f1c109036bce",
+  "revision": "8a209396650514e5a00c06570bb706c39008a40a3e6e1e6bbb9d00dd28598b71",
   "entries": [
     {
       "path": ".github/workflows/qualification.yml",
@@ -133,7 +133,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "68364306447ff008223296cf45766b833a3557428587d0579145cf2b9c21777f"
+      "sha256": "e0b54db3a9b262a21a54ab153cbdcb004f31a1256b5dbde68bcad6689d4cf7d1"
     },
     {
       "path": "THIRD-PARTY-NOTICES.md",
@@ -213,7 +213,7 @@
     },
     {
       "path": "adapters/opencode/routing.test.mjs",
-      "sha256": "c660dda6e862b74f257366ba34515a0a99a164a86cfe89698c6734eb2e7eba4a"
+      "sha256": "c76bd18f78f91db9df1475889284970bb016c2028c53dadefdd4c2aa54b83e06"
     },
     {
       "path": "adapters/opencode/team.mjs",

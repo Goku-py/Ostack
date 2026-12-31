@@ -55,6 +55,8 @@ After the checks pass, run `opencode` from the same directory. If preflight fail
 
 Lead (`factory-director`) is the default primary agent. The seven other agents and 17 skill wrappers are included in this checkout. Opening an unrelated directory does not automatically load them.
 
+If Lead is not selected, start `opencode` from the cloned `Ostack` directory, open `/agents`, and select `factory-director`. Start a new session with `/new` to apply the default to a fresh conversation. The seven subagents are available for delegation; the primary selector is not expected to list them all.
+
 The [OpenCode guide](adapters/opencode/README.md) explains capabilities and limits. The [Codex](adapters/codex/README.md), [Claude Code](adapters/claude-code/README.md) and [generic](adapters/generic/README.md) guides are reference material for future qualification.
 
 ## Try a request

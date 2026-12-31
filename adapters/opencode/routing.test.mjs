@@ -8,6 +8,13 @@ const catalog = JSON.parse(readFileSync(new URL('./pstack-catalog.json',import.m
 const stage = (result, id) => result.stages.find(item => item.id === id);
 const has = (items, ...expected) => expected.forEach(item => assert.ok(items.includes(item), item));
 const args = new URL('./routing.mjs',import.meta.url);
+const matches = (content, name) => content.split(/\r?\n/).includes('name: ' + name);
+
+test('skill name matching accepts LF and CRLF without matching other names', () => {
+  assert.equal(matches('---\nname: factory-test\n---\n', 'factory-test'), true);
+  assert.equal(matches('---\r\nname: factory-test\r\n---\r\n', 'factory-test'), true);
+  assert.equal(matches('name: factory-other\r\n', 'factory-test'), false);
+});
 
 test('full source inventory pinned; native grouped wrappers exist with exact provenance', () => {
   assert.equal(catalog.skills.length,60);
@@ -21,7 +28,7 @@ test('full source inventory pinned; native grouped wrappers exist with exact pro
       assert.ok(PSTACK_WRAPPERS.includes(item.wrapper));
       const path = new URL(`../../.opencode/skills/${item.wrapper}/SKILL.md`,import.meta.url);
       const content = readFileSync(path,'utf8');
-      assert.ok(content.includes(`name: ${item.wrapper}\n`));
+      assert.ok(matches(content, item.wrapper));
       assert.ok(content.includes(item.source));
     }
   }
