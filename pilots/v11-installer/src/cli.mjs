@@ -9,7 +9,7 @@ import {OPENCODE_AGENT_IDS,openCodeAssets} from './opencode.mjs';
 import {read,hash,fingerprint,json} from './files.mjs';
 import {load,plan,apply,recover,rollbackPlan} from './transaction.mjs';
 import {bundled,verified,version,reference} from './archive.mjs';
-import {validateSpec,editMcp} from './mcp.mjs';
+import {validateSpec,validateSpecs,editMcp} from './mcp.mjs';
 import {chooseStateDir,migrationPlan,checkMigrationSources} from './migration.mjs';
 
 const help=`ostack doctor | setup | init | sync | verify | uninstall | rollback | migrate
@@ -17,7 +17,7 @@ const help=`ostack doctor | setup | init | sync | verify | uninstall | rollback 
   --project PATH  (init)  --dry-run  --json  --approve PLAN_SHA256
   --needs browser,github,figma  (recommendations only)
   --version-pin X.Y.Z  --archive FILE --sha256 SHA256
-  --mcp-spec FILE --approve-mcp SPEC_SHA256 --mcp-schema v1|v2
+  --mcp-spec FILE | --mcp-specs FILE  --approve-mcp SPEC_SHA256 --mcp-schema v1|v2
   --native --approve-native  --connect-mcp claude --approve-connect
   --replace-opencode-conflicts  Back up and replace conflicting global OpenCode files
   --home ISOLATED_TEST_HOME
@@ -111,6 +111,14 @@ function samePath(a,b) {
  const norm=x=>process.platform==='win32'?path.resolve(x).toLowerCase():path.resolve(x);
  return typeof a==='string' && typeof b==='string' && norm(a)===norm(b);
 }
+function editFileMcp(file,format,source,spec,previous=null,remove=false,schema='v2',pruneEmpty=false) {
+ const preserve=format==='opencode' && file.toLowerCase().endsWith('.jsonc');
+ if(preserve) {
+  const original=read(file);
+  if(original!==null && !fs.readFileSync(file).equals(Buffer.from(original,'utf8'))) throw Error('OpenCode configuration must be valid UTF-8');
+ }
+ return editMcp(format,source,spec,previous,remove,schema,pruneEmpty,preserve);
+}
 function locations(n,e,project) {
  const a=adapters[n](e);
  if(project && n==='codex') a.skills=path.join(project,'.agents','skills');
@@ -156,12 +164,13 @@ export async function main(args) {
  const {values:v,positionals}=parseArgs({args,allowPositionals:true,options:{
   help:{type:'boolean'},json:{type:'boolean'},'dry-run':{type:'boolean'},platform:{type:'string'},profile:{type:'string'},needs:{type:'string'},
   project:{type:'string'},home:{type:'string'},approve:{type:'string'},'version-pin':{type:'string'},archive:{type:'string'},sha256:{type:'string'},
-  'replace-opencode-conflicts':{type:'boolean'},'mcp-spec':{type:'string'},'approve-mcp':{type:'string'},'mcp-schema':{type:'string'},native:{type:'boolean'},'approve-native':{type:'boolean'},'connect-mcp':{type:'string'},'approve-connect':{type:'boolean'},version:{type:'boolean'}
+  'replace-opencode-conflicts':{type:'boolean'},'mcp-spec':{type:'string'},'mcp-specs':{type:'string'},'approve-mcp':{type:'string'},'mcp-schema':{type:'string'},native:{type:'boolean'},'approve-native':{type:'boolean'},'connect-mcp':{type:'string'},'approve-connect':{type:'boolean'},version:{type:'boolean'}
  }});
  const cmd=positionals[0];
  if(v.version) {console.log(version);return;}
  if(v.help||!cmd) {console.log(help);return;}
  if(positionals.length!==1||!['doctor','setup','init','sync','verify','uninstall','rollback','migrate'].includes(cmd)) throw Error('Unknown command');
+ if(v['mcp-spec'] && v['mcp-specs']) throw Error('Choose --mcp-spec or --mcp-specs, not both');
  if(v.home && !path.isAbsolute(v.home)) throw Error('--home must be absolute');
  const e=environment(v.home?{}:process.env,process.platform,v.home||os.homedir());
  const project=cmd==='init' ? (v.project && path.resolve(v.project)) : v.project ? path.resolve(v.project) : null;
@@ -195,8 +204,8 @@ export async function main(args) {
     catch {files.push({file:state.defaultAgent,status:'FAIL'});}
    }
   const native={status:'NOT RUN',skills:'Manual native discovery required where no listing API exists',connectivity:'NOT RUN'};
-  const mcp=Object.entries(state.mcp||{}).map(([n,m])=>{
-   try {editMcp(m.format,read(m.file),m.spec,m.hash,true,m.schema);return {platform:n,status:'CONFIGURATION PASS'};}
+  const mcp=[...Object.entries(state.mcp||{}),...Object.entries(state.mcpMulti||{}).map(([name,m])=>['opencode:'+name,m])].map(([n,m])=>{
+   try {editFileMcp(m.file,m.format,read(m.file),m.spec,m.hash,true,m.schema,m.pruneEmpty);return {platform:n,status:'CONFIGURATION PASS'};}
    catch {return {platform:n,status:'CONFIGURATION FAIL'};}
   });
   if(v.native) {
@@ -246,9 +255,14 @@ export async function main(args) {
     change(file,before,m.restoreOnUninstall??null); delete next.managed[file];
    }
     for(const [n,m] of Object.entries(next.mcp)) {
-     const before=staged(m.file), edit=editMcp(m.format,before,m.spec,m.hash,true,m.schema,m.pruneEmpty);
+     const before=staged(m.file), edit=editFileMcp(m.file,m.format,before,m.spec,m.hash,true,m.schema,m.pruneEmpty);
      change(m.file,before,edit.text); delete next.mcp[n];
     }
+    for(const m of Object.values(next.mcpMulti||{})) {
+     const before=staged(m.file), edit=editFileMcp(m.file,m.format,before,m.spec,m.hash,true,m.schema,m.pruneEmpty);
+     change(m.file,before,edit.text);
+    }
+    delete next.mcpMulti;
     if(next.defaultAgent) {
      if(!project && !samePath(locations('opencode',active,project).config,next.defaultAgent)) throw Error('OpenCode default agent scope conflict');
      const file=next.defaultAgent,before=staged(file);
@@ -337,16 +351,40 @@ export async function main(args) {
     const spec=validateSpec(json(path.resolve(v['mcp-spec']),null));
     const digest=hash(JSON.stringify(spec));
     const n=selected[0], a=locations(n,active,project), previous=next.mcp[n];
+    if(n==='opencode' && next.mcpMulti?.[spec.name]) throw Error('MCP name already managed by batch; use --mcp-specs');
     if(previous && previous.file!==a.config) throw Error('MCP configuration scope conflict');
-    if(n==='opencode' && !project && a.config.endsWith('.jsonc'))
-     throw Error('OpenCode JSONC MCP edits require separate manual review');
     mcpReview={platform:n,...spec,specSha256:digest,approvalRequired:v['approve-mcp']!==digest,note:'Remote access and authentication require separate provider approval'};
     if(previous && previous.spec.name!==spec.name) throw Error('Remove existing managed MCP first');
     const schema=v['mcp-schema']||'v2'; if(!['v1','v2'].includes(schema)) throw Error('Unknown MCP schema');
-     const before=staged(a.config), edit=editMcp(a.format,before,spec,previous?.hash||null,false,schema);
+     const before=staged(a.config), edit=editFileMcp(a.config,a.format,before,spec,previous?.hash||null,false,schema);
      change(a.config,before,edit.text);
      const container=a.format==='claude'?'mcpServers':'mcp';
      next.mcp[n]={file:a.config,format:a.format,spec,hash:edit.hash,schema,pruneEmpty:previous?.pruneEmpty ?? !Object.hasOwn(JSON.parse(before||'{}'),container)};
+   }
+   if(v['mcp-specs']) {
+    if(selected.length!==1 || selected[0]!=='opencode') throw Error('MCP batches require OpenCode only');
+    const specs=validateSpecs(json(path.resolve(v['mcp-specs']),null));
+    const digest=hash(JSON.stringify(specs));
+    const a=locations('opencode',active,project), schema=v['mcp-schema']||'v2';
+    if(!['v1','v2'].includes(schema)) throw Error('Unknown MCP schema');
+    const legacy=next.mcp.opencode;
+    if(legacy && (legacy.file!==a.config || legacy.schema!==schema)) throw Error('MCP configuration scope or schema conflict');
+    next.mcpMulti ||= {};
+    for(const m of Object.values(next.mcpMulti)) if(m.file!==a.config || m.schema!==schema)
+     throw Error('MCP configuration scope or schema conflict');
+    const initial=staged(a.config);
+    const containerAbsent=!Object.hasOwn(JSON.parse(initial||'{}'),'mcp');
+    const pruneEmpty=containerAbsent || Boolean(legacy?.pruneEmpty) || Object.values(next.mcpMulti).some(m=>m.pruneEmpty);
+    for(const spec of specs) {
+     const isLegacy=legacy?.spec.name===spec.name;
+     const previous=isLegacy?legacy:next.mcpMulti[spec.name];
+     const before=staged(a.config), edit=editFileMcp(a.config,a.format,before,spec,previous?.hash||null,false,schema);
+     change(a.config,before,edit.text);
+     const record={file:a.config,format:a.format,spec,hash:edit.hash,schema,pruneEmpty:previous?.pruneEmpty ?? pruneEmpty};
+     if(isLegacy) next.mcp.opencode=record;
+     else next.mcpMulti[spec.name]=record;
+    }
+    mcpReview={platform:'opencode',specs,specSha256:digest,approvalRequired:v['approve-mcp']!==digest,note:'Remote access and authentication require separate provider approval'};
    }
   }
   next.generation=(state.generation||0)+1;

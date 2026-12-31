@@ -6,6 +6,17 @@ A portable, human-directed workflow for getting coding agents from an ambiguous 
 
 **Start with [FACTORY.md](../FACTORY.md).** Open the workspace in your coding agent and describe the outcome you want. For substantial work, Lead investigates first, selects relevant expertise, proposes a bounded plan and requests decisions that need human authority.
 
+## Navigation
+
+Use the [installation guide](installation.md) for setup, [MCP discovery](mcp.md) for optional integrations, and [architecture](architecture.md) for component boundaries. The root [AGENTS.md](../AGENTS.md) supplies host-discovered instructions. [FACTORY.md](../FACTORY.md) remains at the root for portable entry and runtime compatibility. License and attribution details are in [LICENSE](../LICENSE) and [third-party notices](third-party-notices.md).
+
+## Guided installation
+
+Start with the [installation guide](installation.md). The standalone
+`install-ostack.py` checks the host, prepares the checkout and guides global
+OpenCode setup and optional MCP selection. Editable sources live in
+`bootstrap/` and are bundled by `tools/build-bootstrap.py`.
+
 ## Install and get started
 
 Use an existing Node.js 24+ installation and an authorized local copy of this repository. Run these commands from the repository root.
@@ -13,7 +24,7 @@ Use an existing Node.js 24+ installation and an authorized local copy of this re
 ```powershell
 node --version
 npm test
-node adapters/codex/check.mjs
+node adapters/opencode/check.mjs
 ```
 
 For an existing OpenCode installation, run the project-local checks and open the project.
@@ -29,7 +40,7 @@ Try this prompt in your coding agent.
 
 > Read FACTORY.md. Investigate this project and help me build a distinctive website for an outdoor gear repair business. Ask only questions that materially affect the outcome. Propose directions and a bounded plan before implementation. Record the actual verification results.
 
-For Codex, start with the [Codex guide](../adapters/codex/README.md) and [usage](../adapters/codex/USAGE.md). Other hosts can use the [generic adapter](../adapters/generic/README.md). Consult the [Claude Code guide](../adapters/claude-code/README.md) for its mapping. Availability and permissions depend on the host.
+OpenCode is the currently supported native integration. The [Codex guide](../adapters/codex/README.md), [Claude Code guide](../adapters/claude-code/README.md) and [generic adapter](../adapters/generic/README.md) are reference material for future qualification.
 
 ## How the team works
 
@@ -134,7 +145,7 @@ These Markdown procedures provide detail when the task calls for it.
 | --- | --- |
 | [AGENTS.md](../AGENTS.md) | Local operating instructions for agents working on this repository. |
 | [FACTORY.md](../FACTORY.md) | Universal entry point and sequence of work. |
-| [MCP.md](../MCP.md) | Optional integration discovery and permission boundaries. |
+| [MCP discovery](mcp.md) | Optional integration discovery and permission boundaries. |
 | [Constitution](../core/constitution.md) | Governing principles for decisions, evidence and human authority. |
 | [Policy](../core/policies/baseline.json) | Machine-readable baseline operating rules. |
 | [Record schema](../core/contracts/records.schema.json) | Shapes for portable records. |

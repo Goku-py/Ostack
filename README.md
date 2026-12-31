@@ -7,7 +7,7 @@ Ostack helps turn an ambiguous request into a scoped, independently reviewed pro
 > [!WARNING]
 > **Current support is OpenCode only.** The eight-agent team, automatic skill routing and `/factory` workflow are the current OpenCode integration. Other host adapters are included for reference and future qualification; their presence does not imply equivalent native support.
 
-[Quick install](#quick-install-for-opencode) · [Meet the team](#the-team) · [How it works](#how-it-works) · [Repository guide](docs/repository-guide.md)
+[Quick install](#quick-install-with-a-coding-agent) · [Meet the team](#the-team) · [How it works](#how-it-works) · [Repository guide](docs/repository-guide.md)
 
 ## Why Ostack?
 
@@ -23,45 +23,54 @@ Ostack provides a portable operating layer for that work:
 
 Multi-agent orchestration commonly focuses on dispatching work. Ostack also defines the records and review gates that connect the work to its original intent. Enforcement depends on the host and the checks actually used.
 
-## Quick install for OpenCode
+## Quick install with a coding agent
 
-Install once into your user configuration, then use Ostack in any project. You need Git, Node.js 24+ and OpenCode with a configured model provider. No npm dependency installation is needed.
+Copy this prompt into your coding agent with terminal access.
 
-### Windows PowerShell
+```text
+Install and configure Ostack for OpenCode on this computer.
+
+Repository: https://github.com/Goku-py/Ostack
+
+Analyze the host and check Python, Git, Node.js 24+ and OpenCode.
+Explain missing dependencies and request approval before installing them.
+Clone Ostack or reuse the existing checkout without overwriting my changes.
+Run the guided installer, review the global setup plan with me, and install
+the eight agents, 17 skills and /factory command after approval.
+Ask which optional MCPs I want, explain their access requirements, and guide
+secure authentication without asking me to paste API keys into chat.
+Verify setup from an unrelated directory. Report actual agent discovery,
+default selection and MCP connection results. Mark untested checks clearly.
+Preserve existing configurations and custom skills. Do not publish anything.
+Complete all authorized steps and ask me only for approvals or secure
+authentication that require my involvement.
+```
+
+## Guided install
+
+Download [install-ostack.py](install-ostack.py) from a trusted Ostack checkout or release. Python 3.10+ is required to run the standalone bootstrap. Git, Node.js 24+ and OpenCode are checked during setup. Review any dependency installation and the global configuration plan before approving.
+
+On Windows
 
 ```powershell
-git clone https://github.com/Goku-py/Ostack.git
-cd Ostack
-node --version
-opencode --version
-node pilots/v11-installer/bin/factory.mjs setup --platform opencode --dry-run
+py -3 install-ostack.py
 ```
 
-### Linux or macOS
+On Linux or macOS
 
 ```sh
-git clone https://github.com/Goku-py/Ostack.git
-cd Ostack
-node --version
-opencode --version
-node pilots/v11-installer/bin/factory.mjs setup --platform opencode --dry-run
+python3 install-ostack.py
 ```
 
-If you already cloned Ostack, run `git pull --ff-only` first. If an older installer reports “Release content changed without a version change”, update the clone before retrying.
+The installer can reuse a checkout with `--repo PATH`. Use `--doctor` for read-only host checks or `--dry-run` for a local preview. A fresh clone and dependency installation require interactive approval. Use `--skip-mcp` to omit optional MCP onboarding. The standalone file and its source modules are generated together by `tools/build-bootstrap.py`.
 
-Review the listed paths and the `plan` hash. Replace `PLAN_SHA256` below with that exact hash to approve the global installation.
 
-```sh
-node pilots/v11-installer/bin/factory.mjs setup --platform opencode --approve PLAN_SHA256
-node pilots/v11-installer/bin/factory.mjs verify
-```
+## Manual install
 
-The installer writes the eight agents, 17 skills, `/factory` command and shared runtime to user-level locations. It selects `factory-director` (Lead) as the default primary agent. On Windows the OpenCode configuration is under `%USERPROFILE%\.config\opencode`; on Linux and macOS it is under `$XDG_CONFIG_HOME/opencode` or `~/.config/opencode`. The runtime and rollback records are stored separately in the user state directory. Existing conflicting files or unsupported configuration syntax cause the installer to stop.
-
-If an existing global Factory agent or skill conflicts, the installer stops. To review a backed-up replacement, add `--replace-opencode-conflicts` to both the preview and approved setup commands. The preview lists `opencodeReplacements` and any `defaultConfigRecovery` when a tracked config file is missing; uninstall restores those originals. Other files and conflicting default selections remain protected.
-
-Now open any project directory and run `opencode`. Start a new session if an older session still uses Build. Use the agent selector to check `factory-director`; the other seven agents are subagents. Project files and evidence stay in the active project.
-
+From the clone, preview with `python3 install.py --dry-run` and apply the reviewed
+plan with `python3 install.py --approve PLAN_SHA256`. On Windows use `py -3`.
+Run `node pilots/v11-installer/bin/factory.mjs verify` afterward.
+See the [installation guide](docs/installation.md) for MCP setup and rollback.
 
 ### Ostack state directory
 
@@ -77,7 +86,7 @@ No MCP connection is required. Existing MCP settings are preserved. To add a rev
 node pilots/v11-installer/bin/factory.mjs setup --platform opencode --mcp-spec mcp-spec.json --dry-run
 ```
 
-Review the endpoint, `specSha256` and plan hash. Repeat with `--approve-mcp SPEC_SHA256 --approve PLAN_SHA256` to apply. The installer configures the endpoint; it does not install a server, authenticate or prove connectivity. Global JSONC edits for MCP are refused for manual review. Verify connectivity in OpenCode using your provider's instructions.
+Review the endpoint, `specSha256` and plan hash. Repeat with `--approve-mcp SPEC_SHA256 --approve PLAN_SHA256` to apply. The installer configures the endpoint; it does not install a server, authenticate or prove connectivity. Strict JSON in a sole global .jsonc file can be edited with backups. Comments, trailing commas and duplicate keys require manual review. Verify connectivity in OpenCode using your provider's instructions.
 
 To undo a transaction, preview `node pilots/v11-installer/bin/factory.mjs rollback --dry-run` and repeat with `--approve PLAN_SHA256`. Keep the clone available for maintenance. Rollback refuses to overwrite changed managed files.
 
@@ -96,7 +105,7 @@ questions that affect the outcome, and propose design directions before
 implementation. Coordinate the relevant agents and report what was verified.
 ```
 
-The repository has operating restrictions on installations and external operations. Browser and web research tools are denied by the current agent permissions, so rendered review may need human involvement. Model quota and host capabilities can also block native delegation.
+Available research, browser tools and delegation depend on your host permissions and model access. If a required capability is unavailable, record that limitation and arrange an independent human review where needed.
 
 ## The team
 
@@ -119,6 +128,21 @@ Four on-demand specialists cover [research](.opencode/agents/factory-research-en
 
 Skills are selected for the task. The [OpenCode router](adapters/opencode/routing.mjs) exposes routing decisions, while the [Pstack catalog](adapters/opencode/pstack-catalog.json) records source and applicability information.
 
+## Repository layout
+
+| Area | Purpose |
+| --- | --- |
+| `bootstrap/` and `install-ostack.py` | Guided host analysis and global OpenCode setup |
+| `.opencode/` | Native agents, skills and the Factory command |
+| `core/` | Portable roles, policies, workflows and knowledge |
+| `adapters/` | Host mappings and native preflight checks |
+| `delegation/` and `runtime/` | Assignment records and local verification gates |
+| `docs/` | Installation, MCP guidance, architecture and operator references |
+| `pilots/`, `examples/` and `templates/` | Installer and example material, plus reusable records |
+| `tests/`, `benchmarks/` and `tools/` | Regression checks, benchmarks and maintenance scripts |
+
+Root instructions remain in [AGENTS.md](AGENTS.md) and [FACTORY.md](FACTORY.md) because native discovery and runtime entry points reference them. License terms are in [LICENSE](LICENSE), with attribution in [third-party notices](docs/third-party-notices.md).
+
 ## Explore the repository
 
 - [FACTORY.md](FACTORY.md) — portable entry point and operating sequence
@@ -140,5 +164,5 @@ Ostack’s local checker validates mediated records and transitions. It does not
 
 ## Acknowledgements
 
-Engineering guidance draws on [Lauren Tan’s Pstack](https://github.com/cursor/plugins/tree/main/pstack). See the [upstream license](https://github.com/cursor/plugins/blob/main/pstack/LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.md).
+Engineering guidance draws on [Lauren Tan’s Pstack](https://github.com/cursor/plugins/tree/main/pstack). See the [upstream license](https://github.com/cursor/plugins/blob/main/pstack/LICENSE) and [third-party notices](docs/third-party-notices.md).
 

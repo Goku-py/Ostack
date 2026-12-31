@@ -1,5 +1,11 @@
 # Optional MCP discovery
 
+The [guided installer](installation.md) offers optional global OpenCode
+MCP selection. It configures supported remote presets only after review and
+approval, then offers separate authentication and connectivity checks.
+The guidance below also applies to agents working within a project.
+
+
 MCP connections are optional. Start with the active harness and its native capabilities, not a list of servers to install. Continue useful work without MCP. The human decides whether to connect anything; a recommendation is **not** approval.
 
 ## Initial questions
@@ -21,7 +27,7 @@ These URLs are *leads*, not verified current install instructions or license cla
 | Candidate | Source lead | Native-first alternative |
 |---|---|---|
 | Playwright MCP | https://github.com/microsoft/playwright-mcp | Existing browser/screenshot tools and local tests |
-| Awwwards MCP | https://github.com/INSANE0777/Awwwards-mcp | Authorized browsing + [design references](core/skills/design-references.md) |
+| Awwwards MCP | https://github.com/INSANE0777/Awwwards-mcp | Authorized browsing + [design references](../core/skills/design-references.md) |
 | Inspo MCP | https://github.com/Nutlope/inspo/tree/main/apps/mcp | Authorized browsing + design references |
 | GitHub MCP | https://github.com/github/github-mcp-server | Authorized local tools or existing GitHub connection |
 | Context7 | https://github.com/upstash/context7 | Local documentation or permitted documentation search |

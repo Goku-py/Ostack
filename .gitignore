@@ -29,3 +29,7 @@ desktop.ini
 /.codex/
 
 # Keep .opencode/ and the source under pilots/ available for version control.
+
+# Python bytecode
+__pycache__/
+*.py[cod]

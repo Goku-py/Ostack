@@ -6,7 +6,79 @@ export function validateSpec(s) {
  if(Object.keys(s).some(k=>!['name','url'].includes(k))) throw Error('Only name and url are supported');
  return {name:s.name,url:s.url};
 }
-export function editMcp(format,source,spec,previous=null,remove=false,schema='v2',pruneEmpty=false) {
+export function validateSpecs(value) {
+ if(!Array.isArray(value) || value.length<1 || value.length>16) throw Error('MCP batch requires 1 to 16 specs');
+ const specs=value.map(validateSpec);
+ if(new Set(specs.map(s=>s.name)).size!==specs.length) throw Error('Duplicate MCP name');
+ return specs;
+}
+// Parse strict JSON with source offsets so unrelated settings retain their
+// original bytes. JSONC comments and trailing commas are intentionally refused.
+function sourceTree(source) {
+ JSON.parse(source);
+ const tokens=[...source.matchAll(/"(?:\\.|[^"\\])*"|[{}\[\],:]|[^\s{}\[\],:]+/g)];
+ let i=0;
+ function value() {
+  const token=tokens[i++], text=token[0], node={start:token.index,end:token.index+text.length};
+  if(text==='{') {
+   node.props=new Map();
+   while(tokens[i][0]!=='}') {
+    const key=tokens[i++], name=JSON.parse(key[0]);
+    if(node.props.has(name)) throw Error('Duplicate OpenCode configuration key');
+    i++; const child=value(); node.props.set(name,{start:key.index,child});
+    if(tokens[i][0]===',') i++;
+   }
+   const close=tokens[i++];node.close=close.index;node.end=close.index+1;
+  } else if(text==='[') {
+   while(tokens[i][0]!==']') {value();if(tokens[i][0]===',') i++;}
+   const close=tokens[i++];node.end=close.index+1;
+  }
+  return node;
+ }
+ return value();
+}
+function editSourceProperty(source,keys,replacement,remove) {
+ const root=sourceTree(source);
+ let node=root;
+ for(let i=0;i<keys.length;i++) {
+  if(!node.props) throw Error('Invalid MCP configuration');
+  const key=keys[i], prop=node.props.get(key);
+  if(!prop) {
+   if(remove) throw Error('MCP ownership conflict '+keys.at(-1));
+   const nested=keys.slice(i+1).reverse().reduce((v,k)=>({[k]:v}),replacement);
+   const prefix=source.slice(0,node.close), whitespace=prefix.match(/\s*$/)[0], at=node.close-whitespace.length;
+   return source.slice(0,at)+(node.props.size?',':'')+JSON.stringify(key)+':'+JSON.stringify(nested)+source.slice(at);
+  }
+  if(i===keys.length-1) {
+   if(!remove) return source.slice(0,prop.child.start)+JSON.stringify(replacement)+source.slice(prop.child.end);
+   const props=[...node.props.values()], index=props.indexOf(prop);
+   const start=index?props[index-1].child.end:prop.start;
+   const end=index?prop.child.end:(props.length>1?props[1].start:prop.child.end);
+   return source.slice(0,start)+source.slice(end);
+  }
+  node=prop.child;
+ }
+ throw Error('Invalid MCP property');
+}
+export function editMcp(format,source,spec,previous=null,remove=false,schema='v2',pruneEmpty=false,preserveText=false) {
+ if(preserveText && source!==null) {
+  if(format!=='opencode') throw Error('Text-preserving MCP edit requires OpenCode');
+  // Reuse the ordinary editor's ownership and schema checks.
+  const checked=editMcp(format,source,spec,previous,remove,schema,pruneEmpty);
+  const keys=schema==='v1'?['mcp',spec.name]:['mcp','servers',spec.name];
+  let text=editSourceProperty(source,keys,{type:'remote',url:spec.url},remove);
+  if(remove && pruneEmpty) {
+   const obj=JSON.parse(text);
+   const target=schema==='v1'?obj.mcp:obj.mcp?.servers;
+   if(target && Object.keys(target).length===0) {
+    text=editSourceProperty(text,schema==='v1'?['mcp']:['mcp','servers'],null,true);
+    const after=JSON.parse(text);
+    if(schema!=='v1' && after.mcp && Object.keys(after.mcp).length===0)
+     text=editSourceProperty(text,['mcp'],null,true);
+   }
+  }
+  return {text,hash:checked.hash};
+ }
  const name=spec.name;
  if(format==='toml') {
   const start='# software-factory begin '+name+'\n', end='# software-factory end '+name+'\n';

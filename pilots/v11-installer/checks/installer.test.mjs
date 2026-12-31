@@ -9,7 +9,7 @@ import net from 'node:net';
 import {environment} from '../src/os.mjs';
 import {hash} from '../src/files.mjs';
 import {bundled,pack,verified} from '../src/archive.mjs';
-import {editMcp,validateSpec} from '../src/mcp.mjs';
+import {editMcp,validateSpec,validateSpecs} from '../src/mcp.mjs';
 import {connectionStatus,mcpReadinessStatus,waitForMcpReadiness} from '../src/cli.mjs';
 import {OPENCODE_AGENT_IDS,OPENCODE_ALL_SKILLS,OPENCODE_CORE_SKILLS,OPENCODE_PSTACK_SKILLS,toPosix} from '../src/opencode.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -716,4 +716,107 @@ test('migrate legacy state to Ostack with reversible reference updates',()=>{
   assert.equal(call(h,['verify']).status,0); assert.ok(fs.existsSync(path.join(old,'state.json')));
   approved(h,['rollback']); assert.equal(fs.readFileSync(agent,'utf8'),agentText); assert.equal(call(h,['verify']).status,0);
  } finally {fs.rmSync(h,{recursive:true,force:true});}
+});
+
+test('OpenCode MCP batch requires approvals and preserves unrelated servers through rollback and uninstall',()=>{
+ const h=fixture();
+ try {
+  const e=environment({},process.platform,h), config=path.join(e.opencode,'opencode.json');
+  fs.mkdirSync(e.opencode,{recursive:true});
+  const original={theme:'dark',mcp:{servers:{personal:{type:'remote',url:'https://example.org/personal'}}}};
+  fs.writeFileSync(config,JSON.stringify(original));
+  const file=path.join(h,'specs.json'), specs=[{name:'docs',url:'https://example.org/docs'},{name:'issues',url:'https://example.org/issues'}];
+  fs.writeFileSync(file,JSON.stringify(specs));
+  const args=['setup','--platform','opencode','--mcp-specs',file];
+  const preview=call(h,[...args,'--dry-run']); assert.equal(preview.status,0,preview.err);
+  const plan=JSON.parse(preview.out); assert.equal(plan.mcp.specSha256,hash(JSON.stringify(validateSpecs(specs))));
+  assert.deepEqual(JSON.parse(fs.readFileSync(config,'utf8')),original);
+  const denied=call(h,[...args,'--approve',plan.plan]); assert.match(denied.out,/Review MCP access/);
+  assert.deepEqual(JSON.parse(fs.readFileSync(config,'utf8')),original);
+  const approvedArgs=[...args,'--approve-mcp',plan.mcp.specSha256];
+  approved(h,approvedArgs);
+  const installed=JSON.parse(fs.readFileSync(config,'utf8'));
+  assert.equal(installed.default_agent,'factory-director');
+  assert.deepEqual(Object.keys(installed.mcp.servers).sort(),['docs','issues','personal']);
+  assert.equal(call(h,['verify']).status,0);
+  assert.match(call(h,[...approvedArgs,'--dry-run']).out,/unchanged/);
+  approved(h,['rollback']);
+  assert.deepEqual(JSON.parse(fs.readFileSync(config,'utf8')),original);
+  approved(h,approvedArgs);
+  approved(h,['uninstall']);
+  assert.deepEqual(JSON.parse(fs.readFileSync(config,'utf8')),original);
+ } finally {fs.rmSync(h,{recursive:true,force:true});}
+});
+
+test('MCP batches reject duplicates, unsafe URLs and tampered managed entries',()=>{
+ const h=fixture();
+ try {
+  assert.throws(()=>validateSpecs([]));
+  assert.throws(()=>validateSpecs([{name:'a',url:'https://example.org'},{name:'a',url:'https://example.org/x'}]),/Duplicate/);
+  assert.throws(()=>validateSpecs([{name:'a',url:'http://example.org'}]));
+  assert.throws(()=>validateSpecs([{name:'a',url:'https://example.org/?token=secret'}]));
+  const file=path.join(h,'specs.json'), specs=[{name:'docs',url:'https://example.org/docs'}];
+  fs.writeFileSync(file,JSON.stringify(specs));
+  const args=['setup','--platform','opencode','--mcp-specs',file,'--approve-mcp',hash(JSON.stringify(specs))];
+  approved(h,args);
+  const config=path.join(environment({},process.platform,h).opencode,'opencode.json');
+  const data=JSON.parse(fs.readFileSync(config,'utf8')); data.mcp.servers.docs.url='https://example.org/changed';
+  fs.writeFileSync(config,JSON.stringify(data));
+  assert.notEqual(call(h,[...args,'--dry-run']).status,0);
+  assert.notEqual(call(h,['uninstall','--dry-run']).status,0);
+  assert.equal(JSON.parse(fs.readFileSync(config,'utf8')).mcp.servers.docs.url,'https://example.org/changed');
+ } finally {fs.rmSync(h,{recursive:true,force:true});}
+});
+
+test('MCP batch interoperates with an existing single managed server',()=>{
+ const h=fixture();
+ try {
+  const single=path.join(h,'single.json'), batch=path.join(h,'batch.json');
+  const one={name:'docs',url:'https://example.org/docs'};
+  fs.writeFileSync(single,JSON.stringify(one));
+  approved(h,['setup','--platform','opencode','--mcp-spec',single,'--approve-mcp',hash(JSON.stringify(one))]);
+  const specs=[{...one,url:'https://example.org/v2'},{name:'issues',url:'https://example.org/issues'}];
+  fs.writeFileSync(batch,JSON.stringify(specs));
+  approved(h,['setup','--platform','opencode','--mcp-specs',batch,'--approve-mcp',hash(JSON.stringify(specs))]);
+  const config=path.join(environment({},process.platform,h).opencode,'opencode.json');
+  assert.equal(JSON.parse(fs.readFileSync(config,'utf8')).mcp.servers.docs.url,specs[0].url);
+  assert.equal(call(h,['verify']).status,0);
+  approved(h,['uninstall']); assert.equal(fs.existsSync(config),false);
+ } finally {fs.rmSync(h,{recursive:true,force:true});}
+});
+
+test('OpenCode strict JSONC MCP edits retain unrelated bytes and restore on rollback',()=>{
+ const h=fixture();
+ try {
+  const dir=environment({},process.platform,h).opencode, config=path.join(dir,'opencode.jsonc');
+  fs.mkdirSync(dir,{recursive:true});
+  const original='{\r\n  "large": 9007199254740993,\r\n  "mcp": {"servers": {"personal":{"type":"remote","url":"https://example.org/personal"}}},\r\n  "theme": "dark"\r\n}\r\n';
+  fs.writeFileSync(config,original);
+  const specs=[{name:'docs',url:'https://example.org/docs'},{name:'issues',url:'https://example.org/issues'}];
+  const file=path.join(h,'specs.json');fs.writeFileSync(file,JSON.stringify(specs));
+  const args=['setup','--platform','opencode','--mcp-specs',file,'--approve-mcp',hash(JSON.stringify(specs))];
+  approved(h,args);
+  const installed=fs.readFileSync(config,'utf8');
+  assert.ok(installed.includes('"large": 9007199254740993'));
+  assert.ok(installed.includes('"mcp": {"servers": {"personal":{"type":"remote","url":"https://example.org/personal"}'));
+  assert.deepEqual(Object.keys(JSON.parse(installed).mcp.servers).sort(),['docs','issues','personal']);
+  assert.equal(call(h,['verify']).status,0);
+  approved(h,['rollback']); assert.deepEqual(fs.readFileSync(config),Buffer.from(original));
+  approved(h,args); approved(h,['uninstall']);
+  assert.deepEqual(fs.readFileSync(config),Buffer.from(original));
+ } finally {fs.rmSync(h,{recursive:true,force:true});}
+});
+
+test('OpenCode strict JSONC MCP refuses comments, trailing commas and duplicate keys',()=>{
+ for(const source of ['{/*comment*/"theme":"dark"}','{"theme":"dark",}','{"mcp":{},"mcp":{}}']) {
+  const h=fixture();
+  try {
+   const dir=environment({},process.platform,h).opencode, config=path.join(dir,'opencode.jsonc');
+   fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(config,source);
+   const spec={name:'docs',url:'https://example.org/docs'}, file=path.join(h,'spec.json');
+   fs.writeFileSync(file,JSON.stringify(spec));
+   const result=call(h,['setup','--platform','opencode','--mcp-spec',file,'--dry-run']);
+   assert.notEqual(result.status,0);assert.equal(fs.readFileSync(config,'utf8'),source);
+  } finally {fs.rmSync(h,{recursive:true,force:true});}
+ }
 });

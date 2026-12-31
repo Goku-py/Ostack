@@ -10,7 +10,6 @@
   "files": [
     "AGENTS.md",
     "FACTORY.md",
-    "MCP.md",
     "README.md",
     "opencode.json",
     ".opencode/",

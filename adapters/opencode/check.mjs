@@ -432,7 +432,7 @@ export function validateSkillAndCommandFiles(root = ROOT) {
 
 // Validate only the documentation surface owned by this integration; external URLs are leads.
 export const DESIGN_DOCS = [
-  'FACTORY.md', 'MCP.md', 'core/skills/design-references.md',
+  'FACTORY.md', 'docs/mcp.md', 'core/skills/design-references.md',
   'core/skills/design.md', 'core/skills/critique.md',
   'core/workflows/operation.md', 'core/workflows/creative-development.md',
   'core/roles/director.md', 'core/roles/builder.md', 'core/roles/verifier.md',
@@ -454,8 +454,8 @@ export function validateDesignDocs(root = ROOT) {
     }
   }
   for (const [name, patterns] of Object.entries({
-    'FACTORY.md': ['MCP.md', 'core/skills/design-references.md', 'core/roles/director.md'],
-    'MCP.md': ['core/skills/design-references.md', 'RECOMMENDED', 'User declined'],
+    'FACTORY.md': ['docs/mcp.md', 'core/skills/design-references.md', 'core/roles/director.md'],
+    'docs/mcp.md': ['core/skills/design-references.md', 'RECOMMENDED', 'User declined'],
     'core/skills/design-references.md': ['## Rendered Review', '## Fallback', '## Boundaries']
   })) {
     if (!existsSync(join(root, name))) continue

@@ -1,7 +1,7 @@
 {
   "algorithm": "SHA256 of UTF-8 sorted path TAB sha256 LF",
   "exclusion": "PUBLIC-MANIFEST.json excludes itself",
-  "revision": "216ca9b75f4b79bfa20c752efeb1274dc90893fc0f870bb1be93523d041bdda3",
+  "revision": "fca563b445925a45a86a3ac6160406f6e46e6d149af5ba3de89b6951f8d80d6f",
   "entries": [
     {
       "path": ".github/workflows/qualification.yml",
@@ -9,7 +9,7 @@
     },
     {
       "path": ".gitignore",
-      "sha256": "f8fd9567c10600593ff0b91e9e95962b4cbd0e9019a331aba2d7577d6567a3d1"
+      "sha256": "948ca90ea04afadaf8454b2f945bded30c9ce40bbcd5c3c74d01050bf5d80cee"
     },
     {
       "path": ".opencode/agents/factory-builder.md",
@@ -21,7 +21,7 @@
     },
     {
       "path": ".opencode/agents/factory-director.md",
-      "sha256": "ddd25d66133e898250b99949a61d6120b3081fc47b3c5e052f49dde572c5da82"
+      "sha256": "10fa65636b4bcb9752beb9b01f3d743fdf9cb5d8729b9b3f4774f3e7926ddc95"
     },
     {
       "path": ".opencode/agents/factory-gardener.md",
@@ -117,27 +117,19 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "319291f0a5b1d16e1bc4d11c2e0b14d45a4b8ac6dab2c30dfcd0f3e5deac20e2"
+      "sha256": "b5e4db6ec01c1657f0252fe4a9537bf303aa502bf06149e48d76e331c244b65d"
     },
     {
       "path": "FACTORY.md",
-      "sha256": "1bd74267fe06bfaa679f1005983886361a0f93f0263893f91668bc2ecfb81176"
+      "sha256": "22407665ae20dd4d8695612c0733679515bc443fd4987bdd73933a8dda27fa55"
     },
     {
       "path": "LICENSE",
       "sha256": "44320ec61dfbf901209bfd62ab40ed05d9250f7663c1c39f47459dddb9fba913"
     },
     {
-      "path": "MCP.md",
-      "sha256": "2e57aba5e005055b0c5b39b75d08cd28d269c6be11204f834d7d3ab9c3afedf5"
-    },
-    {
       "path": "README.md",
-      "sha256": "e61af548cf7508a028e6c8dc992281f8246e7b8546b862c6509211d115c325f6"
-    },
-    {
-      "path": "THIRD-PARTY-NOTICES.md",
-      "sha256": "05915ae033a91a925afafcfb9102174bf39802a6e862ba0e0c6c1ed93853f94a"
+      "sha256": "3612a42ed4b7a5604e52ab5255e1aea4cff74fecac3f4d2a5cf523ef0b32a1ee"
     },
     {
       "path": "adapters/claude-code/README.md",
@@ -177,7 +169,7 @@
     },
     {
       "path": "adapters/opencode/README.md",
-      "sha256": "8a40cfb3b484cf7befb171fc6533da3a6ea06c30e763b58ce0c7cdbb47e9fa2c"
+      "sha256": "2c5a19d830bf620be61f253cfb6579273324d82f69552f0b69d8209e53f1e48e"
     },
     {
       "path": "adapters/opencode/candidate.test.mjs",
@@ -189,7 +181,7 @@
     },
     {
       "path": "adapters/opencode/check.mjs",
-      "sha256": "4603c65abe76df258e17555a1dd160ec34f73b72adcdec3db938d49d5b00a9e3"
+      "sha256": "79caad278bf50dff8ea9af2a91a869aa1e0804196c919cc15f22c8ad986c1969"
     },
     {
       "path": "adapters/opencode/check.test.mjs",
@@ -238,6 +230,30 @@
     {
       "path": "benchmarks/verified-delivery.mjs",
       "sha256": "891977ea67aef85f864e8496b4b77f8d5c4880dc4a9b41de6dd798bab901a49d"
+    },
+    {
+      "path": "bootstrap/__init__.py",
+      "sha256": "6ca70dbbf069de2c18cd2670651914fbad66e4b8c80726a19b4a899179b005ba"
+    },
+    {
+      "path": "bootstrap/coordinator.py",
+      "sha256": "6b8abd2775910423f5258f98cfa7125ac7d219668921ab8814df74e7637ce78f"
+    },
+    {
+      "path": "bootstrap/dependencies.py",
+      "sha256": "78fe4f0e67ba9c37ff47a30181d6217d16c038224d6ba81b3378e3c2fe050087"
+    },
+    {
+      "path": "bootstrap/host.py",
+      "sha256": "b529b0c26375a81f53f2a98aaf4cbce6393ea762314fe4ecba2bbc05d962251a"
+    },
+    {
+      "path": "bootstrap/mcp_onboarding.py",
+      "sha256": "a3f4fcdfdc87d0666ababff9b4ad08cc4122007a686c9c075740b670d1ff1a1c"
+    },
+    {
+      "path": "bootstrap/repository.py",
+      "sha256": "c0dbe68ea1f6414b6e5a91858fdc3deb4b409f478bf04039fdf151654f97522b"
     },
     {
       "path": "core/constitution.md",
@@ -325,7 +341,7 @@
     },
     {
       "path": "core/roles/director.md",
-      "sha256": "3555c44bb3065af538c270b4554d5fb41439ec28484b7991b00527b4337aaa63"
+      "sha256": "8acfb0abd482ac609d7a60a2b51d4ea85319f35a77fdc642123f50fb5be86023"
     },
     {
       "path": "core/roles/gardener.md",
@@ -397,7 +413,7 @@
     },
     {
       "path": "core/workflows/operation.md",
-      "sha256": "b2690bccf1b788643a31d3e7ee14d125e2d41ff069286850b7ea3931f273416e"
+      "sha256": "9abe92653d3a6df1984806da1e55d41df99d3296905bbba561b7102adfa354b3"
     },
     {
       "path": "core/workflows/refactoring.md",
@@ -449,7 +465,15 @@
     },
     {
       "path": "docs/getting-started.md",
-      "sha256": "d4119574b8842edb91d595f7b0740eeef8fe423bce03aa55111fb21d51413a7f"
+      "sha256": "8aed2ba9ae131485af27160903e865a76bd6acf3ba8449cbff7ed8535fb88981"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "4d6ca46c1063d97563d3afab67e8cabef28b82140cf1c986b6212a4eec6b70d5"
+    },
+    {
+      "path": "docs/mcp.md",
+      "sha256": "b2cccd9bcec779d12df5723d509275187d9a9961f98927f3510496ec651e8c8f"
     },
     {
       "path": "docs/migration-map.md",
@@ -457,11 +481,11 @@
     },
     {
       "path": "docs/operator-guide.md",
-      "sha256": "453c2a2f879c081661a9cd7c5b0744cc6169e5a2ff053e06de2753d8372572e3"
+      "sha256": "5753e2e6df5043ce7c6c951b67b4bff5c56cac07957841d08349fa969c78267f"
     },
     {
       "path": "docs/repository-guide.md",
-      "sha256": "6138a142319768ad330a200f76a5cf2d25769fcff5518a0bd975aeacc055164a"
+      "sha256": "19f5f5556a0abbddaf1e41c0a24d505b17e9fcea042909e0f05432f64fb8cf51"
     },
     {
       "path": "docs/runtime-adoption.md",
@@ -470,6 +494,10 @@
     {
       "path": "docs/security-boundaries.md",
       "sha256": "744330f139e857b476a07c1bc1a52dbaa98eac5023d282629166247c695da42a"
+    },
+    {
+      "path": "docs/third-party-notices.md",
+      "sha256": "05915ae033a91a925afafcfb9102174bf39802a6e862ba0e0c6c1ed93853f94a"
     },
     {
       "path": "docs/trusted-local-v1-operator.md",
@@ -496,12 +524,20 @@
       "sha256": "6a33d7b95cfa7ad05e6d948a45ce243880ab809eabbcaf25f63cc3d20da157d6"
     },
     {
+      "path": "install-ostack.py",
+      "sha256": "2aa951cc74be5ff42685e386afc7a0f47116ad466c8e0ac674893ed4964f2213"
+    },
+    {
+      "path": "install.py",
+      "sha256": "47457bb5a84797256e2e5957fa49c8ae616797a40bd6b9ca6d467756156ea77e"
+    },
+    {
       "path": "opencode.json",
       "sha256": "417d8b0f810900062186301acded6bbc41f1c01106298a5e7f7d74742488ce17"
     },
     {
       "path": "package.json",
-      "sha256": "e59f8ddb4546a48f24a283d17ceff1c6bd6ded6a9dd4c7c645372d68df050897"
+      "sha256": "437c8a87527d632a714b8ef7077855a32be53b8a037fa292a9fbb7d8bf5c7b50"
     },
     {
       "path": "pilots/v11-installer/.github/workflows/installer.yml",
@@ -925,7 +961,7 @@
     },
     {
       "path": "pilots/v11-installer/checks/installer.test.mjs",
-      "sha256": "2583ca67c134cc7e3e8b574797122c754b74b1d5b0c11ce99526f538e125bfa5"
+      "sha256": "b51972b9b487df378c611008010f83e1562d8d767c158d7ff882941353a20a4e"
     },
     {
       "path": "pilots/v11-installer/checks/loopback-server.mjs",
@@ -945,7 +981,7 @@
     },
     {
       "path": "pilots/v11-installer/src/cli.mjs",
-      "sha256": "665927b39a883c6f645ab44282bc7dec9a786a2199b56696d2c6539ef608e1d3"
+      "sha256": "0a82876dd82b058d6ce44c74b6eb6531eee51117563936673520d65f5e79f2d2"
     },
     {
       "path": "pilots/v11-installer/src/files.mjs",
@@ -953,7 +989,7 @@
     },
     {
       "path": "pilots/v11-installer/src/mcp.mjs",
-      "sha256": "a5c9e8c54b7b53a8e06684ba05732beecaf4d442ae62a49134e890625c3accd4"
+      "sha256": "188b2a4b6bf04002bbbad43c4f30943462910aee111327bf737f2cb9361ce179"
     },
     {
       "path": "pilots/v11-installer/src/migration.mjs",
@@ -1016,6 +1052,18 @@
       "sha256": "7546892889c75239af8683186cb9545f63a75282f6c93bb9d5fd0e2ab63069ab"
     },
     {
+      "path": "tests/bootstrap/test_coordinator.py",
+      "sha256": "6634cfb04685dfe6f9745c941a36f65a2b10098795500b4d190e73f799464f13"
+    },
+    {
+      "path": "tests/bootstrap/test_host_repository.py",
+      "sha256": "9829b8619934c19a8691ef654c0d559c35a5850665f66ce197deaeb9183eb7b0"
+    },
+    {
+      "path": "tests/bootstrap/test_mcp_onboarding.py",
+      "sha256": "efe40dbff59c77db3be7bab9c592b357e54075529004ddbfc4f2c432024658c8"
+    },
+    {
       "path": "tests/engine/conformance.test.mjs",
       "sha256": "7bbe603776b268dfae76fc2f78d70027d94fa1a5aec5c4b7aacbf98bff055ca9"
     },
@@ -1038,6 +1086,10 @@
     {
       "path": "tests/factory/mediation.test.mjs",
       "sha256": "88f035a6d17a290168008107ac6cae5822e098bec389583c3e60f2cdc1559a61"
+    },
+    {
+      "path": "tests/installer-python/test_install.py",
+      "sha256": "fa86bb64c020e8ac9512f3190174d6b21ec50fc4b1dc046e3abe1324f2672b96"
     },
     {
       "path": "tests/pilots/browser.mjs",
@@ -1074,6 +1126,10 @@
     {
       "path": "tools/README.md",
       "sha256": "9fd127e094111e3dbb2c5060cd1c3f51c60e9a17d9c9f126322df8099d204ce2"
+    },
+    {
+      "path": "tools/build-bootstrap.py",
+      "sha256": "15174fc3e0d16aaacdf08b418c8bbec4f51e6b1d69b438c1247d14f4ba0e46b2"
     },
     {
       "path": "tools/check-feature-verification.mjs",
