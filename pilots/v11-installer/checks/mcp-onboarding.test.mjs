@@ -18,6 +18,9 @@ test('reviewed local recipes and provider environment references produce native 
  const context=validateSpec({name:'context7',url:'https://mcp.context7.com/mcp',auth:{env:'CONTEXT7_API_KEY'}});
  assert.deepEqual(serverConfig(context),{type:'remote',url:context.url,oauth:false,
   headers:{Authorization:'Bearer {env:CONTEXT7_API_KEY}'}});
+ const github=validateSpec({name:'github',url:'https://api.githubcopilot.com/mcp/',auth:{env:'GITHUB_PERSONAL_ACCESS_TOKEN'}});
+ assert.deepEqual(serverConfig(github),{type:'remote',url:github.url,oauth:false,
+  headers:{Authorization:'Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}'}});
 });
 
 test('rejects arbitrary commands, credentials and endpoint substitution',()=>{

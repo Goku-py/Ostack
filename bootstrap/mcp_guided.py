@@ -52,10 +52,14 @@ def provider_spec(candidate, input_fn=input, output=print, which=shutil.which):
             return None, "MISSING_" + runner.upper()
         return {"name": recipe["name"], "local": recipe["name"]}, "none"
     if key in core.ENV_PROVIDERS:
-        output("Authentication options: 1 OAuth (recommended), 2 API key via environment" +
+        default = "2" if key == "github" else "1"
+        output("Authentication options: 1 OAuth, 2 " +
+               ("GitHub personal access token via environment (recommended)" if key == "github" else "API key via environment") +
                (", 3 limited keyless access" if key == "firecrawl" else ""))
+        if key == "github":
+            output("GitHub's MCP auth server may not support OpenCode dynamic client registration. Use a fine-grained PAT if OAuth fails.")
         try:
-            mode = input_fn("Authentication [1]: ").strip() or "1"
+            mode = input_fn("Authentication [" + default + "]: ").strip() or default
         except (EOFError, KeyboardInterrupt):
             return None, "CANCELLED"
         if mode == "2":
@@ -136,7 +140,7 @@ def onboard(repo, home=None, project=None, input_fn=input, output=print, selecte
     specs = [spec for _, spec, _ in pending]
     status = "BLOCKED"
     try:
-        with tempfile.TemporaryDirectory(prefix="ostack-mcp-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="ostack-mcp-", ignore_cleanup_errors=True) as tmp:
             batch = Path(tmp) / "specs.json"
             batch.write_text(json.dumps(specs), encoding="utf-8")
             plan = core.preview_specs(repo, batch, home)
@@ -166,15 +170,24 @@ def onboard(repo, home=None, project=None, input_fn=input, output=print, selecte
         if method == "oauth" and home is None:
             output("Browser sign-in can grant account access.")
             if yes("Start OAuth for " + spec["name"] + " now?", input_fn):
-                with tempfile.TemporaryDirectory(prefix="ostack-mcp-auth-") as unrelated:
-                    entry["authentication"] = core.authenticate_opencode(spec["name"], unrelated)
+                try:
+                    # Interactive OpenCode can retain Windows file handles. Use the home
+                    # directory rather than a temporary directory that must be removed.
+                    entry["authentication"] = core.authenticate_opencode(spec["name"], Path.home())
+                except (OSError, RuntimeError, subprocess.SubprocessError):
+                    entry["authentication"] = "FAILED"
                 output("Authentication: " + entry["authentication"])
+                if entry["authentication"] != "COMPLETED" and key == "github":
+                    output("GitHub OAuth may require unsupported dynamic client registration. Re-run --mcp-only and select GitHub PAT authentication.")
     if status in ("APPLIED", "UNCHANGED") and home is None:
         output("A native check may contact all configured servers and launch local packages.")
         if yes("Check OpenCode connections now?", input_fn):
-            with tempfile.TemporaryDirectory(prefix="ostack-mcp-probe-") as unrelated:
-                observed = core.verify_opencode(core.opencode_executable(), unrelated,
-                                                expected=[s["name"] for s in specs])
+            try:
+                with tempfile.TemporaryDirectory(prefix="ostack-mcp-probe-", ignore_cleanup_errors=True) as unrelated:
+                    observed = core.verify_opencode(core.opencode_executable(), unrelated,
+                                                    expected=[s["name"] for s in specs])
+            except (OSError, RuntimeError, subprocess.SubprocessError):
+                observed = {"status": "UNVERIFIED", "servers": {}}
             for entry in results:
                 if entry.get("name") and entry["status"] in ("APPLIED", "UNCHANGED"):
                     entry["connectivity"] = observed["servers"].get(entry["name"], "UNVERIFIED")

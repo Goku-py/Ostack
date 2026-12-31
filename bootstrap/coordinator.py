@@ -11,7 +11,7 @@ import tempfile
 
 from .dependencies import dependency_plan, inspect_dependencies, install_dependency, resolve_opencode
 from .host import analyze_host
-from .mcp_onboarding import onboard_mcp
+from .mcp_onboarding import onboard_mcp, _jsonc
 from .repository import prepare_repository, verify_manifest
 
 
@@ -133,10 +133,33 @@ def native_discovery(home=None, run=subprocess.run):
                     return {"status": "BLOCKED", "reason": item + " listing failed"}
                 results.append(json.loads(result.stdout))
         visit(results[0])
-        default_ok = isinstance(results[1], dict) and results[1].get("default_agent") == "lead"
+        config = results[1]
+        # OpenCode 2.x returns source records, whereas older versions return a
+        # resolved object. A source list alone cannot establish the effective default.
+        default_ok = isinstance(config, dict) and config.get("default_agent") == "lead"
+        default_evidence = "RESOLVED_CONFIG" if isinstance(config, dict) else "UNVERIFIED"
+        if isinstance(config, list):
+            reported = [item["info"]["default_agent"] for item in config
+                        if isinstance(item, dict) and isinstance(item.get("info"), dict)
+                        and "default_agent" in item["info"]]
+            if reported:
+                default_ok = all(value == "lead" for value in reported)
+                default_evidence = "SOURCE_INFO" if default_ok else "UNVERIFIED"
+            root = Path(home).resolve() if home else Path.home()
+            xdg = env.get("XDG_CONFIG_HOME") if os.name != "nt" else None
+            base = Path(xdg) if xdg and Path(xdg).is_absolute() else root / ".config"
+            targets = [base / "opencode" / name for name in ("opencode.json", "opencode.jsonc")]
+            norm = lambda p: os.path.normcase(str(Path(p).resolve()))
+            sources = {norm(item["path"]) for item in config if isinstance(item, dict)
+                       and isinstance(item.get("path"), str) and Path(item["path"]).is_absolute()}
+            for target in targets if not reported else []:
+                if norm(target) in sources and target.is_file():
+                    data = _jsonc(target.read_text(encoding="utf-8-sig"))
+                    default_ok = isinstance(data, dict) and data.get("default_agent") == "lead"
+                    default_evidence = "GLOBAL_SOURCE_CONFIG" if default_ok else "UNVERIFIED"
         return {"status": "PASS" if default_ok and all(found.get(k) for k in expected) else "INCOMPLETE",
                 "agents": {k: bool(found.get(k)) for k in expected}, "configured_default": default_ok,
-                "tui_selection": "UNVERIFIED"}
+                "default_evidence": default_evidence, "tui_selection": "UNVERIFIED"}
     except (OSError, ValueError, TypeError, subprocess.SubprocessError):
         return {"status": "BLOCKED", "reason": "Native output unavailable or unrecognized"}
 

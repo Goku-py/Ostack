@@ -65,6 +65,22 @@ class CoordinatorTests(unittest.TestCase):
             self.assertEqual(c.main(["--repo", str(Path(directory) / "absent"), "--dry-run"]), 0)
             repo.assert_not_called()
 
+    def test_native_discovery_source_info_default(self):
+        import json
+        names = ["builder", "verifier", "gardener", "research-engineer", "design-engineer",
+                 "systems-architect", "performance-engineer"]
+        agents = [{"id": "lead", "mode": "primary"}] + [
+            {"id": "factory-" + name, "mode": "subagent"} for name in names]
+        sources = [{"type": "file", "path": "/example/opencode.json", "info": {"default_agent": "lead"}},
+                   {"type": "directory", "path": "/example"}]
+        responses = [subprocess.CompletedProcess([], 0, json.dumps(agents), ""),
+                     subprocess.CompletedProcess([], 0, json.dumps(sources), "")]
+        with patch.object(c, "resolve_opencode", return_value="opencode"):
+            result = c.native_discovery(run=unittest.mock.Mock(side_effect=responses))
+        self.assertTrue(result["configured_default"])
+        self.assertEqual(result["default_evidence"], "SOURCE_INFO")
+        self.assertEqual(result["tui_selection"], "UNVERIFIED")
+
     def test_native_discovery_checks_modes_and_default_without_exposing_config(self):
         names = ["director", "builder", "verifier", "gardener", "research-engineer",
                  "design-engineer", "systems-architect", "performance-engineer"]

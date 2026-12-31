@@ -1,5 +1,6 @@
 import json
 import os
+from contextlib import contextmanager
 from pathlib import Path
 import tempfile
 import unittest
@@ -10,6 +11,55 @@ from bootstrap import mcp_onboarding as core
 
 
 class GuidedTests(unittest.TestCase):
+    def test_windows_probe_cleanup_error_does_not_abort_summary(self):
+        candidate = {"id": "firecrawl", "name": "Firecrawl", "permissions": "review", "source": "official"}
+        spec = {"name": "firecrawl", "url": core.ENV_PROVIDERS["firecrawl"][0],
+                "auth": {"env": "FIRECRAWL_API_KEY"}}
+        real_temp = tempfile.TemporaryDirectory
+        @contextmanager
+        def locked_temp(**kwargs):
+            self.assertTrue(kwargs.get("ignore_cleanup_errors"))
+            with real_temp(**kwargs) as directory:
+                yield directory
+            if kwargs.get("prefix") == "ostack-mcp-probe-":
+                raise PermissionError("simulated Windows sharing violation")
+        answers = iter(["y", "y"])
+        with patch.object(guided, "check_global_target"), patch.object(core, "inventory", return_value=[]), \
+                patch.object(core, "catalogue", return_value=[candidate]), \
+                patch.object(guided, "provider_spec", return_value=(spec, "env:FIRECRAWL_API_KEY")), \
+                patch.object(core, "preview_specs", return_value={"plan": "a", "spec_sha256": "b", "changes": []}), \
+                patch.object(core, "apply_specs", return_value="APPLIED"), \
+                patch.object(core, "verify_opencode", return_value={"status": "OBSERVED", "servers": {}}), \
+                patch.object(guided.tempfile, "TemporaryDirectory", side_effect=locked_temp):
+            result = guided.onboard(".", selected="firecrawl", input_fn=lambda _: next(answers), output=lambda _: None)
+        self.assertEqual(result["selections"][0]["status"], "APPLIED")
+        self.assertEqual(result["selections"][0]["connectivity"], "UNVERIFIED")
+
+    def test_github_defaults_to_pat_and_never_reads_token(self):
+        spec, method = guided.provider_spec({"id": "github"}, lambda _: "", lambda _: None)
+        self.assertEqual(method, "env:GITHUB_PERSONAL_ACCESS_TOKEN")
+        self.assertEqual(core._validate_spec(spec)["url"], "https://api.githubcopilot.com/mcp/")
+        self.assertEqual(spec["auth"]["env"], "GITHUB_PERSONAL_ACCESS_TOKEN")
+
+    def test_auth_failure_does_not_skip_other_servers_or_probe(self):
+        candidates = [{"id": key, "name": key, "permissions": "review", "source": "official"}
+                      for key in ("github", "firecrawl")]
+        specs = [({"name": "github", "url": core.REMOTE_PRESETS["github"][0]}, "oauth"),
+                 ({"name": "firecrawl", "url": core.ENV_PROVIDERS["firecrawl"][0],
+                   "auth": {"env": "FIRECRAWL_API_KEY"}}, "env:FIRECRAWL_API_KEY")]
+        answers = iter(["y", "y", "y"])
+        with patch.object(guided, "check_global_target"), patch.object(core, "inventory", return_value=[]), \
+                patch.object(core, "catalogue", return_value=candidates), \
+                patch.object(guided, "provider_spec", side_effect=specs), \
+                patch.object(core, "preview_specs", return_value={"plan": "a", "spec_sha256": "b", "changes": []}), \
+                patch.object(core, "apply_specs", return_value="APPLIED"), \
+                patch.object(core, "authenticate_opencode", side_effect=OSError("locked")) as auth, \
+                patch.object(core, "verify_opencode", return_value={"status": "OBSERVED", "servers": {"firecrawl": "CONNECTED"}}):
+            result = guided.onboard(".", selected="github,firecrawl", input_fn=lambda _: next(answers), output=lambda _: None)
+        self.assertEqual(result["selections"][0]["authentication"], "FAILED")
+        self.assertEqual(result["selections"][1]["connectivity"], "CONNECTED")
+        self.assertEqual(auth.call_args.args[1], Path.home())
+
     def test_global_target_overrides(self):
         with tempfile.TemporaryDirectory() as home:
             directory = Path(home) / '.config' / 'opencode'

@@ -182,6 +182,9 @@ test('OpenCode installs Lead as the default primary with bounded workers and dis
   const director=fs.readFileSync(path.join(agents,'lead.md'),'utf8');
   assert.match(director,/description: Ostack Lead\./);
   assert.match(director,/mode: primary/);
+  for(const action of ['webfetch','websearch'])
+   assert.match(director,new RegExp('action: '+action+'\\n    resource: "\\*"\\n    effect: ask'));
+  assert.match(director,/Global MCP discovery/);
   for(const child of OPENCODE_AGENT_IDS.filter(id=>id!=='lead'))
    assert.match(director,new RegExp('resource: "'+child+'"\\n    effect: allow'));
   assert.match(director,/action: subagent\n    resource: "\*"\n    effect: deny/);
@@ -189,9 +192,10 @@ test('OpenCode installs Lead as the default primary with bounded workers and dis
    const body=fs.readFileSync(path.join(agents,'factory-'+role+'.md'),'utf8');
    assert.match(body,/mode: subagent/);
    assert.match(body,/action: subagent\n    resource: "\*"\n    effect: deny/);
-   assert.match(body,/action: webfetch\n    resource: "\*"\n    effect: deny/);
+   const webEffect=['research-engineer','design-engineer'].includes(role)?'ask':'deny';
+   assert.match(body,new RegExp('action: webfetch\\n    resource: "\\*"\\n    effect: '+webEffect));
   }
-  assert.match(fs.readFileSync(path.join(agents,'factory-builder.md'),'utf8'),/resource: "core\/\*\*"\n    effect: deny/);
+  assert.match(fs.readFileSync(path.join(agents,'factory-builder.md'),'utf8'),/resource: "\.opencode\/\*\*"\n    effect: deny/);
   assert.match(fs.readFileSync(path.join(agents,'factory-verifier.md'),'utf8'),/action: edit\n    resource: "\*"\n    effect: deny/);
   for(const name of ['understand','investigate','plan','build','verify','design','critique','garden',...OPENCODE_PSTACK_SKILLS])
    assert.ok(fs.existsSync(path.join(project,'.opencode','skills','factory-'+name,'SKILL.md')),name);
@@ -600,7 +604,7 @@ test('OpenCode upgrades an existing 1.1.0 installation to the current bundle and
   const stateFile=path.join(environment({},process.platform,h).state,'global','state.json');
   const prior=fs.readFileSync(stateFile,'utf8'); assert.equal(JSON.parse(prior).version,'1.1.0');
   approved(h,['setup','--platform','opencode']);
-  assert.equal(JSON.parse(fs.readFileSync(stateFile,'utf8')).version,'1.1.3');
+  assert.equal(JSON.parse(fs.readFileSync(stateFile,'utf8')).version,'1.1.4');
   assert.equal(call(h,['verify']).status,0);
   approved(h,['rollback']); assert.equal(fs.readFileSync(stateFile,'utf8'),prior);
  } finally {fs.rmSync(h,{recursive:true,force:true});}

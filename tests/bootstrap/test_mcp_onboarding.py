@@ -119,7 +119,7 @@ class McpTests(unittest.TestCase):
                       "source": "official", "dependencies": "account", "url": mcp.REMOTE_PRESETS["github"][0]},
                      {"id": "figma", "name": "Figma", "need": "design", "permissions": "files",
                       "source": "official", "dependencies": "account", "url": mcp.REMOTE_PRESETS["figma"][0]}]
-            answers = iter(["1,2", "y"])
+            answers = iter(["1,2", "", "y"])
             seen = []
             def preview(repo, path, home):
                 seen.extend(json.loads(Path(path).read_text(encoding="utf-8")))

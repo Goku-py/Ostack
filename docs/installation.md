@@ -28,10 +28,12 @@ On Linux and macOS use `python3` instead of `py -3`. The second command supplies
 | Integration | Setup | Authentication |
 | --- | --- | --- |
 | Playwright | Local pinned npm package via `npx` | None; browser components may need installation |
-| GitHub | Hosted MCP | Browser OAuth |
+| GitHub | Hosted MCP | `GITHUB_PERSONAL_ACCESS_TOKEN` (recommended), or optional OAuth |
 | Context7 | Hosted MCP | OAuth or `CONTEXT7_API_KEY` |
 | Firecrawl | Hosted MCP | OAuth, `FIRECRAWL_API_KEY`, or limited keyless access |
 | MarkItDown | Local pinned Python package via `uvx` | None |
+
+GitHub's hosted MCP may reject OpenCode OAuth with “does not support dynamic client registration.” Prefer a fine-grained personal access token with only the repository permissions you need. Create it at https://github.com/settings/personal-access-tokens and set `GITHUB_PERSONAL_ACCESS_TOKEN` securely in the terminal before launching OpenCode. In PowerShell 7 use `$env:GITHUB_PERSONAL_ACCESS_TOKEN = Read-Host -MaskInput "GitHub token"`. In Bash use `read -rs GITHUB_PERSONAL_ACCESS_TOKEN; export GITHUB_PERSONAL_ACCESS_TOKEN; echo`. If GitHub was previously configured for OAuth, rerun `install-ostack.py --mcp-only --mcp-select github` and choose the token option. Restart OpenCode from the same terminal and opt into the connection check. Token presence alone does not establish connectivity.
 
 The local recipes download packages and dependencies on first launch. Install missing `npx` or `uvx` using the linked official instructions, then rerun onboarding. Ostack does not silently install system packages. Review the displayed endpoints, commands, access and transaction before approving a batch. Existing MCPs and unrelated settings are preserved. Unsupported custom integrations require a reviewed HTTPS spec; other transports need manual provider-specific setup.
 

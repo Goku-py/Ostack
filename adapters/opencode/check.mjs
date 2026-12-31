@@ -204,7 +204,7 @@ export function validateAgentConfig(input) {
     'node ../../../../adapters/opencode/validate-advisory.mjs', 'node adapters/opencode/routing.mjs *'])
     requireRule('lead', 'shell', pattern, 'allow')
   for (const action of ['webfetch', 'websearch', 'browser'])
-    requireRule('lead', action, '*', 'deny')
+    requireRule('lead', action, '*', action === 'browser' ? 'deny' : 'ask')
   for (const [action, resource, expected] of [
     ['edit', 'pilots/opencode-native-fixture/slug.mjs', 'deny'],
     ['edit', 'evidence/observations/run/director/plan.md', 'allow'],
@@ -222,8 +222,8 @@ export function validateAgentConfig(input) {
     ['shell', 'node adapters/opencode/routing.mjs creative --research --motion', 'allow'],
     ['shell', 'node -e "console.log(1)"', 'ask'],
     ['shell', 'git status', 'allow'],
-    ['webfetch', 'https://example.invalid', 'deny'],
-    ['websearch', 'query', 'deny'],
+    ['webfetch', 'https://example.invalid', 'ask'],
+    ['websearch', 'query', 'ask'],
     ['browser', 'https://example.invalid', 'deny']
   ]) expectEffect('lead', action, resource, expected)
 

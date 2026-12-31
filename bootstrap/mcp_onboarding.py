@@ -51,6 +51,7 @@ LOCAL_RECIPES = {
                    "setup": "https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp"},
 }
 ENV_PROVIDERS = {
+    "github": ("https://api.githubcopilot.com/mcp/", "GITHUB_PERSONAL_ACCESS_TOKEN"),
     "context7": ("https://mcp.context7.com/mcp", "CONTEXT7_API_KEY"),
     "firecrawl": ("https://mcp.firecrawl.dev/v2/mcp", "FIRECRAWL_API_KEY"),
 }

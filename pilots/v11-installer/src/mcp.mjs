@@ -6,6 +6,7 @@ export const LOCAL_RECIPES = Object.freeze({
  markitdown: ['uvx','--from','markitdown-mcp==0.0.1a9','markitdown-mcp'],
 });
 const ENV_HEADERS = Object.freeze({
+ GITHUB_PERSONAL_ACCESS_TOKEN: ['Authorization','Bearer ','https://api.githubcopilot.com/mcp/'],
  FIRECRAWL_API_KEY: ['Authorization','Bearer ','https://mcp.firecrawl.dev/v2/mcp'],
  CONTEXT7_API_KEY: ['Authorization','Bearer ','https://mcp.context7.com/mcp'],
 });
