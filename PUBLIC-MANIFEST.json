@@ -1,7 +1,7 @@
 {
   "algorithm": "SHA256 of UTF-8 sorted path TAB sha256 LF",
   "exclusion": "PUBLIC-MANIFEST.json excludes itself",
-  "revision": "039c1ab9fdef006a6c60f22642fd908d9d8c6d4d5af000a05e787e1f422eba1c",
+  "revision": "2f1cf87e5afa5fac56b97932a89a478efbb64f5ccb81f97459c521d6dfeafd29",
   "entries": [
     {
       "path": ".github/workflows/qualification.yml",
@@ -133,7 +133,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "377f23434b00ff4adc75c85dbb6af2264f56d30a1edf4e8d2027132604b7f355"
+      "sha256": "baed8db30d95c90fdafe21be9d2f6edf96c4f287c3f26d1afa6327819975a48f"
     },
     {
       "path": "THIRD-PARTY-NOTICES.md",

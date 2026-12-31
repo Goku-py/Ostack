@@ -4,6 +4,9 @@
 
 Ostack helps turn an ambiguous request into a scoped, independently reviewed product. It gives coding agents shared procedures, clear ownership and a record of the decisions behind each change.
 
+> [!WARNING]
+> **Current support is OpenCode only.** The eight-agent team, automatic skill routing and `/factory` workflow are the current OpenCode integration. Other host adapters are included for reference and future qualification; their presence does not imply equivalent native support.
+
 [Get started](#get-started) · [Meet the team](#the-team) · [How it works](#how-it-works) · [Repository guide](docs/repository-guide.md)
 
 ## Why Ostack?
@@ -40,13 +43,9 @@ opencode
 
 Lead (`factory-director`) is the default primary agent. The other seven agents are subagents. The `/factory` command and skill wrappers are available in this checkout. See the [OpenCode guide](adapters/opencode/README.md) for capabilities and limitations.
 
-### Codex and other hosts
+### Other hosts
 
-```sh
-node adapters/codex/check.mjs
-```
-
-See the [Codex guide](adapters/codex/README.md), [Claude Code guide](adapters/claude-code/README.md) or [generic adapter](adapters/generic/README.md) for host-specific setup. Native capabilities and permissions vary by host.
+The [Codex](adapters/codex/README.md), [Claude Code](adapters/claude-code/README.md) and [generic](adapters/generic/README.md) adapter guides are available for reference. The current team setup is focused on OpenCode.
 
 ## Try a request
 
