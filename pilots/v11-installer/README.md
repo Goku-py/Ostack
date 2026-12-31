@@ -14,11 +14,11 @@ This is a packaging instruction, and no package has been published. Record the r
 
 Windows PowerShell
 
-    node bin/bootstrap.mjs C:\\packages\\software-factory-cli-1.1.1.tgz SHA256 C:\\Users\\me\\factory-cli SHA256
+    node bin/bootstrap.mjs C:\\packages\\ostack-cli-1.1.1.tgz SHA256 C:\\Users\\me\\factory-cli SHA256
 
 Linux and macOS
 
-    node bin/bootstrap.mjs /local/software-factory-cli-1.1.1.tgz SHA256 "$HOME/.local/factory-cli" SHA256
+    node bin/bootstrap.mjs /local/ostack-cli-1.1.1.tgz SHA256 "$HOME/.local/factory-cli" SHA256
 
 The executable is placed in the prefix on Windows and prefix/bin on Unix. Add that directory to PATH using your normal shell configuration process after reviewing the change. The bootstrap does not edit shell profiles. A Node installation whose npm CLI cannot be found next to Node requires an independently reviewed manual npm invocation. Installing the CLI and configuring the coding platforms are separate approvals.
 
@@ -59,6 +59,13 @@ OpenCode configuration defaults to the V2 `mcp.servers` schema. Use `--mcp-schem
 ## Existing global OpenCode files
 
 Setup stops on existing or modified managed agents and skills. After reviewing your files, use `--replace-opencode-conflicts` on both the preview and approved command to back up and replace only generated global OpenCode agent, skill and command paths. The preview lists `opencodeReplacements` and any `defaultConfigRecovery` when a tracked config file is missing. Uninstall restores the originals; rollback restores the previous transaction. Other defaults and configuration conflicts still require manual resolution.
+
+
+### Ostack state directory
+
+New installs use `%LOCALAPPDATA%\Ostack` on Windows and `$XDG_STATE_HOME/ostack` (or `~/.local/state/ostack`) on Linux and macOS. Existing installations continue to use their recorded legacy state until you approve migration.
+
+Preview `node pilots/v11-installer/bin/factory.mjs migrate --dry-run`, review the source, destination and file changes, then repeat with `--approve PLAN_SHA256` using the displayed plan hash. The migration preserves the legacy directory and records a rollback in the new state directory. For a project installation, add `--project PATH` to both commands. Run `verify` after migration. Keep the legacy directory until verification succeeds.
 
 ## Safety and verification
 

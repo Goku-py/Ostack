@@ -56,7 +56,7 @@ function splitFrontmatter(source) {
   const normalized = source.replace(/\r\n/g, '\n');
   const match = normalized.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!match) throw new Error('Expected YAML frontmatter in OpenCode asset');
-  return { frontmatter: match[1], body: match[2] };
+  return { frontmatter: match[1].replaceAll('Software Factory','Ostack'), body: match[2].replaceAll('Software Factory','Ostack') };
 }
 
 export function buildRuntimePreamble(runtimeRoot) {

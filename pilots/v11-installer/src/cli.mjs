@@ -10,8 +10,9 @@ import {read,hash,fingerprint,json} from './files.mjs';
 import {load,plan,apply,recover,rollbackPlan} from './transaction.mjs';
 import {bundled,verified,version,reference} from './archive.mjs';
 import {validateSpec,editMcp} from './mcp.mjs';
+import {chooseStateDir,migrationPlan,checkMigrationSources} from './migration.mjs';
 
-const help=`factory doctor | setup | init | sync | verify | uninstall | rollback
+const help=`ostack doctor | setup | init | sync | verify | uninstall | rollback | migrate
   --platform codex,claude,opencode  --profile core|full|design|integration
   --project PATH  (init)  --dry-run  --json  --approve PLAN_SHA256
   --needs browser,github,figma  (recommendations only)
@@ -160,15 +161,22 @@ export async function main(args) {
  const cmd=positionals[0];
  if(v.version) {console.log(version);return;}
  if(v.help||!cmd) {console.log(help);return;}
- if(positionals.length!==1||!['doctor','setup','init','sync','verify','uninstall','rollback'].includes(cmd)) throw Error('Unknown command');
+ if(positionals.length!==1||!['doctor','setup','init','sync','verify','uninstall','rollback','migrate'].includes(cmd)) throw Error('Unknown command');
  if(v.home && !path.isAbsolute(v.home)) throw Error('--home must be absolute');
  const e=environment(v.home?{}:process.env,process.platform,v.home||os.homedir());
  const project=cmd==='init' ? (v.project && path.resolve(v.project)) : v.project ? path.resolve(v.project) : null;
  if(cmd==='init' && !project) throw Error('init requires --project');
  if(project && !fs.statSync(project).isDirectory()) throw Error('Project must exist');
- const dir=project?path.join(e.state,'projects',hash(project)):path.join(e.state,'global');
+ const dir=chooseStateDir(e,project);
  const out=x=>console.log(JSON.stringify(x,null,2));
  if(cmd==='doctor') {out(detect(e));return;}
+ if(cmd==='migrate') {
+  const migration=migrationPlan(e,project), p=migration.proposal;
+  out({operation:p.operation,plan:p.id,source:migration.from,destination:migration.to,changes:p.visible});
+  if(v['dry-run'] || v.approve!==p.id) return;
+  checkMigrationSources(migration);
+  const transaction=apply(migration.dir,p);out({status:'migrated',transaction});return;
+ }
  const catalogue=JSON.parse(fs.readFileSync(new URL('../catalog/mcp.json',import.meta.url),'utf8'));
  const needs=(v.needs||'').split(',').filter(Boolean);
  const recommendations=catalogue.candidates.filter(c=>needs.includes(c.id)).map(c=>({...c,status:'UNVERIFIED LEAD',setup:'Review official documentation and authentication requirements before connecting'}));

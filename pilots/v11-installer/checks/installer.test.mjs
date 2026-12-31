@@ -78,7 +78,8 @@ test('MCP editing preserves existing settings and rejects collisions',()=>{
 test('OS conventions and overrides',()=>{
  assert.equal(environment({XDG_CONFIG_HOME:'/tmp/config'},'linux','/home/a').opencode,'/tmp/config/opencode');
  assert.equal(environment({CLAUDE_CONFIG_DIR:'/custom'},'darwin','/Users/a').claude,'/custom');
- assert.match(environment({},'win32','C:\\Users\\A').state,/SoftwareFactory/);
+ assert.match(environment({},'win32','C:\\Users\\A').state,/Ostack/);
+ assert.match(environment({},'win32','C:\\Users\\A').legacyState,/SoftwareFactory/);
 });
 test('empty installation is not a verification pass',()=>{
  const h=fixture();
@@ -179,7 +180,7 @@ test('OpenCode installs Lead as the default primary with bounded workers and dis
   assert.equal(cfg.default_agent,'factory-director');assert.equal(cfg.theme,'dark');assert.ok(cfg.mcp.personal);
   const agents=path.join(project,'.opencode','agents');
   const director=fs.readFileSync(path.join(agents,'factory-director.md'),'utf8');
-  assert.match(director,/description: Software Factory Lead\./);
+  assert.match(director,/description: Ostack Lead\./);
   assert.match(director,/mode: primary/);
   for(const child of OPENCODE_AGENT_IDS.filter(id=>id!=='factory-director'))
    assert.match(director,new RegExp('resource: "'+child+'"\\n    effect: allow'));
@@ -522,7 +523,7 @@ test('native OpenCode discovers isolated roles and connects only to the test-sco
   const agents=spawnSync(cli,['debug','agents','--standalone'],{cwd:project,env,encoding:'utf8',timeout:30000});
   assert.equal(agents.status,0,agents.stderr);
   for(const id of ['factory-director','factory-builder','factory-verifier','factory-gardener']) assert.ok(agents.stdout.includes(id),id);
-  assert.match(agents.stdout,/Software Factory Lead/);
+  assert.match(agents.stdout,/Ostack Lead/);
   const configSources=spawnSync(cli,['debug','config','--standalone'],{cwd:project,env,encoding:'utf8',timeout:30000});
   assert.equal(configSources.status,0,configSources.stderr);
   assert.match(configSources.stdout,/"default_agent": "factory-director"/);
@@ -696,5 +697,23 @@ test('recover a missing tracked JSONC into an existing plain config without over
   assert.equal(JSON.parse(fs.readFileSync(plain,'utf8')).default_agent,'factory-director'); assert.equal(call(h,['verify']).status,0);
   approved(h,['uninstall']); const restored=JSON.parse(fs.readFileSync(plain,'utf8'));
   assert.equal(restored.theme,'new'); assert.equal(restored.experimental.mcp_apps,true); assert.equal(restored.default_agent,undefined);
+ } finally {fs.rmSync(h,{recursive:true,force:true});}
+});
+
+test('migrate legacy state to Ostack with reversible reference updates',()=>{
+ const h=fixture();
+ try {
+  const e=environment({},process.platform,h), old=path.join(e.legacyState,'global'), current=path.join(e.state,'global');
+  const runtime=path.join(old,'library','test.md'), agent=path.join(e.opencode,'agents','factory-director.md');
+  fs.mkdirSync(path.dirname(runtime),{recursive:true}); fs.mkdirSync(path.dirname(agent),{recursive:true});
+  const agentText='Runtime '+old.replace(/\\/g,'/'); fs.writeFileSync(runtime,'legacy runtime'); fs.writeFileSync(agent,agentText);
+  const state={version:'1.1.1',platforms:['opencode'],managed:{[runtime]:{hash:hash('legacy runtime'),platform:'library'},[agent]:{hash:hash(agentText),platform:'opencode'}}};
+  fs.writeFileSync(path.join(old,'state.json'),JSON.stringify(state));
+  const preview=call(h,['migrate','--dry-run']); assert.equal(preview.status,0,preview.err); assert.equal(fs.existsSync(current),false);
+  approved(h,['migrate']);
+  assert.equal(fs.readFileSync(path.join(current,'library','test.md'),'utf8'),'legacy runtime');
+  assert.ok(fs.readFileSync(agent,'utf8').includes(current.replace(/\\/g,'/')));
+  assert.equal(call(h,['verify']).status,0); assert.ok(fs.existsSync(path.join(old,'state.json')));
+  approved(h,['rollback']); assert.equal(fs.readFileSync(agent,'utf8'),agentText); assert.equal(call(h,['verify']).status,0);
  } finally {fs.rmSync(h,{recursive:true,force:true});}
 });

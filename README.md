@@ -62,6 +62,13 @@ If an existing global Factory agent or skill conflicts, the installer stops. To 
 
 Now open any project directory and run `opencode`. Start a new session if an older session still uses Build. Use the agent selector to check `factory-director`; the other seven agents are subagents. Project files and evidence stay in the active project.
 
+
+### Ostack state directory
+
+New installs use `%LOCALAPPDATA%\Ostack` on Windows and `$XDG_STATE_HOME/ostack` (or `~/.local/state/ostack`) on Linux and macOS. Existing installations continue to use their recorded legacy state until you approve migration.
+
+Preview `node pilots/v11-installer/bin/factory.mjs migrate --dry-run`, review the source, destination and file changes, then repeat with `--approve PLAN_SHA256` using the displayed plan hash. The migration preserves the legacy directory and records a rollback in the new state directory. For a project installation, add `--project PATH` to both commands. Run `verify` after migration. Keep the legacy directory until verification succeeds.
+
 ### Optional MCP configuration
 
 No MCP connection is required. Existing MCP settings are preserved. To add a reviewed HTTPS server, create a local JSON file such as `mcp-spec.json` containing `{"name":"my-docs","url":"https://your-provider.example/mcp"}`, then preview it.

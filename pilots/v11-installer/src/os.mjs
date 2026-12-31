@@ -6,8 +6,10 @@ export function environment(env=process.env, platform=process.platform, home=os.
   if (!['win32','linux','darwin'].includes(platform)) throw Error('Unsupported OS');
   const absolute = (value, fallback) => value && p.isAbsolute(value) ? value : fallback;
   const config = platform === 'win32' ? p.join(home,'.config') : absolute(env.XDG_CONFIG_HOME,p.join(home,'.config'));
-  const state = platform === 'win32' ? p.join(absolute(env.LOCALAPPDATA,p.join(home,'AppData','Local')),'SoftwareFactory') : p.join(absolute(env.XDG_STATE_HOME,p.join(home,'.local','state')),'software-factory');
-  return {platform, arch:process.arch, home, config, state, shell: env.SHELL || env.ComSpec || env.COMSPEC || 'unknown',
+  const stateBase = platform === 'win32' ? absolute(env.LOCALAPPDATA,p.join(home,'AppData','Local')) : absolute(env.XDG_STATE_HOME,p.join(home,'.local','state'));
+  const state = p.join(stateBase,platform === 'win32' ? 'Ostack' : 'ostack');
+  const legacyState = p.join(stateBase,platform === 'win32' ? 'SoftwareFactory' : 'software-factory');
+  return {platform, arch:process.arch, home, config, state, legacyState, shell: env.SHELL || env.ComSpec || env.COMSPEC || 'unknown',
     codex:absolute(env.CODEX_HOME,p.join(home,'.codex')), claude:absolute(env.CLAUDE_CONFIG_DIR,p.join(home,'.claude')), agents:p.join(home,'.agents'), opencode:p.join(config,'opencode')};
 }
 export function executable(name, env=process.env, platform=process.platform) {
