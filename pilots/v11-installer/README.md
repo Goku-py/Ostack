@@ -14,11 +14,11 @@ This is a packaging instruction, and no package has been published. Record the r
 
 Windows PowerShell
 
-    node bin/bootstrap.mjs C:\\packages\\software-factory-cli-1.1.0.tgz SHA256 C:\\Users\\me\\factory-cli SHA256
+    node bin/bootstrap.mjs C:\\packages\\software-factory-cli-1.1.1.tgz SHA256 C:\\Users\\me\\factory-cli SHA256
 
 Linux and macOS
 
-    node bin/bootstrap.mjs /local/software-factory-cli-1.1.0.tgz SHA256 "$HOME/.local/factory-cli" SHA256
+    node bin/bootstrap.mjs /local/software-factory-cli-1.1.1.tgz SHA256 "$HOME/.local/factory-cli" SHA256
 
 The executable is placed in the prefix on Windows and prefix/bin on Unix. Add that directory to PATH using your normal shell configuration process after reviewing the change. The bootstrap does not edit shell profiles. A Node installation whose npm CLI cannot be found next to Node requires an independently reviewed manual npm invocation. Installing the CLI and configuring the coding platforms are separate approvals.
 
@@ -28,7 +28,7 @@ The executable is placed in the prefix on Windows and prefix/bin on Unix. Add th
     factory setup --platform codex,claude,opencode --profile core --dry-run
     factory setup --platform codex,claude,opencode --profile core
     factory init --project /absolute/project --platform codex --dry-run
-    factory sync --version-pin 1.1.0 --dry-run
+    factory sync --version-pin 1.1.1 --dry-run
     factory verify
     factory verify --native --approve-native
     factory uninstall --dry-run

@@ -584,3 +584,37 @@ test('native OpenCode discovers isolated roles and connects only to the test-sco
   }
 });
 
+
+
+test('OpenCode upgrades an existing 1.1.0 installation to the current bundle and rolls back',()=>{
+ const h=fixture();
+ try {
+  const old=JSON.parse(pack()); old.version='1.1.0';
+  const ref=JSON.parse(old.files['reference.json']); ref['FACTORY.md']+='\nLegacy release fixture.\n';
+  old.files['reference.json']=JSON.stringify(ref); old.hashes['reference.json']=hash(old.files['reference.json']);
+  const archive=path.join(h,'legacy.json'), bytes=JSON.stringify(old); fs.writeFileSync(archive,bytes);
+  approved(h,['setup','--platform','opencode','--archive',archive,'--sha256',hash(bytes)]);
+  const stateFile=path.join(environment({},process.platform,h).state,'global','state.json');
+  const prior=fs.readFileSync(stateFile,'utf8'); assert.equal(JSON.parse(prior).version,'1.1.0');
+  approved(h,['setup','--platform','opencode']);
+  assert.equal(JSON.parse(fs.readFileSync(stateFile,'utf8')).version,'1.1.1');
+  assert.equal(call(h,['verify']).status,0);
+  approved(h,['rollback']); assert.equal(fs.readFileSync(stateFile,'utf8'),prior);
+ } finally {fs.rmSync(h,{recursive:true,force:true});}
+});
+
+test('bundled release text uses platform-independent line endings',()=>{
+ for(const value of Object.values(bundled().files)) assert.ok(!value.includes('\r\n'));
+});
+
+test('same-version altered release remains rejected',()=>{
+ const h=fixture();
+ try {
+  approved(h,['setup','--platform','opencode']);
+  const altered=JSON.parse(pack()); altered.files['skills/plan.md']+='\nChanged.\n';
+  altered.hashes['skills/plan.md']=hash(altered.files['skills/plan.md']);
+  const bytes=JSON.stringify(altered), file=path.join(h,'altered.json'); fs.writeFileSync(file,bytes);
+  const result=call(h,['sync','--platform','opencode','--archive',file,'--sha256',hash(bytes),'--dry-run']);
+  assert.notEqual(result.status,0); assert.match(result.err,/Release content changed without a version change/);
+ } finally {fs.rmSync(h,{recursive:true,force:true});}
+});

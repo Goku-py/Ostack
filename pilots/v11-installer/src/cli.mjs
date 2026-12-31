@@ -253,7 +253,7 @@ export async function main(args) {
    if(!selected.length || selected.some(n=>!Object.hasOwn(adapters,n))) throw Error('Select installed platform(s) with --platform');
    const profile=v.profile||state.profile||'core'; if(!Object.hasOwn(profiles,profile)) throw Error('Unknown profile');
    const bundle=v.archive?verified(v.archive,v.sha256):bundled();
-   const pin=v['version-pin']||state.version||bundle.version;
+   const pin=v['version-pin']||bundle.version;
    if(pin!==bundle.version) throw Error('Pinned version unavailable; supply matching verified archive');
    const bundleHash=hash(JSON.stringify(bundle.files));
    const changesSharedState=Boolean(state.version && (pin!==state.version || profile!==state.profile || bundleHash!==state.bundleHash));

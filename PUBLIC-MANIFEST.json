@@ -1,7 +1,7 @@
 {
   "algorithm": "SHA256 of UTF-8 sorted path TAB sha256 LF",
   "exclusion": "PUBLIC-MANIFEST.json excludes itself",
-  "revision": "cd7e97e4d05c92ea12d5d42222a78d025dc0ccca46a18334b96ff7f1de85b98d",
+  "revision": "f61daf2804ff253615bcd6f89a0bbe937406a008953e56fa5692068218da43bf",
   "entries": [
     {
       "path": ".github/workflows/qualification.yml",
@@ -133,7 +133,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "e600dc610c4690d3d7c144bcc9f821286098fcbe6ee7b7d065fc43c8a74dc58e"
+      "sha256": "34f5b236c34fbcd8e1d366619d081249951b3979a1a46985a441fa0c5aa1d785"
     },
     {
       "path": "THIRD-PARTY-NOTICES.md",
@@ -509,7 +509,7 @@
     },
     {
       "path": "pilots/v11-installer/README.md",
-      "sha256": "4c9ce3d8cb95a65fc4ba1b80265281f20fa0e405b9aef946890d8a81e0c56839"
+      "sha256": "c3770c26d4e66907dcb227783c7746efd9a9592f7b6e12b515c3cced103fc23f"
     },
     {
       "path": "pilots/v11-installer/assets/opencode/agents/factory-builder.md",
@@ -925,7 +925,7 @@
     },
     {
       "path": "pilots/v11-installer/checks/installer.test.mjs",
-      "sha256": "7592993f3a611834e1a21992dc1e9ab78617fc8f1c2742d2f0f2b2e9966b5476"
+      "sha256": "21db5bdbd9dc1678f826918f8e1c6f5c8134f2eb401a223d9947774187a87488"
     },
     {
       "path": "pilots/v11-installer/checks/loopback-server.mjs",
@@ -937,15 +937,15 @@
     },
     {
       "path": "pilots/v11-installer/package.json",
-      "sha256": "63df72dfcb80f240a3caf3119061fb2d421f01f11a2a3a10ab954171a19b3353"
+      "sha256": "109ae46dcab73e493890f7cc859ead32d416f5a63c3e0a7abb2e8f6f856d2234"
     },
     {
       "path": "pilots/v11-installer/src/archive.mjs",
-      "sha256": "03b37f68407e0cee6728b6bd78a13b035fb71dfcd21f7e17f5a361f3a28cc2c2"
+      "sha256": "409e9a311837b3ea8d42ad2615cfca72ddeba1190b5938f07b7c4ff66df26402"
     },
     {
       "path": "pilots/v11-installer/src/cli.mjs",
-      "sha256": "cf749ab096631be093298e6d62f828b0487e076858ebe1167a0839d94eead239"
+      "sha256": "b8cdfee54d49c43c2fdf0b788bee39ae5a8ad9065c31103c7b69c9b4e7bf50de"
     },
     {
       "path": "pilots/v11-installer/src/files.mjs",

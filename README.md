@@ -47,6 +47,8 @@ opencode --version
 node pilots/v11-installer/bin/factory.mjs setup --platform opencode --dry-run
 ```
 
+If you already cloned Ostack, run `git pull --ff-only` first. If an older installer reports “Release content changed without a version change”, update the clone before retrying.
+
 Review the listed paths and the `plan` hash. Replace `PLAN_SHA256` below with that exact hash to approve the global installation.
 
 ```sh
