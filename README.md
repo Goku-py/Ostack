@@ -25,9 +25,7 @@ Multi-agent orchestration commonly focuses on dispatching work. Ostack also defi
 
 ## Quick install for OpenCode
 
-This installs nothing globally. Clone Ostack and open OpenCode inside the cloned directory to use its project-local agents, skills and command.
-
-You need Git, Node.js 24+, and OpenCode installed with an available model provider. No dependency installation is needed for the repository checks.
+Install once into your user configuration, then use Ostack in any project. You need Git, Node.js 24+ and OpenCode with a configured model provider. No npm dependency installation is needed.
 
 ### Windows PowerShell
 
@@ -36,8 +34,7 @@ git clone https://github.com/Goku-py/Ostack.git
 cd Ostack
 node --version
 opencode --version
-npm.cmd test
-node adapters/opencode/check.mjs
+node pilots/v11-installer/bin/factory.mjs setup --platform opencode --dry-run
 ```
 
 ### Linux or macOS
@@ -47,21 +44,39 @@ git clone https://github.com/Goku-py/Ostack.git
 cd Ostack
 node --version
 opencode --version
-npm test
-node adapters/opencode/check.mjs
+node pilots/v11-installer/bin/factory.mjs setup --platform opencode --dry-run
 ```
 
-After the checks pass, run `opencode` from the same directory. If preflight fails, resolve the reported CLI or configuration issue first. A passing preflight checks discovery and configuration; it cannot prove live delegation or model access.
+Review the listed paths and the `plan` hash. Replace `PLAN_SHA256` below with that exact hash to approve the global installation.
 
-Lead (`factory-director`) is the default primary agent. The seven other agents and 17 skill wrappers are included in this checkout. Opening an unrelated directory does not automatically load them.
+```sh
+node pilots/v11-installer/bin/factory.mjs setup --platform opencode --approve PLAN_SHA256
+node pilots/v11-installer/bin/factory.mjs verify
+```
 
-If Lead is not selected, start `opencode` from the cloned `Ostack` directory, open `/agents`, and select `factory-director`. Start a new session with `/new` to apply the default to a fresh conversation. The seven subagents are available for delegation; the primary selector is not expected to list them all.
+The installer writes the eight agents, 17 skills, `/factory` command and shared runtime to user-level locations. It selects `factory-director` (Lead) as the default primary agent. On Windows the OpenCode configuration is under `%USERPROFILE%\.config\opencode`; on Linux and macOS it is under `$XDG_CONFIG_HOME/opencode` or `~/.config/opencode`. The runtime and rollback records are stored separately in the user state directory. Existing conflicting files or unsupported configuration syntax cause the installer to stop.
+
+Now open any project directory and run `opencode`. Start a new session if an older session still uses Build. Use the agent selector to check `factory-director`; the other seven agents are subagents. Project files and evidence stay in the active project.
+
+### Optional MCP configuration
+
+No MCP connection is required. Existing MCP settings are preserved. To add a reviewed HTTPS server, create a local JSON file such as `mcp-spec.json` containing `{"name":"my-docs","url":"https://your-provider.example/mcp"}`, then preview it.
+
+```sh
+node pilots/v11-installer/bin/factory.mjs setup --platform opencode --mcp-spec mcp-spec.json --dry-run
+```
+
+Review the endpoint, `specSha256` and plan hash. Repeat with `--approve-mcp SPEC_SHA256 --approve PLAN_SHA256` to apply. The installer configures the endpoint; it does not install a server, authenticate or prove connectivity. Global JSONC edits for MCP are refused for manual review. Verify connectivity in OpenCode using your provider's instructions.
+
+To undo a transaction, preview `node pilots/v11-installer/bin/factory.mjs rollback --dry-run` and repeat with `--approve PLAN_SHA256`. Keep the clone available for maintenance. Rollback refuses to overwrite changed managed files.
+
+For repository checks, run `npm test` (`npm.cmd test` in PowerShell) and `node adapters/opencode/check.mjs` from the clone. These checks do not install anything globally.
 
 The [OpenCode guide](adapters/opencode/README.md) explains capabilities and limits. The [Codex](adapters/codex/README.md), [Claude Code](adapters/claude-code/README.md) and [generic](adapters/generic/README.md) guides are reference material for future qualification.
 
 ## Try a request
 
-Paste this into the OpenCode prompt after opening the repository
+Paste this into the OpenCode prompt after opening your project in OpenCode
 
 ```text
 /factory Build a distinctive website for an outdoor gear repair business.
