@@ -7,7 +7,7 @@ Ostack helps turn an ambiguous request into a scoped, independently reviewed pro
 > [!WARNING]
 > **Current support is OpenCode only.** The eight-agent team, automatic skill routing and `/factory` workflow are the current OpenCode integration. Other host adapters are included for reference and future qualification; their presence does not imply equivalent native support.
 
-[Get started](#get-started) · [Meet the team](#the-team) · [How it works](#how-it-works) · [Repository guide](docs/repository-guide.md)
+[Quick install](#quick-install-for-opencode) · [Meet the team](#the-team) · [How it works](#how-it-works) · [Repository guide](docs/repository-guide.md)
 
 ## Why Ostack?
 
@@ -23,35 +23,52 @@ Ostack provides a portable operating layer for that work:
 
 Multi-agent orchestration commonly focuses on dispatching work. Ostack also defines the records and review gates that connect the work to its original intent. Enforcement depends on the host and the checks actually used.
 
-## Get started
+## Quick install for OpenCode
 
-You need Node.js 24+ and a local copy of the repository. From the repository root, run
+This installs nothing globally. Clone Ostack and open OpenCode inside the cloned directory to use its project-local agents, skills and command.
 
-```sh
+You need Git, Node.js 24+, and OpenCode installed with an available model provider. No dependency installation is needed for the repository checks.
+
+### Windows PowerShell
+
+```powershell
+git clone https://github.com/Goku-py/Ostack.git
+cd Ostack
 node --version
-npm test
+opencode --version
+npm.cmd test
+node adapters/opencode/check.mjs
 ```
 
-### OpenCode
-
-Check the project-local configuration, then open the project
+### Linux or macOS
 
 ```sh
+git clone https://github.com/Goku-py/Ostack.git
+cd Ostack
+node --version
+opencode --version
+npm test
 node adapters/opencode/check.mjs
-opencode
 ```
 
-Lead (`factory-director`) is the default primary agent. The other seven agents are subagents. The `/factory` command and skill wrappers are available in this checkout. See the [OpenCode guide](adapters/opencode/README.md) for capabilities and limitations.
+After the checks pass, run `opencode` from the same directory. If preflight fails, resolve the reported CLI or configuration issue first. A passing preflight checks discovery and configuration; it cannot prove live delegation or model access.
 
-### Other hosts
+Lead (`factory-director`) is the default primary agent. The seven other agents and 17 skill wrappers are included in this checkout. Opening an unrelated directory does not automatically load them.
 
-The [Codex](adapters/codex/README.md), [Claude Code](adapters/claude-code/README.md) and [generic](adapters/generic/README.md) adapter guides are available for reference. The current team setup is focused on OpenCode.
+The [OpenCode guide](adapters/opencode/README.md) explains capabilities and limits. The [Codex](adapters/codex/README.md), [Claude Code](adapters/claude-code/README.md) and [generic](adapters/generic/README.md) guides are reference material for future qualification.
 
 ## Try a request
 
-Open the repository in your coding agent and give it an outcome
+Paste this into the OpenCode prompt after opening the repository
 
-> Read FACTORY.md. Help me build a distinctive website for an outdoor gear repair business. Investigate the project, ask only the questions that affect the result, and propose directions before implementation. Report what you actually verified.
+```text
+/factory Build a distinctive website for an outdoor gear repair business.
+Create it in pilots/outdoor-repair-demo/. Investigate the project, ask only
+questions that affect the outcome, and propose design directions before
+implementation. Coordinate the relevant agents and report what was verified.
+```
+
+The repository has operating restrictions on installations and external operations. Browser and web research tools are denied by the current agent permissions, so rendered review may need human involvement. Model quota and host capabilities can also block native delegation.
 
 ## The team
 
