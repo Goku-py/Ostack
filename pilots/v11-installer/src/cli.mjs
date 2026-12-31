@@ -106,6 +106,10 @@ function globalOpenCodeConfig(config) {
  }
  return commented!==null?jsonc:config;
 }
+function samePath(a,b) {
+ const norm=x=>process.platform==='win32'?path.resolve(x).toLowerCase():path.resolve(x);
+ return typeof a==='string' && typeof b==='string' && norm(a)===norm(b);
+}
 function locations(n,e,project) {
  const a=adapters[n](e);
  if(project && n==='codex') a.skills=path.join(project,'.agents','skills');
@@ -176,7 +180,7 @@ export async function main(args) {
    const files=Object.entries(state.managed).map(([file,m])=>{const actual=read(file);return fingerprint(actual)===m.hash?{file,status:'PASS'}:{file,status:'FAIL',reason:actual===null?'MISSING':'MODIFIED'};});
    if(state.defaultAgent) {
     try {
-     if(!project && locations('opencode',active,project).config!==state.defaultAgent) throw Error('OpenCode default agent scope conflict');
+     if(!project && !samePath(locations('opencode',active,project).config,state.defaultAgent)) throw Error('OpenCode default agent scope conflict');
      editDefaultAgent(read(state.defaultAgent),true,false,!project);
      files.push({file:state.defaultAgent,status:'PASS'});
     }
@@ -211,7 +215,7 @@ export async function main(args) {
   if(files.some(f=>f.status==='FAIL') || mcp.some(m=>m.status==='CONFIGURATION FAIL')) process.exitCode=1;
   return;
  }
- let p,mcpReview; const opencodeReplacements=[];
+ let p,mcpReview,defaultConfigRecovery; const opencodeReplacements=[];
  if(cmd==='rollback') {
   if(read(path.join(dir,'journal.json'))!==null || read(path.join(dir,'lock'))!==null) {
    if(v['dry-run']) {out({operation:'recover',status:'PENDING',note:'Use rollback with approval to recover journal'});return;}
@@ -238,7 +242,7 @@ export async function main(args) {
      change(m.file,before,edit.text); delete next.mcp[n];
     }
     if(next.defaultAgent) {
-     if(!project && locations('opencode',active,project).config!==next.defaultAgent) throw Error('OpenCode default agent scope conflict');
+     if(!project && !samePath(locations('opencode',active,project).config,next.defaultAgent)) throw Error('OpenCode default agent scope conflict');
      const file=next.defaultAgent,before=staged(file);
      const after=editDefaultAgent(before,true,true,!project);
      change(file,before,next.preexistingDefault?before:(next.defaultCreated && Object.keys(JSON.parse(after)).length===0?null:after));
@@ -299,8 +303,17 @@ export async function main(args) {
      }
     }
     if(next.platforms.includes('opencode')) {
-     const file=locations('opencode',active,project).config;
-     if(next.defaultAgent && next.defaultAgent!==file) throw Error('OpenCode default agent scope conflict');
+     let file=locations('opencode',active,project).config;
+     if(next.defaultAgent && !samePath(next.defaultAgent,file)) {
+      const prior=next.defaultAgent;
+      const localName=['opencode.json','opencode.jsonc'].includes(path.basename(prior).toLowerCase());
+      const recover=!project && v['replace-opencode-conflicts'] && localName && samePath(path.dirname(prior),path.dirname(file)) && read(prior)===null;
+      if(!recover) throw Error('OpenCode default agent scope conflict: recorded '+prior+'; detected '+file);
+      const detected=file;
+      if(read(file)===null) file=prior;
+      defaultConfigRecovery={recorded:prior,detected,selected:file,action:read(file)===null?'RECREATE_MISSING':'USE_EXISTING'};
+      delete next.defaultAgent;delete next.preexistingDefault;next.defaultCreated=read(file)===null;
+     } else if(next.defaultAgent) file=next.defaultAgent;
      const before=staged(file);
      const currentDefault=before===null?undefined:JSON.parse(before).default_agent;
      const adoptDefault=!project && v['replace-opencode-conflicts'] && !next.defaultAgent && currentDefault==='factory-director';
@@ -334,7 +347,7 @@ export async function main(args) {
   next.last=hash(JSON.stringify({cmd,state,changes:changes.map(c=>[c.file,fingerprint(c.before),fingerprint(c.after)])}));
   p=plan(dir,changes,next,cmd);
  }
- out({operation:p.operation,plan:p.id,changes:p.visible,...(opencodeReplacements.length?{opencodeReplacements}:{}),...(mcpReview?{mcp:mcpReview}:{}),...(needs.length?{recommendations}: {})});
+ out({operation:p.operation,plan:p.id,changes:p.visible,...(defaultConfigRecovery?{defaultConfigRecovery}:{}),...(opencodeReplacements.length?{opencodeReplacements}:{}),...(mcpReview?{mcp:mcpReview}:{}),...(needs.length?{recommendations}: {})});
  if(mcpReview?.approvalRequired && !v['dry-run']) {console.log('Review MCP access and repeat with --approve-mcp '+mcpReview.specSha256);return;}
  if(v['dry-run']||v.approve!==p.id) {
   if(!v['dry-run']) console.log('Review changes, then repeat with --approve '+p.id);

@@ -670,3 +670,31 @@ test('repair missing managed OpenCode files and removed default without losing J
   assert.equal(JSON.parse(fs.readFileSync(file,'utf8')).theme,'dark'); assert.equal(JSON.parse(fs.readFileSync(file,'utf8')).default_agent,undefined);
  } finally {fs.rmSync(h,{recursive:true,force:true});}
 });
+
+test('recover missing tracked JSONC without creating a conflicting JSON file',()=>{
+ const h=fixture();
+ try {
+  const cfg=environment({},process.platform,h).opencode; fs.mkdirSync(cfg,{recursive:true});
+  const jsonc=path.join(cfg,'opencode.jsonc'), plain=path.join(cfg,'opencode.json');
+  fs.writeFileSync(jsonc,'{"theme":"dark"}\n'); approved(h,['setup','--platform','opencode']); fs.unlinkSync(jsonc);
+  const preview=call(h,['setup','--platform','opencode','--replace-opencode-conflicts','--dry-run']); assert.equal(preview.status,0,preview.err);
+  assert.equal(JSON.parse(preview.out).defaultConfigRecovery.selected,jsonc);
+  approved(h,['setup','--platform','opencode','--replace-opencode-conflicts']);
+  assert.equal(JSON.parse(fs.readFileSync(jsonc,'utf8')).default_agent,'factory-director'); assert.equal(fs.existsSync(plain),false);
+  assert.equal(call(h,['verify']).status,0); approved(h,['uninstall']); assert.equal(fs.existsSync(jsonc),false);
+ } finally {fs.rmSync(h,{recursive:true,force:true});}
+});
+
+test('recover a missing tracked JSONC into an existing plain config without overwriting settings',()=>{
+ const h=fixture();
+ try {
+  const cfg=environment({},process.platform,h).opencode; fs.mkdirSync(cfg,{recursive:true});
+  const jsonc=path.join(cfg,'opencode.jsonc'), plain=path.join(cfg,'opencode.json');
+  fs.writeFileSync(jsonc,'{"theme":"old"}'); approved(h,['setup','--platform','opencode']); fs.unlinkSync(jsonc);
+  fs.writeFileSync(plain,'{"theme":"new","experimental":{"mcp_apps":true}}\n');
+  approved(h,['setup','--platform','opencode','--replace-opencode-conflicts']);
+  assert.equal(JSON.parse(fs.readFileSync(plain,'utf8')).default_agent,'factory-director'); assert.equal(call(h,['verify']).status,0);
+  approved(h,['uninstall']); const restored=JSON.parse(fs.readFileSync(plain,'utf8'));
+  assert.equal(restored.theme,'new'); assert.equal(restored.experimental.mcp_apps,true); assert.equal(restored.default_agent,undefined);
+ } finally {fs.rmSync(h,{recursive:true,force:true});}
+});

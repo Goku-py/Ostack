@@ -58,7 +58,7 @@ OpenCode configuration defaults to the V2 `mcp.servers` schema. Use `--mcp-schem
 
 ## Existing global OpenCode files
 
-Setup stops on existing or modified managed agents and skills. After reviewing your files, use `--replace-opencode-conflicts` on both the preview and approved command to back up and replace only generated global OpenCode agent, skill and command paths. The preview lists `opencodeReplacements`, including missing managed files that will be recreated. Uninstall restores the originals; rollback restores the previous transaction. Other defaults and configuration conflicts still require manual resolution.
+Setup stops on existing or modified managed agents and skills. After reviewing your files, use `--replace-opencode-conflicts` on both the preview and approved command to back up and replace only generated global OpenCode agent, skill and command paths. The preview lists `opencodeReplacements` and any `defaultConfigRecovery` when a tracked config file is missing. Uninstall restores the originals; rollback restores the previous transaction. Other defaults and configuration conflicts still require manual resolution.
 
 ## Safety and verification
 

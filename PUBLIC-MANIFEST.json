@@ -1,7 +1,7 @@
 {
   "algorithm": "SHA256 of UTF-8 sorted path TAB sha256 LF",
   "exclusion": "PUBLIC-MANIFEST.json excludes itself",
-  "revision": "96c9dee933703f98cc336ad32ac145356da4045362b449bdfa400afbe57c8d30",
+  "revision": "f9e1de7507473b21df615198f6cb36559c0350de5da3e0dc15332b9d4714b072",
   "entries": [
     {
       "path": ".github/workflows/qualification.yml",
@@ -133,7 +133,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "a094733fff18fdd1404fed3a19d95bbaa1dd88e1dd43c2250e8b2b7d12916e36"
+      "sha256": "352d60efc8c39621d8fd40054540869a83e3e17315f2f5dcbb905b51fc3da994"
     },
     {
       "path": "THIRD-PARTY-NOTICES.md",
@@ -509,7 +509,7 @@
     },
     {
       "path": "pilots/v11-installer/README.md",
-      "sha256": "2963dcee38350749b25eed8e2021d60b915bfe2b206f4f006766d09224630592"
+      "sha256": "7604523a7cef7de8deeb6c42f049a3da4a6501cd7ee08c9914714c1f828866de"
     },
     {
       "path": "pilots/v11-installer/assets/opencode/agents/factory-builder.md",
@@ -925,7 +925,7 @@
     },
     {
       "path": "pilots/v11-installer/checks/installer.test.mjs",
-      "sha256": "ef354766cffa9802061de7da677ee0c9d5c3778837aeb53207da535968bc2894"
+      "sha256": "84961bd83c98082b915f3150a5ea93e77dd76017a496f51b2c9cd3997400523a"
     },
     {
       "path": "pilots/v11-installer/checks/loopback-server.mjs",
@@ -945,7 +945,7 @@
     },
     {
       "path": "pilots/v11-installer/src/cli.mjs",
-      "sha256": "68dd2ae5faa53acc81e0b46b2a8abf51fb1028379a9b902fac623ec7ab5abbaf"
+      "sha256": "a31cb7213537a8d3ba6e6e4f70e5557868fba2fd3672dac66f57c4f4cc658109"
     },
     {
       "path": "pilots/v11-installer/src/files.mjs",
