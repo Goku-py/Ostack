@@ -618,3 +618,35 @@ test('same-version altered release remains rejected',()=>{
   assert.notEqual(result.status,0); assert.match(result.err,/Release content changed without a version change/);
  } finally {fs.rmSync(h,{recursive:true,force:true});}
 });
+
+
+test('explicit global OpenCode conflict replacement restores original files and default on uninstall',()=>{
+ const h=fixture();
+ try {
+  const cfg=path.join(environment({},process.platform,h).opencode);
+  const agent=path.join(cfg,'agents','factory-director.md'), worker=path.join(cfg,'agents','factory-builder.md');
+  fs.mkdirSync(path.dirname(agent),{recursive:true}); fs.writeFileSync(agent,'original lead\r\n');
+  const config=path.join(cfg,'opencode.json'); const original='{"default_agent":"factory-director","theme":"dark"}\n'; fs.writeFileSync(config,original);
+  assert.notEqual(call(h,['setup','--platform','opencode','--dry-run']).status,0);
+  const preview=call(h,['setup','--platform','opencode','--replace-opencode-conflicts','--dry-run']); assert.equal(preview.status,0,preview.err);
+  assert.equal(JSON.parse(preview.out).opencodeReplacements[0].file,agent); assert.equal(fs.readFileSync(agent,'utf8'),'original lead\r\n');
+  approved(h,['setup','--platform','opencode','--replace-opencode-conflicts']);
+  fs.writeFileSync(worker,'customized worker\n');
+  assert.notEqual(call(h,['sync','--platform','opencode','--dry-run']).status,0);
+  approved(h,['sync','--platform','opencode','--replace-opencode-conflicts']);
+  assert.match(call(h,['sync','--platform','opencode']).out,/unchanged/);
+  approved(h,['uninstall']);
+  assert.equal(fs.readFileSync(agent,'utf8'),'original lead\r\n'); assert.equal(fs.readFileSync(worker,'utf8'),'customized worker\n');
+  assert.equal(fs.readFileSync(config,'utf8'),original);
+ } finally {fs.rmSync(h,{recursive:true,force:true});}
+});
+
+test('conflict replacement never overrides another default agent',()=>{
+ const h=fixture();
+ try {
+  const cfg=environment({},process.platform,h).opencode; fs.mkdirSync(cfg,{recursive:true});
+  const file=path.join(cfg,'opencode.json'), original='{"default_agent":"my-agent"}'; fs.writeFileSync(file,original);
+  const result=call(h,['setup','--platform','opencode','--replace-opencode-conflicts','--dry-run']);
+  assert.notEqual(result.status,0); assert.match(result.err,/ownership conflict/); assert.equal(fs.readFileSync(file,'utf8'),original);
+ } finally {fs.rmSync(h,{recursive:true,force:true});}
+});

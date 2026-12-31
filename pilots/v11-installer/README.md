@@ -56,6 +56,10 @@ A supported specification has exactly two fields, for example `{"name":"factory-
 
 OpenCode configuration defaults to the V2 `mcp.servers` schema. Use `--mcp-schema v1` only for a runtime known to support that schema. JSONC with comments is refused for edits. Claude uses its user MCP file and project .mcp.json for project scope. Codex adds a bounded TOML block. Conflicts require manual resolution. Native connectivity checks can expose data and use existing authentication. `verify --native --approve-native --connect-mcp claude --approve-connect` attempts a named managed Claude MCP status check. Other runtimes require manual verification. A status that does not establish connection is reported as unconfirmed. HTTPS-only validation remains in force; the isolated native regression fixture alone constructs an HTTP loopback entry directly without going through installer input.
 
+## Existing global OpenCode files
+
+Setup stops on existing or modified managed agents and skills. After reviewing your files, use `--replace-opencode-conflicts` on both the preview and approved command to back up and replace only generated global OpenCode agent, skill and command paths. The preview lists `opencodeReplacements`. Uninstall restores the originals; rollback restores the previous transaction. Other defaults and configuration conflicts still require manual resolution.
+
 ## Safety and verification
 
 Global OpenCode setup uses the existing `opencode.jsonc` when it is the sole

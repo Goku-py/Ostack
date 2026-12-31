@@ -58,6 +58,8 @@ node pilots/v11-installer/bin/factory.mjs verify
 
 The installer writes the eight agents, 17 skills, `/factory` command and shared runtime to user-level locations. It selects `factory-director` (Lead) as the default primary agent. On Windows the OpenCode configuration is under `%USERPROFILE%\.config\opencode`; on Linux and macOS it is under `$XDG_CONFIG_HOME/opencode` or `~/.config/opencode`. The runtime and rollback records are stored separately in the user state directory. Existing conflicting files or unsupported configuration syntax cause the installer to stop.
 
+If an existing global Factory agent or skill conflicts, the installer stops. To review a backed-up replacement, add `--replace-opencode-conflicts` to both the preview and approved setup commands. The preview lists `opencodeReplacements`; uninstall restores those originals. Other files and conflicting default selections remain protected.
+
 Now open any project directory and run `opencode`. Start a new session if an older session still uses Build. Use the agent selector to check `factory-director`; the other seven agents are subagents. Project files and evidence stay in the active project.
 
 ### Optional MCP configuration
