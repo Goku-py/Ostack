@@ -173,7 +173,7 @@ export async function main(args) {
   if(!state.version || !Object.keys(state.managed).length) {
    out({status:'NOT INSTALLED',static:[],native:{status:'BLOCKED'}});process.exitCode=1;return;
   }
-   const files=Object.entries(state.managed).map(([file,m])=>({file,status:fingerprint(read(file))===m.hash?'PASS':'FAIL'}));
+   const files=Object.entries(state.managed).map(([file,m])=>{const actual=read(file);return fingerprint(actual)===m.hash?{file,status:'PASS'}:{file,status:'FAIL',reason:actual===null?'MISSING':'MODIFIED'};});
    if(state.defaultAgent) {
     try {
      if(!project && locations('opencode',active,project).config!==state.defaultAgent) throw Error('OpenCode default agent scope conflict');
@@ -291,20 +291,23 @@ export async function main(args) {
      const conflict=owned ? fingerprint(before)!==owned.hash : before!==null;
      const rel=path.relative(active.opencode,item.path).split(path.sep).join('/');
      const eligible=!project && n==='opencode' && /^(?:agents\/factory-[a-z0-9-]+\.md|skills\/factory-[a-z0-9-]+\/SKILL\.md|commands\/factory\.md)$/.test(rel);
-     if(conflict && !(v['replace-opencode-conflicts'] && eligible && before!==null))
-      throw Error('Existing or modified skill/agent preserved: '+item.path+' (review with --replace-opencode-conflicts for global OpenCode files)');
-     if(conflict) opencodeReplacements.push({file:item.path,previous:fingerprint(before),restoreOnUninstall:true});
+     if(conflict && !(v['replace-opencode-conflicts'] && eligible))
+      throw Error('Existing or modified skill/agent preserved: '+item.path+' ('+(before===null?'missing managed file':'existing or modified file')+'; review with --replace-opencode-conflicts for global OpenCode files)');
+     if(conflict) opencodeReplacements.push({file:item.path,previous:fingerprint(before),action:before===null?'RECREATE_MISSING':'BACKUP_AND_REPLACE',restoreOnUninstall:before!==null||typeof owned?.restoreOnUninstall==='string'});
      change(item.path,before,item.content);
-     next.managed[item.path]={...owned,hash:hash(item.content),platform:n,...(conflict?{restoreOnUninstall:before}:{})};
+     next.managed[item.path]={...owned,hash:hash(item.content),platform:n,...(conflict && before!==null?{restoreOnUninstall:before}:{})};
      }
     }
     if(next.platforms.includes('opencode')) {
      const file=locations('opencode',active,project).config;
      if(next.defaultAgent && next.defaultAgent!==file) throw Error('OpenCode default agent scope conflict');
      const before=staged(file);
-     const adoptDefault=!project && v['replace-opencode-conflicts'] && !next.defaultAgent && before!==null && JSON.parse(before).default_agent==='factory-director';
+     const currentDefault=before===null?undefined:JSON.parse(before).default_agent;
+     const adoptDefault=!project && v['replace-opencode-conflicts'] && !next.defaultAgent && currentDefault==='factory-director';
+     const repairDefault=!project && v['replace-opencode-conflicts'] && Boolean(next.defaultAgent) && currentDefault===undefined;
      if(adoptDefault) next.preexistingDefault=true;
-     change(file,before,editDefaultAgent(before,Boolean(next.defaultAgent)||adoptDefault,false,!project));
+     if(repairDefault) {delete next.preexistingDefault;next.defaultCreated=before===null;}
+     change(file,before,editDefaultAgent(before,(Boolean(next.defaultAgent)&&!repairDefault)||adoptDefault,false,!project));
      next.defaultAgent=file;
      if(!Object.hasOwn(next,'defaultCreated')) next.defaultCreated=read(file)===null;
     }

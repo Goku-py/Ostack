@@ -650,3 +650,23 @@ test('conflict replacement never overrides another default agent',()=>{
   assert.notEqual(result.status,0); assert.match(result.err,/ownership conflict/); assert.equal(fs.readFileSync(file,'utf8'),original);
  } finally {fs.rmSync(h,{recursive:true,force:true});}
 });
+
+test('repair missing managed OpenCode files and removed default without losing JSONC settings',()=>{
+ const h=fixture();
+ try {
+  const cfg=environment({},process.platform,h).opencode; fs.mkdirSync(cfg,{recursive:true});
+  const file=path.join(cfg,'opencode.jsonc'), original='{"theme":"dark","experimental":{"mcp_apps":true}}\n'; fs.writeFileSync(file,original);
+  approved(h,['setup','--platform','opencode']);
+  const missing=[path.join(cfg,'agents','factory-director.md'),path.join(cfg,'skills','factory-understand','SKILL.md'),path.join(cfg,'commands','factory.md')];
+  for(const name of missing) fs.unlinkSync(name);
+  fs.writeFileSync(file,original);
+  const failed=call(h,['verify']); assert.equal(failed.status,1); assert.ok(JSON.parse(failed.out).static.some(x=>x.reason==='MISSING'));
+  const preview=call(h,['sync','--platform','opencode','--replace-opencode-conflicts','--dry-run']); assert.equal(preview.status,0,preview.err);
+  assert.equal(JSON.parse(preview.out).opencodeReplacements.filter(x=>x.action==='RECREATE_MISSING').length,3);
+  approved(h,['sync','--platform','opencode','--replace-opencode-conflicts']);
+  for(const name of missing) assert.ok(fs.existsSync(name));
+  assert.equal(JSON.parse(fs.readFileSync(file,'utf8')).default_agent,'factory-director');
+  assert.equal(call(h,['verify']).status,0); approved(h,['uninstall']);
+  assert.equal(JSON.parse(fs.readFileSync(file,'utf8')).theme,'dark'); assert.equal(JSON.parse(fs.readFileSync(file,'utf8')).default_agent,undefined);
+ } finally {fs.rmSync(h,{recursive:true,force:true});}
+});
