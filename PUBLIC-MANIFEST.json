@@ -1,7 +1,7 @@
 {
   "algorithm": "SHA256 of UTF-8 sorted path TAB sha256 LF",
   "exclusion": "PUBLIC-MANIFEST.json excludes itself",
-  "revision": "8e3f50f7fabfdb4b701034120da421aff01f52c5847828e20ca414d66a383668",
+  "revision": "039c1ab9fdef006a6c60f22642fd908d9d8c6d4d5af000a05e787e1f422eba1c",
   "entries": [
     {
       "path": ".github/workflows/qualification.yml",
@@ -133,7 +133,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "1c3352a2ef5b16831031b6b424d26f3ea30196109c784ea531f5f5829af42788"
+      "sha256": "377f23434b00ff4adc75c85dbb6af2264f56d30a1edf4e8d2027132604b7f355"
     },
     {
       "path": "THIRD-PARTY-NOTICES.md",
@@ -442,6 +442,10 @@
     {
       "path": "docs/operator-guide.md",
       "sha256": "453c2a2f879c081661a9cd7c5b0744cc6169e5a2ff053e06de2753d8372572e3"
+    },
+    {
+      "path": "docs/repository-guide.md",
+      "sha256": "6138a142319768ad330a200f76a5cf2d25769fcff5518a0bd975aeacc055164a"
     },
     {
       "path": "docs/runtime-adoption.md",

@@ -1,187 +1,96 @@
 # Ostack
 
-A portable, human-directed workflow for getting coding agents from an ambiguous request to a reviewed candidate. Ostack supplies the instructions, role boundaries, skill routing and local checks. Your coding agent supplies the actual tools and model sessions.
+**A portable workflow for AI coding teams that plan, build and verify together.**
 
-**Start with [FACTORY.md](FACTORY.md).** Open the workspace in your coding agent and describe the outcome you want. For substantial work, Lead investigates first, selects relevant expertise, proposes a bounded plan and requests decisions that need human authority.
+Ostack helps turn an ambiguous request into a scoped, independently reviewed product. It gives coding agents shared procedures, clear ownership and a record of the decisions behind each change.
 
-## Install and get started
+[Get started](#get-started) · [Meet the team](#the-team) · [How it works](#how-it-works) · [Repository guide](docs/repository-guide.md)
 
-Use an existing Node.js 24+ installation and an authorized local copy of this repository. Run these commands from the repository root.
+## Why Ostack?
 
-```powershell
+A coding agent can produce a change quickly. The harder part is keeping the goal, design decisions, implementation and verification aligned as work passes between agents.
+
+Ostack provides a portable operating layer for that work:
+
+- **Discovery before implementation.** Lead investigates the project and asks questions that affect the outcome.
+- **Specialists when needed.** Skills and specialist assignments follow the task’s actual risks and needs.
+- **Explicit ownership.** Each assignment has a scope, dependencies and acceptance criteria.
+- **Independent review.** A fresh Verifier checks the exact candidate and records findings.
+- **Human decisions.** Scope changes, creative approvals and acceptance remain with the user.
+
+Multi-agent orchestration commonly focuses on dispatching work. Ostack also defines the records and review gates that connect the work to its original intent. Enforcement depends on the host and the checks actually used.
+
+## Get started
+
+You need Node.js 24+ and a local copy of the repository. From the repository root, run
+
+```sh
 node --version
 npm test
-node adapters/codex/check.mjs
 ```
 
-For an existing OpenCode installation, run the project-local checks and open the project.
+### OpenCode
 
-```powershell
+Check the project-local configuration, then open the project
+
+```sh
 node adapters/opencode/check.mjs
 opencode
 ```
 
-The OpenCode configuration selects `factory-director` as the primary agent. The other seven Ostack agents are subagents. See the [OpenCode guide](adapters/opencode/README.md) for host-specific capabilities and limits. Preflight checks configuration and discovery. It does not prove a model session, delegation or independent review ran.
+Lead (`factory-director`) is the default primary agent. The other seven agents are subagents. The `/factory` command and skill wrappers are available in this checkout. See the [OpenCode guide](adapters/opencode/README.md) for capabilities and limitations.
 
-Try this prompt in your coding agent.
+### Codex and other hosts
 
-> Read FACTORY.md. Investigate this project and help me build a distinctive website for an outdoor gear repair business. Ask only questions that materially affect the outcome. Propose directions and a bounded plan before implementation. Record the actual verification results.
-
-For Codex, start with the [Codex guide](adapters/codex/README.md) and [usage](adapters/codex/USAGE.md). Other hosts can use the [generic adapter](adapters/generic/README.md). Consult the [Claude Code guide](adapters/claude-code/README.md) for its mapping. Availability and permissions depend on the host.
-
-## How the team works
-
-The human owns scope and acceptance. Lead coordinates assignments and evidence. Builder writes only approved paths. A fresh Verifier checks the exact candidate independently. Gardener proposes reusable guidance from verified evidence. Specialists are called only when their expertise answers a specific question.
-
-| OpenCode agent | Responsibility |
-| --- | --- |
-| [Lead](.opencode/agents/factory-director.md) · `factory-director` | Investigates, routes skills, plans work, coordinates decisions and presents the result. |
-| [Builder](.opencode/agents/factory-builder.md) · `factory-builder` | Implements the scoped assignment and returns revision-bound handover evidence. |
-| [Verifier](.opencode/agents/factory-verifier.md) · `factory-verifier` | Independently tests the candidate against original criteria. |
-| [Gardener](.opencode/agents/factory-gardener.md) · `factory-gardener` | Proposes evidence-backed improvements for human review. |
-| [Research Engineer](.opencode/agents/factory-research-engineer.md) | Investigates domain questions and records source quality and uncertainty. |
-| [Design Engineer](.opencode/agents/factory-design-engineer.md) | Proposes product-specific visual and interaction directions. |
-| [Systems Architect](.opencode/agents/factory-systems-architect.md) | Challenges boundaries, data models, invariants and technical trade-offs. |
-| [Performance Engineer](.opencode/agents/factory-performance-engineer.md) | Measures bottlenecks against a reproducible workload. |
-
-The specialist agents are advisory. Their findings do not replace independent final verification. OpenCode tool permissions constrain configured tools, while host isolation and authenticated approvals require separate controls.
-
-## Skills and automatic routing
-
-A skill is a small procedure loaded when a task needs it. The canonical Markdown lives in `core/skills/`. OpenCode wrappers expose those procedures through its native skill interface. Lead selects relevant stages using observed task facts. A route suggests work and gates; it does not grant permission or launch a session.
-
-```powershell
-node adapters/opencode/routing.mjs creative --research --motion
-node adapters/opencode/routing.mjs bug
-node adapters/opencode/routing.mjs architecture --architectural-risk
-node adapters/opencode/routing.mjs performance --no-implement
+```sh
+node adapters/codex/check.mjs
 ```
 
-The [router](adapters/opencode/routing.mjs) exposes supported task kinds and flags. The [Pstack catalog](adapters/opencode/pstack-catalog.json) pins upstream sources and distinguishes conditional, manual and unsupported items. Use `--manual=<catalog-id>` only for an explicitly requested manual item. Local wrappers do not fetch upstream code at runtime.
+See the [Codex guide](adapters/codex/README.md), [Claude Code guide](adapters/claude-code/README.md) or [generic adapter](adapters/generic/README.md) for host-specific setup. Native capabilities and permissions vary by host.
 
-### Core skill files
+## Try a request
 
-| File | What it does |
+Open the repository in your coding agent and give it an outcome
+
+> Read FACTORY.md. Help me build a distinctive website for an outdoor gear repair business. Investigate the project, ask only the questions that affect the result, and propose directions before implementation. Report what you actually verified.
+
+## The team
+
+| Agent | Responsibility |
 | --- | --- |
-| [understand.md](core/skills/understand.md) | Restate the outcome, identify assumptions and ask material questions. |
-| [investigate.md](core/skills/investigate.md) | Trace the real system, baseline and failure modes. |
-| [plan.md](core/skills/plan.md) | Define scope, acceptance, ownership, budgets and stopping conditions. |
-| [design.md](core/skills/design.md) | Develop and justify creative directions for substantial visual work. |
-| [design-references.md](core/skills/design-references.md) | Use authorized references with provenance when they inform design. |
-| [critique.md](core/skills/critique.md) | Review concepts or actual rendered work against the brief. |
-| [build.md](core/skills/build.md) | Implement the approved assignment within owned paths. |
-| [verify.md](core/skills/verify.md) | Independently check behavior and revision-bound evidence. |
-| [garden.md](core/skills/garden.md) | Propose validated lessons for human approval. |
+| [Lead](.opencode/agents/factory-director.md) | Coordinates discovery, assignments and decisions. |
+| [Builder](.opencode/agents/factory-builder.md) | Implements the approved scope and hands over a revision. |
+| [Verifier](.opencode/agents/factory-verifier.md) | Independently checks the candidate against the criteria. |
+| [Gardener](.opencode/agents/factory-gardener.md) | Proposes reusable lessons from verified evidence. |
 
-### OpenCode skill wrappers
+Four on-demand specialists cover [research](.opencode/agents/factory-research-engineer.md), [design](.opencode/agents/factory-design-engineer.md), [architecture](.opencode/agents/factory-systems-architect.md) and [performance](.opencode/agents/factory-performance-engineer.md). Their advice informs decisions and does not replace final verification.
 
-The [Core wrappers](.opencode/skills/) map to the canonical procedures above. The eight Pstack wrappers provide additional conditional guidance, with source links and activation rules in the catalog.
+## How it works
 
-[factory-understand](.opencode/skills/factory-understand/SKILL.md) · [factory-investigate](.opencode/skills/factory-investigate/SKILL.md) · [factory-plan](.opencode/skills/factory-plan/SKILL.md) · [factory-design](.opencode/skills/factory-design/SKILL.md) · [factory-design-references](.opencode/skills/factory-design-references/SKILL.md) · [factory-critique](.opencode/skills/factory-critique/SKILL.md) · [factory-build](.opencode/skills/factory-build/SKILL.md) · [factory-verify](.opencode/skills/factory-verify/SKILL.md) · [factory-garden](.opencode/skills/factory-garden/SKILL.md)
+1. **Understand** the request and inspect the existing project.
+2. **Decide** on a bounded plan. For substantial visual work, compare directions and approve a creative brief.
+3. **Build** within the approved scope.
+4. **Verify** the exact candidate, repair confirmed defects and recheck.
+5. **Accept** the result or request a revision. Reusable lessons need human approval.
 
-| Wrapper | Purpose |
-| --- | --- |
-| [factory-pstack-discovery](.opencode/skills/factory-pstack-discovery/SKILL.md) | Clarify outcomes and constraints. |
-| [factory-pstack-orchestration](.opencode/skills/factory-pstack-orchestration/SKILL.md) | Coordinate assignments and handovers. |
-| [factory-pstack-design](.opencode/skills/factory-pstack-design/SKILL.md) | Evaluate product-specific design choices. |
-| [factory-pstack-engineering](.opencode/skills/factory-pstack-engineering/SKILL.md) | Apply implementation and maintainability guidance. |
-| [factory-pstack-architecture](.opencode/skills/factory-pstack-architecture/SKILL.md) | Inspect boundaries and invariants. |
-| [factory-pstack-performance](.opencode/skills/factory-pstack-performance/SKILL.md) | Measure and compare bottlenecks. |
-| [factory-pstack-verification](.opencode/skills/factory-pstack-verification/SKILL.md) | Challenge evidence and checks. |
-| [factory-pstack-learning](.opencode/skills/factory-pstack-learning/SKILL.md) | Propose evidence-backed improvements. |
+Skills are selected for the task. The [OpenCode router](adapters/opencode/routing.mjs) exposes routing decisions, while the [Pstack catalog](adapters/opencode/pstack-catalog.json) records source and applicability information.
 
-## Workflows
+## Explore the repository
 
-Workflows combine skills for a kind of task. The Director loads only the relevant procedure.
+- [FACTORY.md](FACTORY.md) — portable entry point and operating sequence
+- [Repository guide](docs/repository-guide.md) — detailed file, skill and workflow index
+- [Architecture](docs/architecture.md) — components and their responsibilities
+- [Operator guide](docs/operator-guide.md) — scope, approvals and acceptance
+- [Security boundaries](docs/security-boundaries.md) — what local checks can enforce
+- [Engineering principles](docs/engineering-principles.md) — Pstack provenance and adaptations
 
-| File | What it does |
-| --- | --- |
-| [operation.md](core/workflows/operation.md) | Coordinate scope, permissions, task ownership, evidence and acceptance. |
-| [feature-development.md](core/workflows/feature-development.md) | Plan and verify a vertical feature slice. |
-| [bug-fixing.md](core/workflows/bug-fixing.md) | Reproduce, isolate, repair and independently recheck a failure. |
-| [refactoring.md](core/workflows/refactoring.md) | Preserve behavior while improving structure. |
-| [creative-development.md](core/workflows/creative-development.md) | Discover, critique and approve a visual brief before building. |
-| [verification-and-repair.md](core/workflows/verification-and-repair.md) | Review the current revision, route confirmed defects and recheck repairs. |
+## Verification and limits
 
-## Domain references
+`npm test` checks local contracts and routing. Adapter preflights check configuration and available discovery; they do not establish that native delegation or independent review occurred. Verify the running product and record skipped or blocked checks.
 
-These Markdown procedures provide detail when the task calls for it.
+Ostack’s local checker validates mediated records and transitions. It does not provide OS isolation, authenticate agents or authorize releases. See the security guide before using it with sensitive projects.
 
-| File | What it does |
-| --- | --- |
-| [art-direction.md](core/creative/art-direction.md) | Specify hierarchy, typography, composition and visual rationale. |
-| [design-systems.md](core/creative/design-systems.md) | Define reusable tokens and component states. |
-| [interaction-design.md](core/creative/interaction-design.md) | Map actions, feedback, errors and keyboard focus. |
-| [motion-design.md](core/creative/motion-design.md) | Use motion to explain state changes and respect reduced motion. |
-| [responsive-design.md](core/creative/responsive-design.md) | Reflow content for desktop, tablet and mobile. |
-| [visual-review.md](core/creative/visual-review.md) | Inspect actual renders and record actionable findings. |
+## Acknowledgements
 
-| File | What it does |
-| --- | --- |
-| [architecture.md](core/engineering/architecture.md) | Map boundaries, data flow, invariants and trade-offs. |
-| [implementation.md](core/engineering/implementation.md) | Write focused code with clear data flow and compatible contracts. |
-| [debugging.md](core/engineering/debugging.md) | Reproduce and reduce a failure before fixing its cause. |
-| [maintainability.md](core/engineering/maintainability.md) | Refactor locally while protecting behavior and compatibility. |
-| [performance.md](core/engineering/performance.md) | Measure a representative workload and compare the same workload after changes. |
-| [security.md](core/engineering/security.md) | Trace untrusted input and enforce authorization at trust boundaries. |
-| [testing.md](core/engineering/testing.md) | Map behavior to checks, including invalid states and boundaries. |
+Engineering guidance draws on [Lauren Tan’s Pstack](https://github.com/cursor/plugins/tree/main/pstack). See the [upstream license](https://github.com/cursor/plugins/blob/main/pstack/LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.md).
 
-## Repository guide
-
-| File or directory | How to use it |
-| --- | --- |
-| [AGENTS.md](AGENTS.md) | Local operating instructions for agents working on this repository. |
-| [FACTORY.md](FACTORY.md) | Universal entry point and sequence of work. |
-| [MCP.md](MCP.md) | Optional integration discovery and permission boundaries. |
-| [Constitution](core/constitution.md) | Governing principles for decisions, evidence and human authority. |
-| [Policy](core/policies/baseline.json) | Machine-readable baseline operating rules. |
-| [Record schema](core/contracts/records.schema.json) | Shapes for portable records. |
-| [Vocabulary](core/knowledge/vocabulary.md) and [registry](core/knowledge/registry.json) | Domain knowledge, applicability and review provenance. |
-| [Portable roles](core/roles/) | [Director](core/roles/director.md), [Builder](core/roles/builder.md), [Verifier](core/roles/verifier.md), [Gardener](core/roles/gardener.md) and [specialist selection](core/roles/specialists.md). |
-| [Adapters](adapters/interface.md) | Interface between portable records and host capabilities. |
-| [Delegation](delegation/README.md) | Task graphs, ownership, readiness and handover contracts. |
-| [Runtime](runtime/README.md) | Local mediation of recorded transitions and revision checks. |
-| [Templates](templates/) | Starting records for briefs, task contracts, handovers and verification. |
-| [Tests](tests/) | Regression checks for contracts, routing and verification behavior. |
-
-### Operator documentation
-
-| File | What it does |
-| --- | --- |
-| [getting-started.md](docs/getting-started.md) | First prompt and local setup. |
-| [architecture.md](docs/architecture.md) | Portable components and their responsibilities. |
-| [operator-guide.md](docs/operator-guide.md) | Scope, risk, budgets and acceptance decisions. |
-| [runtime-adoption.md](docs/runtime-adoption.md) | Host capabilities and historical check limitations. |
-| [security-boundaries.md](docs/security-boundaries.md) | What the local checker can and cannot enforce. |
-| [delegation-review.md](docs/delegation-review.md) | Role mapping and temporary specialties. |
-| [engineering-principles.md](docs/engineering-principles.md) | Pstack provenance and adapted engineering guidance. |
-| [migration-map.md](docs/migration-map.md) | How earlier paths map to the current layout. |
-| [trusted-local-v1-operator.md](docs/trusted-local-v1-operator.md) | Operating boundaries for the trusted-local scope. |
-| [v1-architecture-decision.md](docs/v1-architecture-decision.md) | Historical architecture decision and release limitations. |
-
-### Working records
-
-Each template is a starting point. Fill it from observed work and the actual human decision. A populated record alone does not grant authority.
-
-| Template | When to use it |
-| --- | --- |
-| [Project brief](templates/project-brief.md) | Record the objective, users, constraints and acceptance criteria. |
-| [Creative brief](templates/creative-brief.md) | Bind approved visual and interaction decisions to the brief digest. |
-| [Task contract](templates/task-contract.md) | Specify assignment, owned paths, dependencies and checks. |
-| [Handover](templates/handover.md) | Return the candidate revision, changed paths and evidence. |
-| [Verification report](templates/verification-report.md) | Record independent checks and findings against the candidate revision. |
-| [Acceptance record](templates/acceptance-record.md) | Record the human's decision and the scope it covers. |
-
-### Host entry points
-
-The [OpenCode factory command](.opencode/commands/factory.md) starts or continues work with Lead. The [adapter interface](adapters/interface.md) defines how hosts map portable records. The [V0.3 adapter contract](adapters/v03/README.md) describes normalized envelopes and their limitations. Host guides cover [Codex](adapters/codex/README.md), [OpenCode](adapters/opencode/README.md), [Claude Code](adapters/claude-code/README.md) and [generic use](adapters/generic/README.md).
-
-## Verification and boundaries
-
-Run `npm test` from the repository root. Use the adapter preflights for local configuration checks, then verify actual native delegation and the running product where required. A changed candidate needs a fresh revision-bound review. Missing checks remain skipped or blocked.
-
-The local checker validates the records and transitions it mediates. It does not confine shell access, authenticate agents or provide production isolation. Human approval and release remain separate decisions. Historical observations may be absent from a clean distribution; do not treat an unavailable archive as fresh evidence.
-
-## Pstack inspiration
-
-The engineering guidance draws on [Lauren Tan's pstack](https://github.com/cursor/plugins/tree/main/pstack). See [engineering principles](docs/engineering-principles.md) and the [pinned catalog](adapters/opencode/pstack-catalog.json) for provenance. Consult the upstream [license](https://github.com/cursor/plugins/blob/main/pstack/LICENSE) for upstream material. Adaptations are maintained locally and selected by task needs.
