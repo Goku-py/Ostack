@@ -604,7 +604,7 @@ test('OpenCode upgrades an existing 1.1.0 installation to the current bundle and
   const stateFile=path.join(environment({},process.platform,h).state,'global','state.json');
   const prior=fs.readFileSync(stateFile,'utf8'); assert.equal(JSON.parse(prior).version,'1.1.0');
   approved(h,['setup','--platform','opencode']);
-  assert.equal(JSON.parse(fs.readFileSync(stateFile,'utf8')).version,'1.1.4');
+  assert.equal(JSON.parse(fs.readFileSync(stateFile,'utf8')).version,bundled().version);
   assert.equal(call(h,['verify']).status,0);
   approved(h,['rollback']); assert.equal(fs.readFileSync(stateFile,'utf8'),prior);
  } finally {fs.rmSync(h,{recursive:true,force:true});}
@@ -825,4 +825,16 @@ test('OpenCode strict JSONC MCP refuses comments, trailing commas and duplicate 
    assert.notEqual(result.status,0);assert.equal(fs.readFileSync(config,'utf8'),source);
   } finally {fs.rmSync(h,{recursive:true,force:true});}
  }
+});
+
+
+test('visual reference guidance is bundled for global OpenCode and shared library',()=>{
+ const canonical=fs.readFileSync(path.resolve(root,'../../core/skills/design-references.md'),'utf8');
+ const runtime=fs.readFileSync(path.join(root,'assets/opencode/runtime/core/skills/design-references.md'),'utf8');
+ const library=JSON.parse(fs.readFileSync(path.join(root,'assets/reference.json'),'utf8'))['core/skills/design-references.md'];
+ assert.equal(runtime,canonical);
+ assert.equal(library,canonical);
+ for(const host of ['recordmee.com','3d.recordmee.com','lounchpad.com','motionin.design',
+  'transitions.dev','bencho.dev','boardui.com','footer.design','wonderlist.design'])
+  assert.ok(canonical.includes('https://'+host+'/'),host);
 });

@@ -6,7 +6,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../assets'
 const names=['understand','investigate','plan','build','verify','design','critique','design-references','garden'];
 const roles=['director','builder','verifier','gardener'];
 export const assetNames=[...names.map(n=>'skills/'+n+'.md'),...roles.map(n=>'roles/'+n+'.md'),'reference.json'];
-export const version='1.1.4';
+export const version='1.1.5';
 export function bundled() {return {version,files:Object.fromEntries(assetNames.map(n=>[n,fs.readFileSync(path.join(root,n),'utf8').replace(/\r\n/g,'\n')]))};}
 export function pack() {const b=bundled(); return JSON.stringify({format:'factory-release-1',...b,hashes:Object.fromEntries(Object.entries(b.files).map(([k,v])=>[k,hash(v)]))});}
 export function verified(file,digest) {

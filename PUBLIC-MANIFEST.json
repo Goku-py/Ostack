@@ -1,7 +1,7 @@
 {
   "algorithm": "SHA256 of UTF-8 sorted path TAB sha256 LF",
   "exclusion": "PUBLIC-MANIFEST.json excludes itself",
-  "revision": "45de8aad5e92f1392176bc48a5cb6842119288668a017695c0a46c0cfbaaeb28",
+  "revision": "a38e9b6179bedf977baaac3fb6d21164714281f850d5f5dd8ed6dab623982a7a",
   "entries": [
     {
       "path": ".github/workflows/qualification.yml",
@@ -369,7 +369,7 @@
     },
     {
       "path": "core/skills/design-references.md",
-      "sha256": "bbc7e6eadda61678a93e4a31bfb0f2767e57ade8095fdee0357e47b3ffb3a44b"
+      "sha256": "c081f942fe89d1765779937b4e261e8bfa1e284e3374bfd9dbe10b10738b766a"
     },
     {
       "path": "core/skills/design.md",
@@ -725,7 +725,7 @@
     },
     {
       "path": "pilots/v11-installer/assets/opencode/runtime/core/skills/design-references.md",
-      "sha256": "bbc7e6eadda61678a93e4a31bfb0f2767e57ade8095fdee0357e47b3ffb3a44b"
+      "sha256": "c081f942fe89d1765779937b4e261e8bfa1e284e3374bfd9dbe10b10738b766a"
     },
     {
       "path": "pilots/v11-installer/assets/opencode/runtime/core/skills/design.md",
@@ -897,7 +897,7 @@
     },
     {
       "path": "pilots/v11-installer/assets/reference.json",
-      "sha256": "3c9abdb92369888f72839c84db6db67e74b45dea7a11544be1dd3319da77e91f"
+      "sha256": "a2d7ce7c784779e557fa7e18cf1ebd34317c607acf8b871c090fcbc01e0e15ae"
     },
     {
       "path": "pilots/v11-installer/assets/roles/builder.md",
@@ -973,7 +973,7 @@
     },
     {
       "path": "pilots/v11-installer/checks/installer.test.mjs",
-      "sha256": "624980db93c736a90a741f7a958b93fd06eefbc497abab26fce5a6439024fcb7"
+      "sha256": "a3fd58a4014a3ece21b4db03411444da783fa9fcfadb9b54bf64564ffbb8878d"
     },
     {
       "path": "pilots/v11-installer/checks/lead-upgrade.test.mjs",
@@ -993,11 +993,11 @@
     },
     {
       "path": "pilots/v11-installer/package.json",
-      "sha256": "c586c6cb1a46d223f1b2c1829baafef5aae3122a6f50c4193d5bce88bedd3ca7"
+      "sha256": "c219d218ea3aa95d4e2a79d2866e2ceb8714f137df4540b06c4e2e6c65c55b8f"
     },
     {
       "path": "pilots/v11-installer/src/archive.mjs",
-      "sha256": "38e345c09a23d7d53399c3500e2c12d48366361c23b197e84d7116d0ebaf0027"
+      "sha256": "578b48b2afb2ff1b3a9120685893f6ec528575b4928e88b59d0242ee8c338fa3"
     },
     {
       "path": "pilots/v11-installer/src/cli.mjs",
