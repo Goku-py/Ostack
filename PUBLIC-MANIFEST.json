@@ -1,7 +1,7 @@
 {
   "algorithm": "SHA256 of UTF-8 sorted path TAB sha256 LF",
   "exclusion": "PUBLIC-MANIFEST.json excludes itself",
-  "revision": "6d90f4501b0b9d17d2aceffd6aa22acdb934dbff2837d852231317734d39ad40",
+  "revision": "79b1f9494676491b19e1c0e07c9f3187e6166133f48a91cb1279a444abe6ff8f",
   "entries": [
     {
       "path": ".github/workflows/qualification.yml",
@@ -129,7 +129,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "6b5603c3289b85104d0c50b703c259786891bbed5f4eb8ba45db58deaec5ea92"
+      "sha256": "64239e69358268038c34f4e6ab3d7658e79000b3eaabb2badfd7382c28182f39"
     },
     {
       "path": "adapters/claude-code/README.md",

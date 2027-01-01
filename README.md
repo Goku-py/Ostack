@@ -25,25 +25,107 @@ Multi-agent orchestration commonly focuses on dispatching work. Ostack also defi
 
 ## Quick install with a coding agent
 
-Copy this prompt into your coding agent with terminal access.
+Copy the full prompt below into a coding agent with terminal and web access. It guides the agent through installation, optional MCP setup, verification and recovery. OpenCode is the supported host. The agent should request your approval for system changes, global configuration and authentication.
 
 ```text
-Install and configure Ostack for OpenCode on this computer.
-
+Install and configure Ostack globally for OpenCode on this computer.
 Repository: https://github.com/Goku-py/Ostack
 
-Analyze the host and check Python, Git, Node.js 24+ and OpenCode.
-Explain missing dependencies and request approval before installing them.
-Clone Ostack or reuse the existing checkout without overwriting my changes.
-Run the guided installer, review the global setup plan with me, and install
-the eight agents, 17 skills and /factory command after approval.
-Ask which optional MCPs I want, explain their access requirements, and guide
-secure authentication without asking me to paste API keys into chat.
-Verify setup from an unrelated directory. Report actual agent discovery,
-default selection and MCP connection results. Mark untested checks clearly.
-Preserve existing configurations and custom skills. Do not publish anything.
-Complete all authorized steps and ask me only for approvals or secure
-authentication that require my involvement.
+Act as the installation coordinator. Use your available terminal, file tools and
+web research tools. Complete all authorized steps in order. Explain progress
+briefly and resume from the last successful step if something fails. Ask me
+only when you need a decision, permission, or secure authentication.
+
+1. Inspect the host.
+   Identify the OS, architecture, shell, home and available disk access.
+   Check Python 3.10+, Git, Node.js 24+, npm and OpenCode. Check versions
+   and executable paths. Inspect the existing Ostack checkout and global
+   OpenCode configuration if present. Do not print secrets or full config.
+   Explain missing or incompatible dependencies and their official sources.
+
+2. Prepare dependencies and the repository.
+   For missing dependencies, propose the official installation method for
+   this OS and ask before installing anything. Prefer user-level installs.
+   If PATH has not refreshed, explain how to reopen the terminal and resume.
+   Clone the repository into a suitable user-owned directory, or reuse a
+   matching checkout. Check its origin and Git status first. Preserve local
+   changes. Only offer a fast-forward update for a clean checkout; never
+   reset, force-pull, overwrite or delete user files.
+
+3. Inspect and run the guided installer.
+   Read README.md, docs/installation.md and the installer help in the clone.
+   Check PUBLIC-MANIFEST.json using the installer. On Windows run
+   `py -3 install-ostack.py`; on Linux/macOS run `python3 install-ostack.py`.
+   Use the cloned directory as the working directory. If the tool needs an
+   approval, show the exact plan, destination paths and backup/rollback
+   behavior. Apply only the reviewed plan. Install globally so the setup
+   works from unrelated projects, with Lead as the default primary agent,
+   seven subagents, 17 skill wrappers, /factory and the shared runtime.
+   Preserve custom agents, skills, MCPs and unrelated OpenCode settings.
+   Stop on a conflict and offer a reviewed resolution. Do not silently
+   replace settings or change other coding platforms.
+
+4. Ask which optional MCPs I want.
+   Offer Playwright, GitHub, Figma, Context7, Firecrawl, Sentry, MarkItDown,
+   custom MCPs, or none. Let me choose multiple. Explain the access each
+   selected server needs, local package downloads, possible charges and
+   authentication. Do not enable unselected servers.
+
+5. Research and configure the selections.
+   With web access permission, search for each selected MCP's official
+   documentation and current OpenCode installation instructions. Open the
+   official source and record its URL, transport, endpoint or pinned local
+   package, dependencies, authentication options and permissions. Check
+   custom MCPs the same way. If official instructions cannot be verified,
+   report the gap and request the official link; do not invent a command.
+   Use the guided installer's reviewed recipes or a validated HTTPS spec.
+   For unsupported local commands or transports, explain the official
+   manual procedure and request separate approval before executing it.
+   Review the global MCP plan and get approval before applying it.
+
+6. Handle authentication securely.
+   Offer OAuth and API-key/PAT options when the provider supports them.
+   GitHub's OpenCode OAuth can fail with a dynamic client registration
+   error. Offer a fine-grained GitHub PAT as the recommended fallback,
+   limited to the repositories and permissions I need. Use the official
+   token creation page https://github.com/settings/personal-access-tokens.
+   For OAuth, give the provider's supported command, such as
+   `opencode mcp auth github`, and let me complete the browser flow.
+   Explain that the browser must return to the waiting OpenCode process.
+   If the callback fails, check the reported error and official provider
+   guidance. Retry the supported flow or offer the documented PAT option.
+   Never copy authorization codes or callback URLs into chat.
+   For keys, give the exact environment variable and a secure local input
+   command. GitHub uses GITHUB_PERSONAL_ACCESS_TOKEN, Context7 uses
+   CONTEXT7_API_KEY, and Firecrawl uses FIRECRAWL_API_KEY. For example,
+   PowerShell 7 can use `$env:GITHUB_PERSONAL_ACCESS_TOKEN = Read-Host -MaskInput "GitHub PAT"`.
+   Explain how to set it in my shell and restart OpenCode from that shell.
+   Never ask me to paste secrets into chat, print them, write them into
+   tracked files or put them in command-line arguments. Report missing
+   credentials as pending. If one sign-in fails, continue with the others
+   and explain how to retry that server.
+
+7. Verify and report.
+   Run the installer's static verification and the OpenCode preflight.
+   From a fresh unrelated directory, check native agent discovery, Lead
+   default selection, skill discovery and /factory availability. Distinguish
+   installed files from actual native skill loading and delegation. If I
+   authorize a live test, run a small task with a Builder and a fresh
+   independent Verifier and inspect their actual handovers and results.
+   Ask before checks that contact configured MCP servers or incur cost.
+   Check each selected MCP's native connection status and, if authorized,
+   a minimal read-only tool call. A configured server or present key alone
+   does not prove a connection. Report PASS, FAIL, PENDING or NOT RUN for
+   every check, with the reason and exact next action for failures.
+
+8. Finish and leave a recovery path.
+   Summarize installed versions, global paths, selected MCPs, authentication
+   still needed, and verification results. Give the command to open OpenCode
+   in any project and use /factory. Explain how to rerun MCP onboarding
+   with `install-ostack.py --mcp-only` and how to preview rollback using
+   the installer guide. Keep transaction backups. If a mandatory check fails,
+   diagnose it and propose the smallest safe repair. Do not claim success
+   for untested behavior. Do not commit, push, publish or deploy anything.
 ```
 
 ## Guided install
