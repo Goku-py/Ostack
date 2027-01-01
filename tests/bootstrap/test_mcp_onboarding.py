@@ -9,6 +9,26 @@ from bootstrap import mcp_onboarding as mcp
 
 
 class McpTests(unittest.TestCase):
+    def test_windows_github_scope_precedence_without_values(self):
+        env = {"GITHUB_PERSONAL_ACCESS_TOKEN": "process-placeholder"}
+        status = mcp.github_environment_status("nt", env, lambda: ("user-placeholder", "machine-placeholder"))
+        self.assertEqual(status, {"status": "CHECKED", "user_shadows_machine": True, "process_matches": False})
+        self.assertNotIn("placeholder", json.dumps(status))
+        env["GITHUB_PERSONAL_ACCESS_TOKEN"] = "user-placeholder"
+        status = mcp.github_environment_status("nt", env, lambda: ("user-placeholder", "machine-placeholder"))
+        self.assertTrue(status["process_matches"])
+        status = mcp.github_environment_status("nt", env, lambda: (None, "user-placeholder"))
+        self.assertTrue(status["process_matches"])
+        self.assertFalse(status["user_shadows_machine"])
+        self.assertEqual(mcp.github_environment_status("posix", env, lambda: self.fail())["status"], "NOT_WINDOWS")
+
+    def test_windows_registry_unavailable_is_not_reported_as_matching(self):
+        def inaccessible():
+            raise PermissionError("not readable")
+        result = mcp.github_environment_status("nt", {}, inaccessible)
+        self.assertEqual(result["status"], "UNAVAILABLE")
+        self.assertIsNone(result["process_matches"])
+
     def test_inventory_never_returns_values_or_claims_connection(self):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp)

@@ -315,6 +315,44 @@ def verify_opencode(executable, cwd, timeout=20, expected=(), run=subprocess.run
                 server.wait(timeout=3)
 
 
+GITHUB_TOKEN_VARIABLE = "GITHUB_PERSONAL_ACCESS_TOKEN"
+
+
+def _windows_github_token_scopes():
+    """Read persisted values privately; callers must never log or return them."""
+    import winreg
+
+    def read(root, path):
+        try:
+            with winreg.OpenKey(root, path) as key:
+                value, kind = winreg.QueryValueEx(key, GITHUB_TOKEN_VARIABLE)
+        except FileNotFoundError:
+            return None
+        if kind != winreg.REG_SZ or not isinstance(value, str):
+            raise OSError("Unsupported environment value type")
+        return value
+
+    return (read(winreg.HKEY_CURRENT_USER, r"Environment"),
+            read(winreg.HKEY_LOCAL_MACHINE,
+                 r"SYSTEM\CurrentControlSet\Control\Session Manager\Environment"))
+
+
+def github_environment_status(platform=None, environ=None, read_scopes=None):
+    """Return only comparison flags, never credential values."""
+    if (os.name if platform is None else platform) != "nt":
+        return {"status": "NOT_WINDOWS", "user_shadows_machine": False, "process_matches": None}
+    environ = os.environ if environ is None else environ
+    try:
+        user, machine = (read_scopes or _windows_github_token_scopes)()
+    except (ImportError, OSError, ValueError):
+        return {"status": "UNAVAILABLE", "user_shadows_machine": False, "process_matches": None}
+    effective = user if user is not None else machine
+    return {"status": "CHECKED" if effective is not None else "NO_PERSISTED_VALUE",
+            "user_shadows_machine": user is not None and machine is not None and user != machine,
+            "process_matches": None if effective is None else
+            environ.get(GITHUB_TOKEN_VARIABLE, "") == effective}
+
+
 def opencode_executable():
     return resolve_opencode()
 

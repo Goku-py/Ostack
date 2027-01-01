@@ -11,6 +11,27 @@ from bootstrap import mcp_onboarding as core
 
 
 class GuidedTests(unittest.TestCase):
+    def setUp(self):
+        # Unit tests must not inspect the host's real Windows registry.
+        scope = patch.object(core, "github_environment_status", return_value={
+            "status": "NOT_WINDOWS", "user_shadows_machine": False, "process_matches": None})
+        scope.start()
+        self.addCleanup(scope.stop)
+
+    def test_github_401_and_windows_scope_guidance_never_exposes_values(self):
+        lines = []
+        with patch.object(core, "github_environment_status", return_value={
+                "status": "CHECKED", "user_shadows_machine": True, "process_matches": False}):
+            guided.auth_instructions("github", "env:GITHUB_PERSONAL_ACCESS_TOKEN", lines.append)
+            result = guided.restart_service_with_consent(
+                lambda _: "y", lines.append, lambda *a, **kw: self.fail("unexpected restart"))
+        self.assertEqual(result, "STALE_PROCESS_ENVIRONMENT")
+        message = " ".join(lines)
+        self.assertIn("HTTP 400", message)
+        self.assertIn("HTTP 401 / needs_auth", message)
+        self.assertIn("User overrides Machine", message)
+        self.assertIn("fresh terminal", message)
+
     def test_windows_probe_cleanup_error_does_not_abort_summary(self):
         candidate = {"id": "firecrawl", "name": "Firecrawl", "permissions": "review", "source": "official"}
         spec = {"name": "firecrawl", "url": core.ENV_PROVIDERS["firecrawl"][0],

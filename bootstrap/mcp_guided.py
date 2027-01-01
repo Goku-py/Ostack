@@ -82,6 +82,20 @@ def provider_spec(candidate, input_fn=input, output=print, which=shutil.which):
     return core._spec(path), "unverified"
 
 
+def github_scope_guidance(output=print):
+    """Explain Windows scope conflicts without exposing credential values."""
+    status = core.github_environment_status()
+    if status["user_shadows_machine"]:
+        output("Windows User and Machine GitHub tokens differ; User overrides Machine. "
+               "Keep the intended value and remove or update a stale User override yourself.")
+    if status["process_matches"] is False:
+        output("This terminal's GitHub token differs from the effective persisted value. "
+               "Open a fresh terminal or refresh the intended value before restarting OpenCode.")
+    elif status["status"] == "UNAVAILABLE":
+        output("Windows token scopes could not be checked; use a fresh terminal with the intended token.")
+    return status
+
+
 def auth_instructions(name, method, output=print):
     if method == "oauth":
         output("To sign in, run: opencode mcp auth " + name)
@@ -95,9 +109,14 @@ def auth_instructions(name, method, output=print):
         output("Key present in this process: " + ("yes" if os.environ.get(variable) else "no"))
         output("Never paste the key into chat or commit it.")
         if name == "github":
-            output("For HTTP 400 with a valid PAT, close other OpenCode sessions, then run "
-                   "opencode service stop; opencode service start; opencode mcp list "
-                   "in the terminal containing the PAT.")
+            output("GitHub HTTP 400 / badly formatted header: the service may lack the PAT. "
+                   "HTTP 401 / needs_auth: GitHub rejected the credential; check expiry, "
+                   "revocation, repository access and organization approval.")
+            output("Validate the PAT locally without printing it. Use a least-privilege "
+                   "fine-grained PAT with access to the required repositories.")
+            github_scope_guidance(output)
+            output("After finishing other OpenCode sessions, run opencode service stop; "
+                   "opencode service start; opencode mcp list in the terminal containing the intended PAT.")
     elif method == "none":
         output("No API key required for this local server.")
     elif method == "keyless":
@@ -108,6 +127,9 @@ def auth_instructions(name, method, output=print):
 
 def restart_service_with_consent(input_fn=input, output=print, run=subprocess.run):
     """Restart only after approval, inheriting the caller's existing token."""
+    scope = github_scope_guidance(output)
+    if scope["process_matches"] is False:
+        return "STALE_PROCESS_ENVIRONMENT"
     token = os.environ.get("GITHUB_PERSONAL_ACCESS_TOKEN", "")
     if not token.strip():
         return "TOKEN_NOT_PRESENT"

@@ -35,6 +35,79 @@ On Linux and macOS use `python3` instead of `py -3`. The second command supplies
 
 GitHub's hosted MCP may reject OpenCode OAuth with “does not support dynamic client registration.” Prefer a fine-grained personal access token with only the repository permissions you need. Create it at https://github.com/settings/personal-access-tokens and set `GITHUB_PERSONAL_ACCESS_TOKEN` securely in the terminal before launching OpenCode. In PowerShell 7 use `$env:GITHUB_PERSONAL_ACCESS_TOKEN = (Read-Host -MaskInput "GitHub token").Trim()`. In Bash use `read -rs GITHUB_PERSONAL_ACCESS_TOKEN; export GITHUB_PERSONAL_ACCESS_TOKEN; echo`. If GitHub was previously configured for OAuth, rerun `install-ostack.py --mcp-only --mcp-select github` and choose the token option. Restart OpenCode from the same terminal and opt into the connection check. Token presence alone does not establish connectivity.
 
+### GitHub HTTP 401 or needs_auth
+
+A 401 means the endpoint rejected or did not receive acceptable credentials.
+Check that GitHub is configured for PAT authentication (`oauth: false` and
+`Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}`), then check the effective token.
+A valid token can still lack access to a particular repository. Permission or
+organization approval problems may also produce 403 or 404 responses.
+
+On Windows, a User-scope variable normally overrides the same Machine-scope
+variable when a new environment is built. Existing terminals and OpenCode
+services retain their inherited process environment. Changing a persisted
+variable does not refresh them. Check for a conflict without displaying values
+
+```powershell
+$userPat = [Environment]::GetEnvironmentVariable("GITHUB_PERSONAL_ACCESS_TOKEN", "User")
+$machinePat = [Environment]::GetEnvironmentVariable("GITHUB_PERSONAL_ACCESS_TOKEN", "Machine")
+"User and Machine differ: " + ([bool]$userPat -and [bool]$machinePat -and $userPat -cne $machinePat)
+Remove-Variable userPat, machinePat
+```
+
+Choose the intended credential. Prefer a fine-grained PAT with access only to
+the required repositories and mandatory Metadata read. Add Contents, Pull
+requests, Issues, Actions, Workflows or Administration permissions only when
+the specific operation needs them. Obtain any required organization approval.
+Create or rotate it at https://github.com/settings/personal-access-tokens.
+
+Validate the current process token without printing it. This checks GitHub
+REST authentication only, not MCP connectivity or repository permissions.
+
+```powershell
+if ([string]::IsNullOrWhiteSpace($env:GITHUB_PERSONAL_ACCESS_TOKEN)) {
+    "PAT missing in this process"
+} else {
+    try {
+        $r = Invoke-WebRequest -Uri "https://api.github.com/user" -Headers @{
+            Authorization = "Bearer $env:GITHUB_PERSONAL_ACCESS_TOKEN"
+            "User-Agent" = "Ostack-Diagnostic"
+        } -SkipHttpErrorCheck -MaximumRedirection 0
+        "GitHub API HTTP " + [int]$r.StatusCode
+        Remove-Variable r
+    } catch {
+        "GitHub API check failed (network or request error)"
+    }
+}
+```
+
+PowerShell 7 is required for the example. HTTP 200 validates the token for
+this endpoint. HTTP 401 means it was rejected. Check expiry, revocation and
+copying before rotating it. Avoid repeated failed attempts.
+
+After closing active OpenCode sessions, refresh the process environment from
+the intended scope and restart. If the Machine value is specifically the one
+you intend to use, run
+
+```powershell
+$machinePat = [Environment]::GetEnvironmentVariable("GITHUB_PERSONAL_ACCESS_TOKEN", "Machine")
+if ([string]::IsNullOrWhiteSpace($machinePat)) { throw "Machine PAT is missing" }
+$env:GITHUB_PERSONAL_ACCESS_TOKEN = $machinePat
+Remove-Variable machinePat
+opencode service stop
+opencode service start
+opencode mcp list
+```
+
+For a User-scope token, substitute `"User"` for `"Machine"`, or securely
+enter a token in the current terminal. This changes the current process only.
+The installer conservatively declines an automatic restart if the process
+value differs from the effective persisted value. In that case, reconcile
+the scopes or restart manually from the terminal with the intended token
+after closing active sessions. Resolve an unwanted persisted override through Windows environment settings
+only after confirming which credential should remain. Never print or share
+tokens or resolved Authorization headers.
+
 ### GitHub HTTP 400 after a valid PAT
 
 If GitHub reports `Authorization header is badly formatted` while the PAT
@@ -60,8 +133,8 @@ The installer can offer to stop and start the shared service when the
 GitHub PAT is present in its process. Approve only after finishing other
 OpenCode sessions, since restarting can interrupt them. If the token was
 set after the installer started, rerun MCP onboarding from that terminal.
-If the error persists, check `opencode mcp list --standalone` and
-`opencode mcp debug github`. Keep tokens and resolved headers private.
+If the error persists, check `opencode mcp list --standalone` and review
+local logs privately. Keep tokens and resolved headers private.
 
 The local recipes download packages and dependencies on first launch. Install missing `npx` or `uvx` using the linked official instructions, then rerun onboarding. Ostack does not silently install system packages. Review the displayed endpoints, commands, access and transaction before approving a batch. Existing MCPs and unrelated settings are preserved. Unsupported custom integrations require a reviewed HTTPS spec; other transports need manual provider-specific setup.
 

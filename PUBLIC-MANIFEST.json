@@ -1,7 +1,7 @@
 {
   "algorithm": "SHA256 of UTF-8 sorted path TAB sha256 LF",
   "exclusion": "PUBLIC-MANIFEST.json excludes itself",
-  "revision": "a38e9b6179bedf977baaac3fb6d21164714281f850d5f5dd8ed6dab623982a7a",
+  "revision": "2418259e8173624b653f7cbab204a45a7810ce67f97e196c2d2cd68ae396a1f0",
   "entries": [
     {
       "path": ".github/workflows/qualification.yml",
@@ -129,7 +129,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "33623a8c85bea27776a8f8f4aa16869fe994feba91278a5a50f738661880a6d6"
+      "sha256": "ce8dcce213f3b4238da6ba1faece02843b0e5afa0aacb6f82bbde27fb62b98a8"
     },
     {
       "path": "adapters/claude-code/README.md",
@@ -249,11 +249,11 @@
     },
     {
       "path": "bootstrap/mcp_guided.py",
-      "sha256": "37d0cf66fc5e908a07761687930756d82ccd3b512e05884279b2b64cee9e0e7e"
+      "sha256": "6cbbf24d8eb73ce216da0e2ffe0f771350f7db4bb48174c967d57e3ca500e6d5"
     },
     {
       "path": "bootstrap/mcp_onboarding.py",
-      "sha256": "c55e3a4e29819100658d72fef31d2a81b69849b50e0d771b0682f875117fe9b8"
+      "sha256": "264db3b06719ca9046fcac7c0f4fdfa4503da7738f4bda1414f9a65ccb43bef9"
     },
     {
       "path": "bootstrap/repository.py",
@@ -473,7 +473,7 @@
     },
     {
       "path": "docs/installation.md",
-      "sha256": "a2604666c4d223212d2d56d3f7d7e05542d7d2514e3d7958e321c600a6bc419c"
+      "sha256": "129b8d867080b38b57813aaa738021b170c8b28ba007f13bbfa8739346181ddd"
     },
     {
       "path": "docs/mcp.md",
@@ -529,7 +529,7 @@
     },
     {
       "path": "install-ostack.py",
-      "sha256": "9b9aca1421a2a3fb88d764a6eb3376023e8d382114cd1f4fc72b07d81d40637d"
+      "sha256": "fd1baa21b21de7a11f468f13158f4addc99619cd1c6788ba67f3c55cfe861289"
     },
     {
       "path": "install.py",
@@ -1081,11 +1081,11 @@
     },
     {
       "path": "tests/bootstrap/test_mcp_guided.py",
-      "sha256": "13afb42d0ef4f4b2809037204380235c22c943175d98835c4549d115f14ffaf2"
+      "sha256": "7c547c64db6dcd9368a64fcc4bd3036c6ff91bca168890784808fe4b974e739a"
     },
     {
       "path": "tests/bootstrap/test_mcp_onboarding.py",
-      "sha256": "b7a2c2836155bb8f61b0bf9a90e2ecbbd0e0d4e2218e87089e813c7fb96478d5"
+      "sha256": "418be0fcdb12df4983a6d99b02551ee021d72621ef5f618cef699f31c1912673"
     },
     {
       "path": "tests/engine/conformance.test.mjs",

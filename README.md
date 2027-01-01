@@ -114,6 +114,15 @@ Preview `node pilots/v11-installer/bin/factory.mjs migrate --dry-run`, review th
 
 ### Optional MCP configuration
 
+**GitHub HTTP 401 / needs_auth?** GitHub rejected the credential or did not
+receive an acceptable one. Windows User-scope values can shadow Machine-scope
+values, and existing terminals and services retain their old environment.
+Validate the intended PAT without printing it, refresh the terminal from the
+intended scope and restart OpenCode after closing active sessions. See the
+[401 recovery steps](docs/installation.md#github-http-401-or-needs_auth) for
+status-only validation and safe PowerShell commands. Never share tokens or
+resolved headers.
+
 **GitHub HTTP 400 with a valid PAT?** OpenCode's shared background service
 may have started before `GITHUB_PERSONAL_ACCESS_TOKEN` was set. Finish
 active OpenCode sessions, then run these commands in the same PowerShell
