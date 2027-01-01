@@ -37,6 +37,7 @@ def parse_args(argv=None, launcher=None):
     mode.add_argument("--doctor", action="store_true", help="inspect the host without changes")
     mode.add_argument("--dry-run", action="store_true", help="preview without changes or network")
     mode.add_argument("--mcp-only", action="store_true", help="configure optional global MCPs without reinstalling Ostack")
+    p.add_argument("--verbose", action="store_true", help="show detailed plans and verification output")
     p.add_argument("--update", action="store_true", help="offer a fast-forward update for an existing checkout")
     p.add_argument("--skip-mcp", action="store_true", help="skip optional MCP onboarding")
     p.add_argument("--mcp-select", help="comma-separated MCP IDs, e.g. playwright,github,context7,firecrawl,markitdown")
@@ -182,7 +183,11 @@ def main(argv=None, launcher=None):
             if any(d["status"] != "READY" for d in deps if d["name"] in ("node", "opencode")):
                 raise RuntimeError("Node.js and OpenCode must be ready before MCP setup.")
             report = onboard_mcp(args.repo, home=args.home, selected=args.mcp_select)
-            print("MCP onboarding summary:", json.dumps(report, indent=2))
+            if args.verbose:
+                print("MCP onboarding summary:", json.dumps(report, indent=2))
+            else:
+                for entry in report["selections"]:
+                    print(entry["id"] + ": " + entry["status"] + "; " + entry["connectivity"])
             return 1 if any(r["status"] in ("BLOCKED", "PLAN_NOT_APPLIED") or
                             r["status"].startswith("MISSING_") for r in report["selections"]) else 0
 
@@ -237,7 +242,11 @@ def main(argv=None, launcher=None):
             raise RuntimeError("Repository integrity check failed: " + str(check.get("reason", "see manifest")))
 
         plan = preview_setup(repo, args.home, args.replace_opencode_conflicts)
-        print(json.dumps(plan, indent=2))
+        if args.verbose:
+            print(json.dumps(plan, indent=2))
+        else:
+            print("Global setup:", "already current" if plan.get("status") == "unchanged"
+                  else str(len(plan.get("changes", []))) + " file changes (backed up)")
         if plan.get("status") == "unchanged":
             print("Global setup is already current.")
         else:
@@ -246,7 +255,8 @@ def main(argv=None, launcher=None):
                 print("Installation not applied.")
                 return 1
             result = subprocess.run(setup_command(repo, args.home, args.replace_opencode_conflicts,
-                                                  "--approve", digest), cwd=repo, check=False)
+                                                  "--approve", digest), cwd=repo, check=False,
+                                    **({} if args.verbose else {"stdout": subprocess.DEVNULL}))
             if result.returncode:
                 raise RuntimeError("Setup did not complete. Review the installer output before retrying.")
 
@@ -254,17 +264,24 @@ def main(argv=None, launcher=None):
         verify = [node, str(repo / "pilots/v11-installer/bin/factory.mjs"), "verify"]
         if args.home:
             verify += ["--home", str(args.home)]
-        result = subprocess.run(verify, cwd=repo, check=False)
+        result = subprocess.run(verify, cwd=repo, check=False,
+                                **({} if args.verbose else {"stdout": subprocess.DEVNULL}))
         if result.returncode:
             print("Static verification failed. Review the report and preview rollback.", file=sys.stderr)
             return 1
         if confirm("Run native OpenCode discovery? It may contact configured MCP servers"):
-            print("Native discovery:", json.dumps(native_discovery(args.home), indent=2))
+            discovery = native_discovery(args.home)
+            print("OpenCode discovery:", json.dumps(discovery, indent=2) if args.verbose
+                  else discovery["status"])
         else:
             print("Native discovery: NOT RUN")
         if not args.skip_mcp:
             mcp_report = onboard_mcp(repo, home=args.home, selected=args.mcp_select)
-            print("MCP onboarding summary:", json.dumps(mcp_report, indent=2))
+            if args.verbose:
+                print("MCP onboarding summary:", json.dumps(mcp_report, indent=2))
+            else:
+                for entry in mcp_report["selections"]:
+                    print(entry["id"] + ": " + entry["status"] + "; " + entry["connectivity"])
         print("Setup finished. Review verification statuses above.")
         print("Open any project directory and run opencode. Use /factory to start.")
         return 0

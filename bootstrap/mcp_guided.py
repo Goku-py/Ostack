@@ -88,16 +88,16 @@ def auth_instructions(name, method, output=print):
         output("Alternatively open OpenCode, run /mcps, select the server and sign in.")
     elif method.startswith("env:"):
         variable = method[4:]
-        output("Set " + variable + " securely before starting OpenCode in the same terminal.")
-        output("PowerShell 7: $env:" + variable + ' = Read-Host -MaskInput "API key"')
-        output("Linux/macOS shell: read -rs " + variable + "; export " + variable + "; echo")
+        label = "GitHub PAT" if name == "github" else "API key"
+        output("Set the key locally, then launch OpenCode from the same terminal.")
+        output("PowerShell 7: $env:" + variable + ' = (Read-Host -MaskInput "' + label + '").Trim()')
+        output("Bash: read -rs -p '" + label + ": ' " + variable + "; export " + variable + "; echo")
         output("Key present in this process: " + ("yes" if os.environ.get(variable) else "no"))
-        output("Never paste the key into chat or commit it. Restart OpenCode from this terminal.")
+        output("Never paste the key into chat or commit it.")
         if name == "github":
-            output("If GitHub reports HTTP 400 'Authorization header is badly formatted' despite a valid PAT, "
-                   "the shared OpenCode service may have started without the variable.")
-            output("Finish active OpenCode sessions, then run opencode service stop and "
-                   "opencode service start from the terminal containing the PAT.")
+            output("For HTTP 400 with a valid PAT, close other OpenCode sessions, then run "
+                   "opencode service stop; opencode service start; opencode mcp list "
+                   "in the terminal containing the PAT.")
     elif method == "none":
         output("No API key required for this local server.")
     elif method == "keyless":
@@ -108,8 +108,12 @@ def auth_instructions(name, method, output=print):
 
 def restart_service_with_consent(input_fn=input, output=print, run=subprocess.run):
     """Restart only after approval, inheriting the caller's existing token."""
-    if not os.environ.get("GITHUB_PERSONAL_ACCESS_TOKEN", "").strip():
+    token = os.environ.get("GITHUB_PERSONAL_ACCESS_TOKEN", "")
+    if not token.strip():
         return "TOKEN_NOT_PRESENT"
+    if token != token.strip() or any(char.isspace() for char in token):
+        output("GitHub PAT contains whitespace. Re-enter it using the secure command.")
+        return "INVALID_TOKEN_FORMAT"
     output("Restarting the shared OpenCode service may interrupt other OpenCode sessions.")
     if not yes("Stop and start the shared service from this terminal?", input_fn):
         return "SKIPPED"
@@ -132,9 +136,9 @@ def onboard(repo, home=None, project=None, input_fn=input, output=print, selecte
     check_global_target(home)
     existing = core.inventory(home, project)
     for item in existing:
-        output(f"MCP {item['scope']}: {item['name'] or '(unreadable)'} - {item['status']}")
+        output(f"Existing MCP: {item['name'] or '(unreadable)'}")
     if not existing:
-        output("No MCP configuration found in inspected sources.")
+        output("No existing MCPs found.")
     candidates = core.catalogue(repo)
     if selected is None:
         chosen = core.select(candidates, input_fn, output)
@@ -150,7 +154,6 @@ def onboard(repo, home=None, project=None, input_fn=input, output=print, selecte
     for candidate in chosen:
         key = candidate["id"]
         output(candidate["name"] + " - " + candidate["permissions"])
-        output("Source: " + (candidate.get("setup") or candidate.get("source") or "user supplied"))
         try:
             spec, method = provider_spec(candidate, input_fn, output)
             if not spec:
@@ -178,9 +181,7 @@ def onboard(repo, home=None, project=None, input_fn=input, output=print, selecte
             if plan.get("unchanged"):
                 status = "UNCHANGED"
             else:
-                output(f"Plan {plan['plan']}; MCP spec {plan['spec_sha256']}")
-                for change in plan["changes"]:
-                    output(str(change.get("file", "(file)")))
+                output("Global MCP configuration will be updated with a backup.")
                 if yes("Apply these global configuration changes?", input_fn):
                     status = core.apply_specs(repo, batch, plan["spec_sha256"], plan["plan"], home)
                 else:

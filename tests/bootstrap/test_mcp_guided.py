@@ -49,6 +49,20 @@ class GuidedTests(unittest.TestCase):
                              [["opencode", "service", "stop"], ["opencode", "service", "start"]])
             self.assertTrue(all("test-secret" not in str(call) for call in run.call_args_list))
 
+    def test_malformed_pat_never_restarts_service_or_leaks_value(self):
+        lines = []
+        with patch.dict(os.environ, {"GITHUB_PERSONAL_ACCESS_TOKEN": "test secret"}, clear=True):
+            result = guided.restart_service_with_consent(lambda _: "y", lines.append,
+                                                          lambda *a, **kw: self.fail("unexpected restart"))
+        self.assertEqual(result, "INVALID_TOKEN_FORMAT")
+        self.assertNotIn("test secret", " ".join(lines))
+
+    def test_github_instructions_use_masked_trimmed_input(self):
+        lines = []
+        guided.auth_instructions("github", "env:GITHUB_PERSONAL_ACCESS_TOKEN", lines.append)
+        self.assertIn('Read-Host -MaskInput "GitHub PAT").Trim()', " ".join(lines))
+        self.assertIn("opencode service stop", " ".join(lines))
+
     def test_service_restart_failure_is_reported(self):
         with patch.dict(os.environ, {"GITHUB_PERSONAL_ACCESS_TOKEN": "test-secret"}), \
                 patch.object(core, "opencode_executable", return_value="opencode"):

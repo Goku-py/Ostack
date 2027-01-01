@@ -33,7 +33,7 @@ On Linux and macOS use `python3` instead of `py -3`. The second command supplies
 | Firecrawl | Hosted MCP | OAuth, `FIRECRAWL_API_KEY`, or limited keyless access |
 | MarkItDown | Local pinned Python package via `uvx` | None |
 
-GitHub's hosted MCP may reject OpenCode OAuth with “does not support dynamic client registration.” Prefer a fine-grained personal access token with only the repository permissions you need. Create it at https://github.com/settings/personal-access-tokens and set `GITHUB_PERSONAL_ACCESS_TOKEN` securely in the terminal before launching OpenCode. In PowerShell 7 use `$env:GITHUB_PERSONAL_ACCESS_TOKEN = Read-Host -MaskInput "GitHub token"`. In Bash use `read -rs GITHUB_PERSONAL_ACCESS_TOKEN; export GITHUB_PERSONAL_ACCESS_TOKEN; echo`. If GitHub was previously configured for OAuth, rerun `install-ostack.py --mcp-only --mcp-select github` and choose the token option. Restart OpenCode from the same terminal and opt into the connection check. Token presence alone does not establish connectivity.
+GitHub's hosted MCP may reject OpenCode OAuth with “does not support dynamic client registration.” Prefer a fine-grained personal access token with only the repository permissions you need. Create it at https://github.com/settings/personal-access-tokens and set `GITHUB_PERSONAL_ACCESS_TOKEN` securely in the terminal before launching OpenCode. In PowerShell 7 use `$env:GITHUB_PERSONAL_ACCESS_TOKEN = (Read-Host -MaskInput "GitHub token").Trim()`. In Bash use `read -rs GITHUB_PERSONAL_ACCESS_TOKEN; export GITHUB_PERSONAL_ACCESS_TOKEN; echo`. If GitHub was previously configured for OAuth, rerun `install-ostack.py --mcp-only --mcp-select github` and choose the token option. Restart OpenCode from the same terminal and opt into the connection check. Token presence alone does not establish connectivity.
 
 ### GitHub HTTP 400 after a valid PAT
 
@@ -47,6 +47,14 @@ opencode service stop
 opencode service start
 opencode mcp list
 ```
+
+First set the PAT in the same terminal. A successful GitHub API token check
+only validates the token in that process. It does not establish which environment
+the OpenCode service uses. If the error persists, check that the managed GitHub
+entry uses `oauth: false` and an Authorization header of
+`Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}`, with no literal token. Do not
+print the resolved header. If the service still fails after a restart, the
+cause is unconfirmed; check the OpenCode version and GitHub token permissions.
 
 The installer can offer to stop and start the shared service when the
 GitHub PAT is present in its process. Approve only after finishing other

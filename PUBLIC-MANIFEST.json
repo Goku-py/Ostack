@@ -1,7 +1,7 @@
 {
   "algorithm": "SHA256 of UTF-8 sorted path TAB sha256 LF",
   "exclusion": "PUBLIC-MANIFEST.json excludes itself",
-  "revision": "914ddb67cac93bf0662cb3e557cdcc3a59f5c6da108d97e668b66c87f97875fa",
+  "revision": "45de8aad5e92f1392176bc48a5cb6842119288668a017695c0a46c0cfbaaeb28",
   "entries": [
     {
       "path": ".github/workflows/qualification.yml",
@@ -129,7 +129,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "3d9268a30c29cfc943bfb37005165d65af906df956907681b8720f7fd7a8c7a8"
+      "sha256": "33623a8c85bea27776a8f8f4aa16869fe994feba91278a5a50f738661880a6d6"
     },
     {
       "path": "adapters/claude-code/README.md",
@@ -237,7 +237,7 @@
     },
     {
       "path": "bootstrap/coordinator.py",
-      "sha256": "31c4a8ad9c6b99af8997a63e54b64340504b025546fb71b67cf2af4f10760000"
+      "sha256": "4f13cd4121f9a9530be027e1e11b62062a9805824b27734c897ed162cbb35e8b"
     },
     {
       "path": "bootstrap/dependencies.py",
@@ -249,7 +249,7 @@
     },
     {
       "path": "bootstrap/mcp_guided.py",
-      "sha256": "be29512964f91c7d4351f98d52a1e86de089716f8fed48df0f7dc7ee972c6063"
+      "sha256": "37d0cf66fc5e908a07761687930756d82ccd3b512e05884279b2b64cee9e0e7e"
     },
     {
       "path": "bootstrap/mcp_onboarding.py",
@@ -473,7 +473,7 @@
     },
     {
       "path": "docs/installation.md",
-      "sha256": "6fb398003f0e5fee7db9751635fe175db543b96b27eb612f9f38ec01b87e66ff"
+      "sha256": "a2604666c4d223212d2d56d3f7d7e05542d7d2514e3d7958e321c600a6bc419c"
     },
     {
       "path": "docs/mcp.md",
@@ -529,7 +529,7 @@
     },
     {
       "path": "install-ostack.py",
-      "sha256": "42282e4ef638421ca880567a4307fa843e293b4a41a48035ef07262bc2bc678c"
+      "sha256": "9b9aca1421a2a3fb88d764a6eb3376023e8d382114cd1f4fc72b07d81d40637d"
     },
     {
       "path": "install.py",
@@ -1081,7 +1081,7 @@
     },
     {
       "path": "tests/bootstrap/test_mcp_guided.py",
-      "sha256": "8b2400175239effd65a628da3b8fa471d9984442fda955767d557f4025b8c38d"
+      "sha256": "13afb42d0ef4f4b2809037204380235c22c943175d98835c4549d115f14ffaf2"
     },
     {
       "path": "tests/bootstrap/test_mcp_onboarding.py",
