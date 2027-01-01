@@ -35,6 +35,26 @@ On Linux and macOS use `python3` instead of `py -3`. The second command supplies
 
 GitHub's hosted MCP may reject OpenCode OAuth with “does not support dynamic client registration.” Prefer a fine-grained personal access token with only the repository permissions you need. Create it at https://github.com/settings/personal-access-tokens and set `GITHUB_PERSONAL_ACCESS_TOKEN` securely in the terminal before launching OpenCode. In PowerShell 7 use `$env:GITHUB_PERSONAL_ACCESS_TOKEN = Read-Host -MaskInput "GitHub token"`. In Bash use `read -rs GITHUB_PERSONAL_ACCESS_TOKEN; export GITHUB_PERSONAL_ACCESS_TOKEN; echo`. If GitHub was previously configured for OAuth, rerun `install-ostack.py --mcp-only --mcp-select github` and choose the token option. Restart OpenCode from the same terminal and opt into the connection check. Token presence alone does not establish connectivity.
 
+### GitHub HTTP 400 after a valid PAT
+
+If GitHub reports `Authorization header is badly formatted` while the PAT
+works with the GitHub API, the shared OpenCode service may have started
+before the environment variable was set. Finish active OpenCode work and
+close its windows. In the same terminal where the PAT is set, run
+
+```powershell
+opencode service stop
+opencode service start
+opencode mcp list
+```
+
+The installer can offer to stop and start the shared service when the
+GitHub PAT is present in its process. Approve only after finishing other
+OpenCode sessions, since restarting can interrupt them. If the token was
+set after the installer started, rerun MCP onboarding from that terminal.
+If the error persists, check `opencode mcp list --standalone` and
+`opencode mcp debug github`. Keep tokens and resolved headers private.
+
 The local recipes download packages and dependencies on first launch. Install missing `npx` or `uvx` using the linked official instructions, then rerun onboarding. Ostack does not silently install system packages. Review the displayed endpoints, commands, access and transaction before approving a batch. Existing MCPs and unrelated settings are preserved. Unsupported custom integrations require a reviewed HTTPS spec; other transports need manual provider-specific setup.
 
 For OAuth, the installer prints `opencode mcp auth NAME` and can start it with permission. For an API-key option, set the indicated environment variable securely before starting OpenCode from that terminal. For example, in PowerShell 7 use `$env:FIRECRAWL_API_KEY = Read-Host -MaskInput "API key"`. The configuration contains an environment reference, never the key. On Linux/macOS in Bash use `read -rs FIRECRAWL_API_KEY; export FIRECRAWL_API_KEY; echo`. Check the installer output for the corresponding variable and command.

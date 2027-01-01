@@ -104,6 +104,11 @@ only when you need a decision, permission, or secure authentication.
    tracked files or put them in command-line arguments. Report missing
    credentials as pending. If one sign-in fails, continue with the others
    and explain how to retry that server.
+   If a valid GitHub PAT still produces HTTP 400 with a badly formatted
+   Authorization header, check whether the shared OpenCode service inherited
+   the variable. After I finish active sessions and approve a restart, run
+   opencode service stop and opencode service start from the same terminal
+   containing the PAT. Recheck with opencode mcp list.
 
 7. Verify and report.
    Run the installer's static verification and the OpenCode preflight.
@@ -161,6 +166,23 @@ New installs use `%LOCALAPPDATA%\Ostack` on Windows and `$XDG_STATE_HOME/ostack`
 Preview `node pilots/v11-installer/bin/factory.mjs migrate --dry-run`, review the source, destination and file changes, then repeat with `--approve PLAN_SHA256` using the displayed plan hash. The migration preserves the legacy directory and records a rollback in the new state directory. For a project installation, add `--project PATH` to both commands. Run `verify` after migration. Keep the legacy directory until verification succeeds.
 
 ### Optional MCP configuration
+
+**GitHub HTTP 400 with a valid PAT?** OpenCode's shared background service
+may have started before `GITHUB_PERSONAL_ACCESS_TOKEN` was set. Finish
+active OpenCode sessions, then run these commands in the same PowerShell
+window where you set the token.
+
+```powershell
+opencode service stop
+opencode service start
+opencode mcp list
+```
+
+The installer offers this restart when the token is present in its
+environment. Restarting can interrupt other OpenCode sessions. If it still
+fails, try `opencode mcp list --standalone` and see the
+[recovery guide](docs/installation.md#github-http-400-after-a-valid-pat).
+Never share the token or resolved Authorization header.
 
 Run `py -3 install-ostack.py --mcp-only` on Windows or `python3 install-ostack.py --mcp-only` on Linux/macOS to select and configure global OpenCode MCPs without reinstalling Ostack. Add `--mcp-select playwright,github,context7,firecrawl,markitdown` to supply selections. The installer reviews the plan, gives authentication instructions and offers a native connection check. See the [installation guide](docs/installation.md#optional-mcps).
 

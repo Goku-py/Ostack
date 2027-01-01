@@ -1,7 +1,7 @@
 {
   "algorithm": "SHA256 of UTF-8 sorted path TAB sha256 LF",
   "exclusion": "PUBLIC-MANIFEST.json excludes itself",
-  "revision": "79b1f9494676491b19e1c0e07c9f3187e6166133f48a91cb1279a444abe6ff8f",
+  "revision": "914ddb67cac93bf0662cb3e557cdcc3a59f5c6da108d97e668b66c87f97875fa",
   "entries": [
     {
       "path": ".github/workflows/qualification.yml",
@@ -129,7 +129,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "64239e69358268038c34f4e6ab3d7658e79000b3eaabb2badfd7382c28182f39"
+      "sha256": "3d9268a30c29cfc943bfb37005165d65af906df956907681b8720f7fd7a8c7a8"
     },
     {
       "path": "adapters/claude-code/README.md",
@@ -249,7 +249,7 @@
     },
     {
       "path": "bootstrap/mcp_guided.py",
-      "sha256": "b872082b794aa7025aef55c78a97695d1bd9a0553062df5fe7e88785502a0efb"
+      "sha256": "be29512964f91c7d4351f98d52a1e86de089716f8fed48df0f7dc7ee972c6063"
     },
     {
       "path": "bootstrap/mcp_onboarding.py",
@@ -473,7 +473,7 @@
     },
     {
       "path": "docs/installation.md",
-      "sha256": "806e1b4c42f719d6cd6cfc6fc8037b4990cb583044e858d29ec4296fefe1d94d"
+      "sha256": "6fb398003f0e5fee7db9751635fe175db543b96b27eb612f9f38ec01b87e66ff"
     },
     {
       "path": "docs/mcp.md",
@@ -529,7 +529,7 @@
     },
     {
       "path": "install-ostack.py",
-      "sha256": "dc9b0dffc1b39a4eb0744d99e89cd731e4bb43ca0230f10b5cdee1d3edf38ed3"
+      "sha256": "42282e4ef638421ca880567a4307fa843e293b4a41a48035ef07262bc2bc678c"
     },
     {
       "path": "install.py",
@@ -1081,7 +1081,7 @@
     },
     {
       "path": "tests/bootstrap/test_mcp_guided.py",
-      "sha256": "46ce31434a01549389cc2022525a7889ab2fa3d945eb86b62a2047efd2fcdd43"
+      "sha256": "8b2400175239effd65a628da3b8fa471d9984442fda955767d557f4025b8c38d"
     },
     {
       "path": "tests/bootstrap/test_mcp_onboarding.py",

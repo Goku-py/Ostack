@@ -93,12 +93,38 @@ def auth_instructions(name, method, output=print):
         output("Linux/macOS shell: read -rs " + variable + "; export " + variable + "; echo")
         output("Key present in this process: " + ("yes" if os.environ.get(variable) else "no"))
         output("Never paste the key into chat or commit it. Restart OpenCode from this terminal.")
+        if name == "github":
+            output("If GitHub reports HTTP 400 'Authorization header is badly formatted' despite a valid PAT, "
+                   "the shared OpenCode service may have started without the variable.")
+            output("Finish active OpenCode sessions, then run opencode service stop and "
+                   "opencode service start from the terminal containing the PAT.")
     elif method == "none":
         output("No API key required for this local server.")
     elif method == "keyless":
         output("Firecrawl keyless access is limited. Some tools require OAuth or an API key.")
     else:
         output("Follow the provider's authentication instructions; OpenCode OAuth may not be supported.")
+
+
+def restart_service_with_consent(input_fn=input, output=print, run=subprocess.run):
+    """Restart only after approval, inheriting the caller's existing token."""
+    if not os.environ.get("GITHUB_PERSONAL_ACCESS_TOKEN", "").strip():
+        return "TOKEN_NOT_PRESENT"
+    output("Restarting the shared OpenCode service may interrupt other OpenCode sessions.")
+    if not yes("Stop and start the shared service from this terminal?", input_fn):
+        return "SKIPPED"
+    executable = core.opencode_executable()
+    if not executable:
+        return "UNAVAILABLE"
+    try:
+        for action in ("stop", "start"):
+            result = run([str(executable), "service", action], capture_output=True,
+                         encoding="utf-8", errors="replace", timeout=60, check=False)
+            if result.returncode:
+                return "FAILED_" + action.upper()
+        return "RESTARTED"
+    except (OSError, subprocess.SubprocessError):
+        return "RESTART_FAILED"
 
 
 def onboard(repo, home=None, project=None, input_fn=input, output=print, selected=None):
@@ -167,6 +193,11 @@ def onboard(repo, home=None, project=None, input_fn=input, output=print, selecte
         if status not in ("APPLIED", "UNCHANGED"):
             continue
         auth_instructions(spec["name"], method, output)
+        if key == "github" and method == "env:GITHUB_PERSONAL_ACCESS_TOKEN" and home is None:
+            restart = restart_service_with_consent(input_fn, output)
+            output("Shared OpenCode service: " + restart)
+            if restart in ("FAILED_START", "RESTART_FAILED"):
+                output("Check opencode service status and start it from the terminal containing the PAT.")
         if method == "oauth" and home is None:
             output("Browser sign-in can grant account access.")
             if yes("Start OAuth for " + spec["name"] + " now?", input_fn):

@@ -35,6 +35,27 @@ class GuidedTests(unittest.TestCase):
         self.assertEqual(result["selections"][0]["status"], "APPLIED")
         self.assertEqual(result["selections"][0]["connectivity"], "UNVERIFIED")
 
+    def test_service_restart_requires_token_and_consent(self):
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(guided.restart_service_with_consent(), "TOKEN_NOT_PRESENT")
+        with patch.dict(os.environ, {"GITHUB_PERSONAL_ACCESS_TOKEN": "test-secret"}), \
+                patch.object(core, "opencode_executable", return_value="opencode"), \
+                patch.object(guided.subprocess, "run") as run:
+            self.assertEqual(guided.restart_service_with_consent(lambda _: "n", lambda _: None, run), "SKIPPED")
+            run.assert_not_called()
+            run.return_value.returncode = 0
+            self.assertEqual(guided.restart_service_with_consent(lambda _: "y", lambda _: None, run), "RESTARTED")
+            self.assertEqual([call.args[0] for call in run.call_args_list],
+                             [["opencode", "service", "stop"], ["opencode", "service", "start"]])
+            self.assertTrue(all("test-secret" not in str(call) for call in run.call_args_list))
+
+    def test_service_restart_failure_is_reported(self):
+        with patch.dict(os.environ, {"GITHUB_PERSONAL_ACCESS_TOKEN": "test-secret"}), \
+                patch.object(core, "opencode_executable", return_value="opencode"):
+            def run(args, **kwargs):
+                return type("Result", (), {"returncode": int(args[-1] == "start")})()
+            self.assertEqual(guided.restart_service_with_consent(lambda _: "y", lambda _: None, run), "FAILED_START")
+
     def test_github_defaults_to_pat_and_never_reads_token(self):
         spec, method = guided.provider_spec({"id": "github"}, lambda _: "", lambda _: None)
         self.assertEqual(method, "env:GITHUB_PERSONAL_ACCESS_TOKEN")
