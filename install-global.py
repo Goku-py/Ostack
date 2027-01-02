@@ -3,9 +3,12 @@ import argparse
 import json
 from pathlib import Path
 import shutil
+import os
+import stat
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 
@@ -43,6 +46,33 @@ def clone(destination, tag=None):
     return run(['git', 'rev-parse', 'HEAD'], cwd=destination, capture=True).stdout.strip()
 
 
+def remove_temporary(directory):
+    """Remove only our temporary checkout, including Windows read-only Git files."""
+    root = directory.resolve()
+
+    def retry_readonly(function, path, exc_info):
+        error = exc_info[1]
+        target = Path(path)
+        if (not isinstance(error, PermissionError) or target.is_symlink()
+                or not target.resolve().is_relative_to(root)
+                or function not in (os.unlink, os.remove, os.rmdir)):
+            raise error
+        os.chmod(target, stat.S_IREAD | stat.S_IWRITE)
+        function(path)
+
+    for attempt in range(3):
+        try:
+            shutil.rmtree(directory, onerror=retry_readonly)
+            if directory.exists():
+                raise RuntimeError('Temporary checkout still exists: ' + str(directory))
+            return
+        except PermissionError:
+            if attempt == 2:
+                raise
+            # Windows may briefly retain a handle after Git exits.
+            time.sleep(0.25 * (attempt + 1))
+
+
 def install(args):
     if not shutil.which('git'):
         raise RuntimeError('Git is required')
@@ -75,9 +105,7 @@ def install(args):
         run(command, cwd=checkout)
     finally:
         # Only remove the private directory created by this invocation.
-        shutil.rmtree(temporary)
-        if temporary.exists():
-            raise RuntimeError('Temporary checkout cleanup failed: ' + str(temporary))
+        remove_temporary(temporary)
         print('Temporary checkout removed:', temporary, flush=True)
 
 

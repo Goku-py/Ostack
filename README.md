@@ -22,6 +22,8 @@ On macOS or Linux use `curl -fsSL https://raw.githubusercontent.com/Goku-py/Osta
 
 The bootstrap selects the latest published release or falls back to the default branch if no release exists or the release lacks the global installer. It prints the resolved commit and removes only its own temporary directory. Global definitions, skills and rollback backups remain. It does not update any project checkout. Use `--replace-legacy` only for a reviewed legacy migration and `--replace-default` only if you intend to replace a custom default.
 
+On Windows, cleanup retries transient permission errors and clears the read-only attribute on files in the temporary checkout when deletion requires it. If cleanup still fails, the command reports failure and the temporary path. Installation may already have completed. Inspect that path and the backup journal before retrying. The bootstrap never removes older temporary directories automatically.
+
 Start the host in **your actual project directory** after installation. No Ostack checkout is required. Existing project-level agent definitions can override global settings and may need separate review.
 
 ## Alternative coding-agent setup

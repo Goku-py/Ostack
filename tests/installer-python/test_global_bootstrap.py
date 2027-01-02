@@ -3,6 +3,7 @@ from pathlib import Path
 import tempfile
 import subprocess
 import os
+import stat
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -69,6 +70,39 @@ class GlobalBootstrapTests(unittest.TestCase):
                 bootstrap.install(self.args(False))
             self.assertEqual(tags, ['v1', None])
             self.assertNotIn('--apply', run.call_args.args[0])
+            self.assertFalse(private.exists())
+
+    def test_cleanup_removes_readonly_git_pack_and_preserves_sibling(self):
+        with tempfile.TemporaryDirectory() as parent:
+            parent = Path(parent)
+            private = parent / 'private'
+            pack = private / '.git/objects/pack/pack-test.idx'
+            pack.parent.mkdir(parents=True)
+            pack.write_bytes(b'fixture')
+            os.chmod(pack, stat.S_IREAD)
+            sibling = parent / 'keep.txt'
+            sibling.write_text('keep', encoding='utf8')
+            bootstrap.remove_temporary(private)
+            self.assertFalse(private.exists())
+            self.assertEqual(sibling.read_text(encoding='utf8'), 'keep')
+
+    def test_cleanup_retries_transient_permission_error(self):
+        with tempfile.TemporaryDirectory() as parent:
+            private = Path(parent) / 'private'
+            private.mkdir()
+            original = bootstrap.shutil.rmtree
+            calls = []
+
+            def remove(path, **kwargs):
+                calls.append(path)
+                if len(calls) == 1:
+                    raise PermissionError('temporary handle')
+                original(path, **kwargs)
+
+            with patch.object(bootstrap.shutil, 'rmtree', side_effect=remove), \
+                 patch.object(bootstrap.time, 'sleep'):
+                bootstrap.remove_temporary(private)
+            self.assertEqual(len(calls), 2)
             self.assertFalse(private.exists())
 
     @unittest.skipUnless(os.environ.get('OSTACK_TEST_REAL_GIT_CLONE') == '1',
