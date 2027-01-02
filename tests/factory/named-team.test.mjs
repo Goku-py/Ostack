@@ -23,6 +23,20 @@ test('named team is complete and delegates without fixed model or worker limits'
   assert.equal(effectiveEffect(native('factory-reviewer').permissions, 'edit', 'src/file.js'), 'deny')
 })
 
+test('read-only agents can inspect git and request approval without blanket shell access', () => {
+  for (const id of ['engineering-manager', 'research', 'factory-reviewer']) {
+    const rules = native(id).permissions
+    for (const command of ['git status --short', 'git rev-parse --show-toplevel'])
+      assert.equal(effectiveEffect(rules, 'shell', command), 'allow')
+    assert.equal(effectiveEffect(rules, 'shell', 'node benchmarks/verified-delivery.mjs'), 'ask')
+    assert.equal(effectiveEffect(rules, 'edit', 'src/file.js'), 'deny')
+  }
+  assert.equal(effectiveEffect(native('factory-reviewer').permissions, 'subagent', 'executor'), 'deny')
+  const reviewer = readFileSync(new URL('../../.opencode/agents/factory-reviewer.md', import.meta.url), 'utf8')
+  assert.match(reviewer, /This role cannot launch subagents/)
+  assert.match(reviewer, /include prompt as well as sessionID/)
+})
+
 test('omitted limits allow all independent callbacks and dependencies still gate work', async () => {
   const tasks = Array.from({ length: 40 }, (_, i) => ({ id: `t${i}`, actor: `a${i}`,
     role: 'builder', specialty: 'fixture', objective: 'Test', dependsOn: [],

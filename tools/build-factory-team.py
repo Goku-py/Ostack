@@ -22,11 +22,19 @@ def render(agent, roster):
     rules += [('subagent', '*', 'deny')]
     if can_coordinate:
         rules += [('subagent', target, 'allow') for target in targets]
-    rules += [('shell', '*', 'ask'), ('shell', 'node --test *', 'allow'),
-              ('shell', 'npm test', 'allow'), ('shell', 'npm run build', 'allow'),
-              ('shell', 'git status', 'allow'), ('shell', 'git diff *', 'allow')]
-    if not writable:
-        rules += [('shell', '*', 'deny'), ('shell', 'git status', 'allow'), ('shell', 'git diff *', 'allow')]
+    # Other commands require host approval, including in read-only roles.
+    rules += [('shell', '*', 'ask')]
+    if writable:
+        rules += [('shell', 'node --test *', 'allow'), ('shell', 'npm test', 'allow'),
+                  ('shell', 'npm run build', 'allow')]
+    rules += [('shell', command, 'allow') for command in
+              ('git status', 'git status --short', 'git status --short --branch',
+               'git rev-parse --show-toplevel', 'git diff *')]
+    delegation = (
+        'Delegate independent ready work using the host subagent tool. Give each child a unique task ID, objective, allowed paths and required proof. Start newly ready work immediately and collect results. Keep one writer per overlapping path.'
+        if can_coordinate else
+        'Perform the independent review yourself. This role cannot launch subagents. Report evidence and blocked checks to the parent.'
+    )
     lines = ['---', 'name: ' + agent['id'], 'description: ' + json.dumps(agent['description']),
              'mode: ' + ('subagent' if agent.get('worker') else 'all'), 'permissions:']
     for action, resource, effect in rules:
@@ -34,7 +42,9 @@ def render(agent, roster):
     lines += ['---', '# ' + agent['name'], '', agent['brief'], '',
               '## Operating procedure', '',
               'Read the request and relevant project instructions. Establish scope, dependencies, ownership, acceptance criteria and evidence. Ask the owner only for missing consequential decisions.', '',
-              'Delegate independent ready work concurrently using the host subagent tool. Give each child a unique task ID, objective, allowed paths, dependencies and required proof. Start newly ready work immediately. Keep one writer per overlapping path. Do not wait for unrelated children. Use as many child instances as the task needs; there is no Ostack worker, model, token, cost or retry quota. The user can set limits. Respect host/provider limits and permission denials. Never delegate a denied action or use a child to exceed your authority.', '',
+              delegation, '',
+              'When calling OpenCode subagent, include agent, description and a complete prompt. When continuing a session, include prompt as well as sessionID. Correct missing fields after validation errors. A session ID alone does not prove simultaneous execution.', '',
+              'Do not wait for unrelated children. Use as many independent child instances as needed within host capabilities. Never delegate a denied action or use a child to exceed your authority. Read-only roles must not edit files. Request approval for commands not explicitly permitted and report checks as blocked if approval is denied.', '',
               'Collect actual child results and record their session IDs when available. Verify the exact candidate with a fresh reviewer, reproduce blocking findings, repair through the owner and recheck. Escalate sensitive changes and unavailable mandatory checks. Never claim a launch, test or merge that did not occur.', '',
               'Use the global ostack-factory skill when available. If the host cannot delegate, report that limitation and use an authorized sequential fallback with independent human review. Model selection remains with the user and host.', '']
     return '\n'.join(lines)

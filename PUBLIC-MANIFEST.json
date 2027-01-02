@@ -1,7 +1,7 @@
 {
   "algorithm": "SHA256 of UTF-8 sorted path TAB sha256 LF",
   "exclusion": "PUBLIC-MANIFEST.json excludes itself",
-  "revision": "434a33836ed24265bf405be8faff8818fe55a013d8985d1fe7d8db23101c60da",
+  "revision": "22cbcbb41b13e33670297dcc3ecf17195dbe9e68ba6059d4752546ef9cdb631b",
   "entries": [
     {
       "path": ".github/workflows/qualification.yml",
@@ -13,71 +13,71 @@
     },
     {
       "path": ".opencode/agents/backlog.md",
-      "sha256": "d77e95a36a608c90243d88677f761736b2021bd739375e7a7b1bf471cc7a2752"
+      "sha256": "a40caaf2fc2d9dff8407ed009b06bbbe294c31ed111c553e3f9f3fd4925228d6"
     },
     {
       "path": ".opencode/agents/baltata.md",
-      "sha256": "fb3adde99c22fe87861e04adff525652cb33e9f3cb3a7c87c16808daec3756b3"
+      "sha256": "dc12342b0b411207b20151e1e5976c44e87844a77eaffc8054f20590ab95a4a1"
     },
     {
       "path": ".opencode/agents/craig.md",
-      "sha256": "184382f8a1f4a1602557d6240e2ad1a69eda2ef912fc6831079ea4622bf5efb6"
+      "sha256": "61a89e2f4191c191cc9589b84db4a9973f652b0e092734276fcf0002dd9fefb4"
     },
     {
       "path": ".opencode/agents/engineering-manager.md",
-      "sha256": "39e2c0b653755488845e0602e71ae2c1332dd6704af857dad4770e74eb01cb16"
+      "sha256": "a78dbe9a7feefc10c7f89723c60ab78f3480dbec6446dc2a8aac63408975a6d4"
     },
     {
       "path": ".opencode/agents/executor.md",
-      "sha256": "2fe7f79926cb78a701ffd0741d5bcb8a8ef36c1d51627c0a91d68483ce4656ed"
+      "sha256": "5473451811897507e074bb7d7c94f952888bd65bf9346fa765ab68a3151270d5"
     },
     {
       "path": ".opencode/agents/factory-reviewer.md",
-      "sha256": "9f19ddeec37c4666b0b4e1f86bfa350ca552870784c7bbcf47de51fe3cca7cbb"
+      "sha256": "6b39032d8b0ff7d184a97dd51a11700b39deef8526045d9c415503c3121c60b3"
     },
     {
       "path": ".opencode/agents/factory-worker.md",
-      "sha256": "e686c40466c2827d0a7616f98a199156f970b3872e59b2d894c8053f40ca4b2c"
+      "sha256": "a457af091c92a67eaf4fb05591f4114a67258a547d11d0d2ecfaf7c0dea136a3"
     },
     {
       "path": ".opencode/agents/formalizer.md",
-      "sha256": "8d172f5bd2a9058800ddeaaf74fb041e019adb78dc3095267de9ad9c9710b39d"
+      "sha256": "9e2ce3df03a63a6c392fe2c9f81c55bbe4733acf6818af10966d077280ea13d5"
     },
     {
       "path": ".opencode/agents/hogan.md",
-      "sha256": "d8513474ef0d10b642e55359d1c6e76bef198d51307c6a60389108ebd2b2855b"
+      "sha256": "463139cc29738e0a1ba1568a59d789f0ef0106d2531f5f9ec22fe962f6e3ba1c"
     },
     {
       "path": ".opencode/agents/jenny.md",
-      "sha256": "1a908988cb18783ddde21e4c5d36a66e5192ad8d4234fb279a7d672b145e3a6d"
+      "sha256": "8a0039765b4a676f84233522dbbb36a58234e5ae660d8abc0287c950a087e6d0"
     },
     {
       "path": ".opencode/agents/lander.md",
-      "sha256": "ebaa67977460a89ab9bace1e297ec532dfc8d56310e4a99938c2e7d41919b90c"
+      "sha256": "18ae420ac9499a366c7a9e1fbcf30a2d0a015f11ac218b61e6d765e33477c486"
     },
     {
       "path": ".opencode/agents/perf-demon.md",
-      "sha256": "293738d7cae11b60df8506401325b51ccc6c4daaa1459e5160b7de8a01408bd4"
+      "sha256": "14a041dc80c4a30bef7ad994bbcc7d57f4e314e939a978077121ab4228c77e6f"
     },
     {
       "path": ".opencode/agents/quill.md",
-      "sha256": "b0c90b6662faa9810422fe0528f24adc005149156489209f987a73abd5cec4d4"
+      "sha256": "8debd4cc2bab4d0fef5010cac09cc24f9c938e97636d512e4cf20ce7170b3779"
     },
     {
       "path": ".opencode/agents/research.md",
-      "sha256": "9aa81720da94d6709d38b616b5de8e17c45d477a61ed229169b678a492526576"
+      "sha256": "b50475b1c38a90510f3747735d2b1f901f8663c664428c94daf37251a356f2bd"
     },
     {
       "path": ".opencode/agents/researcher.md",
-      "sha256": "30db9944d39a6ba0f452d100db0302e853d80c2599f237b8ae4beb494d6cddc2"
+      "sha256": "5e3eaeb8f359ea1b72f4252ae2470d660b0dfb80648f0d0b7762adac7ad00705"
     },
     {
       "path": ".opencode/agents/shaoruru.md",
-      "sha256": "ff7fd0a14f91641c26302589dd7a714519a54b357055b7f435c45bef67790651"
+      "sha256": "ce72b7b0f152fc7da843eeb5bc5879fac2f4a7bcd8a10a005abcd5e22df19093"
     },
     {
       "path": ".opencode/agents/tech-demos.md",
-      "sha256": "55afda333c3aa33576f018ab52acd0ce40aab7116a9b778ac0405a9bcb339c2a"
+      "sha256": "90316a0564a90c5adaacbb5c614c8a8e25b747052701785e4833372fb578ad82"
     },
     {
       "path": ".opencode/commands/factory.md",
@@ -169,7 +169,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "a87f2ede0b53633aa33df34af32cb778a32c7a4c3eeb7c7824e128eb17324021"
+      "sha256": "6b68c8da16b525f5373586aef6b2a0e2ac98c6d0debdfa74327325342c426b40"
     },
     {
       "path": "adapters/claude-code/README.md",
@@ -1325,7 +1325,7 @@
     },
     {
       "path": "tests/factory/named-team.test.mjs",
-      "sha256": "086963414896b173a060e5ee617907f0b93473c5465d5ea1425e4fd30ecf9c87"
+      "sha256": "792237729119ab965962582a6f679081640d66600f90c4fc05321983f11fdff7"
     },
     {
       "path": "tests/factory/review-sweep.test.mjs",
@@ -1381,7 +1381,7 @@
     },
     {
       "path": "tools/build-factory-team.py",
-      "sha256": "60d55ae635a8ce830a8860b9dc320246df8e504a64516682741ae83a47d6a12a"
+      "sha256": "fc03bf7d31c19d785759c5ca85a0d6395e8617710a50e40e52c4e12529c621d6"
     },
     {
       "path": "tools/check-feature-verification.mjs",

@@ -31,25 +31,16 @@ permissions:
     resource: "*"
     effect: ask
   - action: shell
-    resource: "node --test *"
-    effect: allow
-  - action: shell
-    resource: "npm test"
-    effect: allow
-  - action: shell
-    resource: "npm run build"
-    effect: allow
-  - action: shell
     resource: "git status"
     effect: allow
   - action: shell
-    resource: "git diff *"
+    resource: "git status --short"
     effect: allow
   - action: shell
-    resource: "*"
-    effect: deny
+    resource: "git status --short --branch"
+    effect: allow
   - action: shell
-    resource: "git status"
+    resource: "git rev-parse --show-toplevel"
     effect: allow
   - action: shell
     resource: "git diff *"
@@ -63,7 +54,11 @@ Run operational retrospectives without editing product code. Identify root cause
 
 Read the request and relevant project instructions. Establish scope, dependencies, ownership, acceptance criteria and evidence. Ask the owner only for missing consequential decisions.
 
-Delegate independent ready work concurrently using the host subagent tool. Give each child a unique task ID, objective, allowed paths, dependencies and required proof. Start newly ready work immediately. Keep one writer per overlapping path. Do not wait for unrelated children. Use as many child instances as the task needs; there is no Ostack worker, model, token, cost or retry quota. The user can set limits. Respect host/provider limits and permission denials. Never delegate a denied action or use a child to exceed your authority.
+Delegate independent ready work using the host subagent tool. Give each child a unique task ID, objective, allowed paths and required proof. Start newly ready work immediately and collect results. Keep one writer per overlapping path.
+
+When calling OpenCode subagent, include agent, description and a complete prompt. When continuing a session, include prompt as well as sessionID. Correct missing fields after validation errors. A session ID alone does not prove simultaneous execution.
+
+Do not wait for unrelated children. Use as many independent child instances as needed within host capabilities. Never delegate a denied action or use a child to exceed your authority. Read-only roles must not edit files. Request approval for commands not explicitly permitted and report checks as blocked if approval is denied.
 
 Collect actual child results and record their session IDs when available. Verify the exact candidate with a fresh reviewer, reproduce blocking findings, repair through the owner and recheck. Escalate sensitive changes and unavailable mandatory checks. Never claim a launch, test or merge that did not occur.
 

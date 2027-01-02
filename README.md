@@ -69,6 +69,14 @@ Use the global `ostack-factory` skill in Codex or Claude Code. For Codex, ask it
 
 ## Verification and measurements
 
+### OpenCode audit troubleshooting
+
+Start OpenCode in the intended project directory. For example, in PowerShell use `Set-Location C:\Users\Administrator\Ostack` to audit Ostack itself. Running from the home directory can cause the agent to inspect a different project.
+
+Read-only agents can inspect common Git status commands. Other shell commands require approval. Noninteractive `opencode run` may automatically reject permission requests. Use the interactive `opencode` session to review a requested command, or run a trusted benchmark yourself from the project directory. Do not grant blanket shell access to remove the prompt.
+
+If a subagent continuation reports `prompt: Missing key`, the host rejected the tool call. The agent should retry with a complete prompt and the session ID. Session completion alone does not establish overlapping execution. Record host timestamps or a trace to verify overlap.
+
 Run `python3 tools/build-factory-team.py --check` and `npm test` from the source checkout. Tests validate local contracts and generated files. Synthetic callbacks and Node processes do not establish live AI throughput. Record real workload, host, model, concurrency, samples, failures, cost and variability before reporting performance improvements. If a measurement is unavailable, say so.
 
 Run `npm run benchmark:delegation` for the visual, performance and accessibility fixtures. Chrome is required for the browser checks. See [benchmark methods, raw evidence and limitations](docs/delegation-benchmarks.md). The performance fixture uses simulated I/O and does not measure native model throughput.
