@@ -2,7 +2,29 @@
 
 Ostack installs a named, portable software-factory team into your coding tools. Its active OpenCode entry point is `engineering-manager`. Codex and Claude Code receive native custom-agent definitions and the same global skill when selected. The host controls actual permissions, model access and concurrency.
 
-## One-time adaptive setup
+## Global installation without a local repository
+
+The GitHub repository is the distribution source. You do not need to clone it or keep an Ostack project on your machine. The bootstrap downloads into a private OS temporary directory, installs global configuration, then removes that temporary checkout on success or failure. It never deletes an existing checkout.
+
+On Windows, preview the OpenCode installation with
+
+```powershell
+irm https://raw.githubusercontent.com/Goku-py/Ostack/main/install-global.py | py -3 - --platform opencode
+```
+
+After reviewing the source and preview, apply it with
+
+```powershell
+irm https://raw.githubusercontent.com/Goku-py/Ostack/main/install-global.py | py -3 - --platform opencode --apply
+```
+
+On macOS or Linux use `curl -fsSL https://raw.githubusercontent.com/Goku-py/Ostack/main/install-global.py | python3 - --platform opencode` for preview and add `--apply` after `opencode` to install. Select `--platform codex` or `--platform claude` instead, or repeat `--platform` for multiple hosts. Omitting the option detects installed host executables. Git and Python 3 are required. These commands execute the downloaded bootstrap, so review [its source](install-global.py) first.
+
+The bootstrap selects the latest published release or falls back to the default branch if no release exists or the release lacks the global installer. It prints the resolved commit and removes only its own temporary directory. Global definitions, skills and rollback backups remain. It does not update any project checkout. Use `--replace-legacy` only for a reviewed legacy migration and `--replace-default` only if you intend to replace a custom default.
+
+Start the host in **your actual project directory** after installation. No Ostack checkout is required. Existing project-level agent definitions can override global settings and may need separate review.
+
+## Alternative coding-agent setup
 
 Paste this into a coding agent with terminal access. It can adapt to the operating system and installed hosts. The repository is temporary and is removed after setup, including on failure.
 

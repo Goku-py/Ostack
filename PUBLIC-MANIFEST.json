@@ -1,7 +1,7 @@
 {
   "algorithm": "SHA256 of UTF-8 sorted path TAB sha256 LF",
   "exclusion": "PUBLIC-MANIFEST.json excludes itself",
-  "revision": "22cbcbb41b13e33670297dcc3ecf17195dbe9e68ba6059d4752546ef9cdb631b",
+  "revision": "de3acf50631d479a22b3261723073a98b42c8e007e43d355b2226d711b3eb508",
   "entries": [
     {
       "path": ".github/workflows/qualification.yml",
@@ -169,7 +169,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "6b68c8da16b525f5373586aef6b2a0e2ac98c6d0debdfa74327325342c426b40"
+      "sha256": "8ddc7be0829d3b512ebe377c3aceae5a7b52835c21ddb76027efcff7fbc392c9"
     },
     {
       "path": "adapters/claude-code/README.md",
@@ -714,6 +714,10 @@
     {
       "path": "factory-team/team.json",
       "sha256": "23eec0b6bcfd6f1724355e5b59e4b807e996898183280513bcd9051540227de1"
+    },
+    {
+      "path": "install-global.py",
+      "sha256": "e6c5270d5024924a146f0a4bef54ba6385df08fb078407ede814ea93a8c496b8"
     },
     {
       "path": "install-ostack.py",
@@ -1334,6 +1338,10 @@
     {
       "path": "tests/installer-python/test_factory_setup.py",
       "sha256": "e1387953e163b5d0a7e57a44efde291cd3bd53361e9f9212a564ed57855f44cd"
+    },
+    {
+      "path": "tests/installer-python/test_global_bootstrap.py",
+      "sha256": "880e74c0fe9df200325b1fc83d5b41efd8bdb93cfbdb0ea889b4f99294eda831"
     },
     {
       "path": "tests/installer-python/test_install.py",
