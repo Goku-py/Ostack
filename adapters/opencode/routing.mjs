@@ -1,8 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { FACTORY_AGENT_IDS } from './team.mjs';
+import { TEAM_IDS } from '../../factory-team/roster.mjs';
 
-export { FACTORY_AGENT_IDS as AGENT_IDS };
+export { TEAM_IDS as AGENT_IDS };
+const activeIds = Object.freeze({
+  lead: 'engineering-manager', 'factory-builder': 'executor', 'factory-verifier': 'factory-reviewer',
+  'factory-gardener': 'jenny', 'factory-research-engineer': 'research',
+  'factory-design-engineer': 'formalizer', 'factory-systems-architect': 'researcher',
+  'factory-performance-engineer': 'perf-demon'
+});
 export const PSTACK_WRAPPERS = Object.freeze([
   'factory-pstack-discovery', 'factory-pstack-orchestration',
   'factory-pstack-design', 'factory-pstack-architecture',
@@ -30,8 +36,9 @@ const automatic = ids => {
 };
 const load = (core, selected) => unique([...core, ...selected.map(id => byId.get(id).wrapper)]);
 function stage(id, agent, core, selected, gate) {
-  if (!FACTORY_AGENT_IDS.includes(agent)) throw new Error(`Unknown agent: ${agent}`);
-  return { id, agent, skills: load(core, selected), selectedPstackSkills: unique(selected), gate };
+  const active = activeIds[agent] ?? agent;
+  if (!TEAM_IDS.includes(active)) throw new Error(`Unknown agent: ${active}`);
+  return { id, agent: active, skills: load(core, selected), selectedPstackSkills: unique(selected), gate };
 }
 
 /** Recommendations only: no session, shell, network, approval or write authorization. */
@@ -120,7 +127,7 @@ export function routeTask(input) {
   return {
     kind, skills: unique(stages.flatMap(item => item.skills)),
     selectedPstackSkills: unique(stages.flatMap(item => item.selectedPstackSkills)),
-    specialists: unique(stages.map(item => item.agent).filter(id => ['factory-research-engineer','factory-design-engineer','factory-systems-architect','factory-performance-engineer'].includes(id))),
+    specialists: unique(stages.map(item => item.agent).filter(id => ['research','formalizer','researcher','perf-demon'].includes(id))),
     references: unique(references), stages, manualSkills,
     limitations: ['Routing is a recommendation from declared task facts, not a classifier, authorization or dispatcher.', 'Load only the assigned stage skills and selected catalog items. Record fallback to the reviewed local SKILL.md when native loading is unavailable.', 'Preserve approval, capability, scope, independent review and revision gates; do not add sessions merely to satisfy a skill suggestion.'],
   };

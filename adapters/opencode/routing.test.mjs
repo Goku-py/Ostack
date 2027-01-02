@@ -38,9 +38,9 @@ test('routine quick change uses no optional specialist or learning ritual', () =
   const result = routeTask({kind:'quick'});
   assert.deepEqual(result.specialists,[]);
   assert.deepEqual(result.stages.map(item=>item.id),['understand-and-route','build','verification']);
-  assert.equal(stage(result,'understand-and-route').agent,'lead');
-  assert.equal(stage(result,'build').agent,'factory-builder');
-  assert.equal(stage(result,'verification').agent,'factory-verifier');
+  assert.equal(stage(result,'understand-and-route').agent,'engineering-manager');
+  assert.equal(stage(result,'build').agent,'executor');
+  assert.equal(stage(result,'verification').agent,'factory-reviewer');
   assert.equal(result.selectedPstackSkills.includes('arena'),false);
   assert.equal(result.selectedPstackSkills.includes('reflect'),false);
   assert.deepEqual(routeTask({kind:'quick',implement:false}).stages.map(item=>item.id),['understand-and-route']);
@@ -48,12 +48,12 @@ test('routine quick change uses no optional specialist or learning ritual', () =
 
 test('creative route coordinates research, materially distinct design, independent concept critique and approval', () => {
   const result = routeTask({kind:'creative', ambiguous:true, research:true});
-  assert.deepEqual(result.specialists,['factory-research-engineer','factory-design-engineer']);
+  assert.deepEqual(result.specialists,['research','formalizer']);
   const stages = result.stages.map(item=>item.id);
   assert.deepEqual(stages,['understand-and-route','research','creative-directions','concept-critique','creative-approval','build','verification']);
   has(stage(result,'creative-directions').skills,'factory-design','factory-design-references','factory-pstack-design');
   has(stage(result,'creative-directions').selectedPstackSkills,'arena','principle-experience-first','principle-exhaust-the-design-space');
-  assert.equal(stage(result,'concept-critique').agent,'factory-verifier');
+  assert.equal(stage(result,'concept-critique').agent,'factory-reviewer');
   assert.match(stage(result,'build').gate,/approved-creative-brief/);
   assert.ok(stage(result,'verification').gate.includes('exact-candidate'));
   assert.ok(!routeTask({kind:'creative',implement:false}).stages.some(item=>item.id==='build'));
@@ -72,7 +72,7 @@ test('bug routing uses focused root-cause and behavior checks without unrelated 
 
 test('architecture challenge remains read-only by default; repeat failures challenge the premise', () => {
   const result = routeTask({kind:'architecture', repeatedFailure:true, migration:true, apiBoundary:true});
-  has(result.specialists,'factory-systems-architect');
+  has(result.specialists,'researcher');
   has(stage(result,'architecture').selectedPstackSkills,'architect','blast-radius','principle-attack-the-premise','principle-redesign-from-first-principles','principle-migrate-callers-then-delete-legacy-apis');
   assert.ok(stage(result,'verification'));
   assert.ok(!stage(result,'build'));
@@ -81,19 +81,19 @@ test('architecture challenge remains read-only by default; repeat failures chall
 
 test('performance routed from measurable work or motion risk; no automatic performance work for plain feature', () => {
   const result = routeTask({kind:'performance'});
-  assert.deepEqual(result.specialists,['factory-performance-engineer']);
+  assert.deepEqual(result.specialists,['perf-demon']);
   has(stage(result,'performance').selectedPstackSkills,'benchmark-checklist','principle-explain-the-number');
   assert.ok(!stage(result,'build'));
   const motion = routeTask({kind:'creative', motion:true});
-  has(motion.specialists,'factory-performance-engineer');
+  has(motion.specialists,'perf-demon');
   has(motion.references,'core/creative/motion-design.md','core/engineering/performance.md');
   assert.ok(motion.stages.indexOf(stage(motion,'performance'))>motion.stages.indexOf(stage(motion,'build')));
-  assert.ok(!routeTask({kind:'feature'}).specialists.includes('factory-performance-engineer'));
+  assert.ok(!routeTask({kind:'feature'}).specialists.includes('perf-demon'));
 });
 
 test('learning needs verified evidence and never automatically activates policy',()=>{
   const result=routeTask({kind:'bug',learning:true});
-  assert.equal(result.stages.at(-1).agent,'factory-gardener');
+  assert.equal(result.stages.at(-1).agent,'jenny');
   has(stage(result,'learning').selectedPstackSkills,'reflect','correct','principle-encode-lessons-in-structure');
   assert.match(stage(result,'learning').gate,/verified-evidence-only; proposal-not-activation/);
   assert.ok(!stage(routeTask({kind:'learning'}),'build'));

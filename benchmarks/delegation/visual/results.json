@@ -1,0 +1,77 @@
+[
+  {
+    "viewport": 1280,
+    "documentWidth": 1280,
+    "cards": [
+      {
+        "x": 144,
+        "y": 195,
+        "width": 320,
+        "height": 143
+      },
+      {
+        "x": 480,
+        "y": 195,
+        "width": 320,
+        "height": 143
+      },
+      {
+        "x": 816,
+        "y": 195,
+        "width": 320,
+        "height": 143
+      }
+    ],
+    "title": "Build overview"
+  },
+  {
+    "viewport": 390,
+    "documentWidth": 390,
+    "cards": [
+      {
+        "x": 16,
+        "y": 161,
+        "width": 358,
+        "height": 143
+      },
+      {
+        "x": 16,
+        "y": 320,
+        "width": 358,
+        "height": 143
+      },
+      {
+        "x": 16,
+        "y": 479,
+        "width": 358,
+        "height": 143
+      }
+    ],
+    "title": "Build overview"
+  },
+  {
+    "viewport": 320,
+    "documentWidth": 320,
+    "cards": [
+      {
+        "x": 16,
+        "y": 161,
+        "width": 288,
+        "height": 143
+      },
+      {
+        "x": 16,
+        "y": 320,
+        "width": 288,
+        "height": 143
+      },
+      {
+        "x": 16,
+        "y": 479,
+        "width": 288,
+        "height": 143
+      }
+    ],
+    "title": "Build overview"
+  }
+]

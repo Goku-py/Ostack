@@ -1,0 +1,136 @@
+{
+  "workload": "24 independent PBKDF2-SHA256 operations, 15000 iterations each, repeated for validation. Synchronous CPU work in Node main thread.",
+  "samples": [
+    {
+      "limit": 1,
+      "ms": 166.488,
+      "peak": 1,
+      "completed": 24
+    },
+    {
+      "limit": 4,
+      "ms": 170.434,
+      "peak": 1,
+      "completed": 24
+    },
+    {
+      "limit": 8,
+      "ms": 166.063,
+      "peak": 1,
+      "completed": 24
+    },
+    {
+      "limit": 8,
+      "ms": 201.095,
+      "peak": 1,
+      "completed": 24
+    },
+    {
+      "limit": 4,
+      "ms": 201.177,
+      "peak": 1,
+      "completed": 24
+    },
+    {
+      "limit": 1,
+      "ms": 199.51,
+      "peak": 1,
+      "completed": 24
+    },
+    {
+      "limit": 1,
+      "ms": 198.417,
+      "peak": 1,
+      "completed": 24
+    },
+    {
+      "limit": 4,
+      "ms": 199.53,
+      "peak": 1,
+      "completed": 24
+    },
+    {
+      "limit": 8,
+      "ms": 179.242,
+      "peak": 1,
+      "completed": 24
+    },
+    {
+      "limit": 8,
+      "ms": 165.571,
+      "peak": 1,
+      "completed": 24
+    },
+    {
+      "limit": 4,
+      "ms": 167.323,
+      "peak": 1,
+      "completed": 24
+    },
+    {
+      "limit": 1,
+      "ms": 148.305,
+      "peak": 1,
+      "completed": 24
+    },
+    {
+      "limit": 1,
+      "ms": 146.476,
+      "peak": 1,
+      "completed": 24
+    },
+    {
+      "limit": 4,
+      "ms": 146.42,
+      "peak": 1,
+      "completed": 24
+    },
+    {
+      "limit": 8,
+      "ms": 147.138,
+      "peak": 1,
+      "completed": 24
+    }
+  ],
+  "summary": [
+    {
+      "limit": 1,
+      "medianMs": 166.488,
+      "minMs": 146.476,
+      "maxMs": 199.51,
+      "peaks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "limit": 4,
+      "medianMs": 170.434,
+      "minMs": 146.42,
+      "maxMs": 201.177,
+      "peaks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "limit": 8,
+      "medianMs": 166.063,
+      "minMs": 147.138,
+      "maxMs": 201.095,
+      "peaks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

@@ -5,7 +5,8 @@
   "scripts": {
     "test": "node --test tests/engine/*.test.mjs tests/v02/*.test.mjs tests/v03/*.test.mjs tests/factory/*.test.mjs adapters/opencode/check.test.mjs adapters/opencode/team.test.mjs adapters/opencode/routing.test.mjs adapters/codex/history.test.mjs delegation/*.test.mjs",
     "check:codex": "node adapters/codex/check.mjs",
-    "check:opencode": "node adapters/opencode/check.mjs"
+    "check:opencode": "node adapters/opencode/check.mjs",
+    "benchmark:delegation": "node benchmarks/delegation/run.mjs"
   },
   "files": [
     "AGENTS.md",

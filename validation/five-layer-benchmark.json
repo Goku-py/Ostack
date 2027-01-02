@@ -1,0 +1,86 @@
+{
+  "scope": "local synthetic callbacks",
+  "node": "v26.15.1",
+  "modelInvocations": 0,
+  "nativeAgents": 0,
+  "costMeasured": false,
+  "browserVerification": "NOT_RUN",
+  "results": [
+    {
+      "name": "dispatch-200-task-dag",
+      "status": "PASS",
+      "elapsedMs": 3597.973,
+      "metrics": {
+        "tasks": 200,
+        "layeredDepth": 10,
+        "runs": [
+          {
+            "topology": "layered",
+            "maxConcurrent": 1,
+            "dispatches": 200,
+            "observedPeak": 1,
+            "schedulerPeak": 1,
+            "elapsedMs": 1071.413
+          },
+          {
+            "topology": "layered",
+            "maxConcurrent": 4,
+            "dispatches": 200,
+            "observedPeak": 4,
+            "schedulerPeak": 4,
+            "elapsedMs": 924.315
+          },
+          {
+            "topology": "layered",
+            "maxConcurrent": 16,
+            "dispatches": 200,
+            "observedPeak": 16,
+            "schedulerPeak": 16,
+            "elapsedMs": 910.854
+          },
+          {
+            "topology": "wide",
+            "maxConcurrent": 200,
+            "dispatches": 200,
+            "observedPeak": 200,
+            "schedulerPeak": 200,
+            "elapsedMs": 689.903
+          }
+        ]
+      }
+    },
+    {
+      "name": "review-triage",
+      "status": "PASS",
+      "elapsedMs": 7.634,
+      "metrics": {
+        "pullRequests": 200,
+        "decisions": {
+          "READY_FOR_LANDING_QUEUE": 40,
+          "WAIT": 40,
+          "REPAIR": 40,
+          "INVESTIGATE": 40,
+          "HUMAN_REVIEW": 40
+        }
+      }
+    },
+    {
+      "name": "batch-split",
+      "status": "PASS",
+      "elapsedMs": 1.653,
+      "metrics": {
+        "candidates": 3,
+        "statuses": [
+          "ACCEPTED",
+          "REJECTED",
+          "ACCEPTED"
+        ],
+        "checks": 6,
+        "interactionStatuses": [
+          "ACCEPTED",
+          "REJECTED"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "browser": "Chrome/159.0.8154.113",
+  "method": "Targeted DOM, Chromium accessibility tree, keyboard focus and solid-color contrast checks; not a full WCAG audit",
+  "fixtures": {
+    "broken": {
+      "checks": {
+        "language": false,
+        "title": false,
+        "imageAlt": false,
+        "namedTextbox": false,
+        "namedButton": false,
+        "normalTextContrast": false
+      },
+      "passed": 0,
+      "total": 6,
+      "contrast": 2.323,
+      "controls": [
+        {
+          "role": "textbox",
+          "name": ""
+        },
+        {
+          "role": "button",
+          "name": ""
+        }
+      ],
+      "tabFocus": [
+        "INPUT",
+        "BUTTON"
+      ]
+    },
+    "fixed": {
+      "checks": {
+        "language": true,
+        "title": true,
+        "imageAlt": true,
+        "namedTextbox": true,
+        "namedButton": true,
+        "normalTextContrast": true
+      },
+      "passed": 6,
+      "total": 6,
+      "contrast": 7.005,
+      "controls": [
+        {
+          "role": "textbox",
+          "name": "Task name"
+        },
+        {
+          "role": "button",
+          "name": "Add task"
+        }
+      ],
+      "tabFocus": [
+        "INPUT",
+        "BUTTON"
+      ]
+    }
+  }
+}

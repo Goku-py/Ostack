@@ -1,7 +1,7 @@
 {
   "algorithm": "SHA256 of UTF-8 sorted path TAB sha256 LF",
   "exclusion": "PUBLIC-MANIFEST.json excludes itself",
-  "revision": "2418259e8173624b653f7cbab204a45a7810ce67f97e196c2d2cd68ae396a1f0",
+  "revision": "434a33836ed24265bf405be8faff8818fe55a013d8985d1fe7d8db23101c60da",
   "entries": [
     {
       "path": ".github/workflows/qualification.yml",
@@ -12,40 +12,76 @@
       "sha256": "948ca90ea04afadaf8454b2f945bded30c9ce40bbcd5c3c74d01050bf5d80cee"
     },
     {
-      "path": ".opencode/agents/factory-builder.md",
-      "sha256": "2665d42e0075be7edeb52850ed2c896d47173d4dacf0d9be8668deeef8b4274b"
+      "path": ".opencode/agents/backlog.md",
+      "sha256": "d77e95a36a608c90243d88677f761736b2021bd739375e7a7b1bf471cc7a2752"
     },
     {
-      "path": ".opencode/agents/factory-design-engineer.md",
-      "sha256": "8a2eee32691abc0d5c23ddd89bc3e79cb29fc0d6b05926fe342d6cd7080faa14"
+      "path": ".opencode/agents/baltata.md",
+      "sha256": "fb3adde99c22fe87861e04adff525652cb33e9f3cb3a7c87c16808daec3756b3"
     },
     {
-      "path": ".opencode/agents/factory-gardener.md",
-      "sha256": "ab3419b1026881b915bad4d31faeca88409abbd7706bc27373fe6536421bb92f"
+      "path": ".opencode/agents/craig.md",
+      "sha256": "184382f8a1f4a1602557d6240e2ad1a69eda2ef912fc6831079ea4622bf5efb6"
     },
     {
-      "path": ".opencode/agents/factory-performance-engineer.md",
-      "sha256": "8ef2a49d5331bdf24edde7e95c796814ae66b2b4adc8ab8d2f5fcbf70940d4c2"
+      "path": ".opencode/agents/engineering-manager.md",
+      "sha256": "39e2c0b653755488845e0602e71ae2c1332dd6704af857dad4770e74eb01cb16"
     },
     {
-      "path": ".opencode/agents/factory-research-engineer.md",
-      "sha256": "d5044f062ae199b5fbf367a099c8ee8e26706de5fbbaf6cb39fe1a6903826a71"
+      "path": ".opencode/agents/executor.md",
+      "sha256": "2fe7f79926cb78a701ffd0741d5bcb8a8ef36c1d51627c0a91d68483ce4656ed"
     },
     {
-      "path": ".opencode/agents/factory-systems-architect.md",
-      "sha256": "d3468918684251fca811973ab7b715faa502d74e9ef1d0592ae14fb81aa2d6a3"
+      "path": ".opencode/agents/factory-reviewer.md",
+      "sha256": "9f19ddeec37c4666b0b4e1f86bfa350ca552870784c7bbcf47de51fe3cca7cbb"
     },
     {
-      "path": ".opencode/agents/factory-verifier.md",
-      "sha256": "5712d04fa0b3f139e3c243d26ad8080b2c73801533db2f679d74a929665341df"
+      "path": ".opencode/agents/factory-worker.md",
+      "sha256": "e686c40466c2827d0a7616f98a199156f970b3872e59b2d894c8053f40ca4b2c"
     },
     {
-      "path": ".opencode/agents/lead.md",
-      "sha256": "1ff039b4eff2bddc1ffe28729fc3bcca018f4140a8e26f7a6bcc595f9bebd91d"
+      "path": ".opencode/agents/formalizer.md",
+      "sha256": "8d172f5bd2a9058800ddeaaf74fb041e019adb78dc3095267de9ad9c9710b39d"
+    },
+    {
+      "path": ".opencode/agents/hogan.md",
+      "sha256": "d8513474ef0d10b642e55359d1c6e76bef198d51307c6a60389108ebd2b2855b"
+    },
+    {
+      "path": ".opencode/agents/jenny.md",
+      "sha256": "1a908988cb18783ddde21e4c5d36a66e5192ad8d4234fb279a7d672b145e3a6d"
+    },
+    {
+      "path": ".opencode/agents/lander.md",
+      "sha256": "ebaa67977460a89ab9bace1e297ec532dfc8d56310e4a99938c2e7d41919b90c"
+    },
+    {
+      "path": ".opencode/agents/perf-demon.md",
+      "sha256": "293738d7cae11b60df8506401325b51ccc6c4daaa1459e5160b7de8a01408bd4"
+    },
+    {
+      "path": ".opencode/agents/quill.md",
+      "sha256": "b0c90b6662faa9810422fe0528f24adc005149156489209f987a73abd5cec4d4"
+    },
+    {
+      "path": ".opencode/agents/research.md",
+      "sha256": "9aa81720da94d6709d38b616b5de8e17c45d477a61ed229169b678a492526576"
+    },
+    {
+      "path": ".opencode/agents/researcher.md",
+      "sha256": "30db9944d39a6ba0f452d100db0302e853d80c2599f237b8ae4beb494d6cddc2"
+    },
+    {
+      "path": ".opencode/agents/shaoruru.md",
+      "sha256": "ff7fd0a14f91641c26302589dd7a714519a54b357055b7f435c45bef67790651"
+    },
+    {
+      "path": ".opencode/agents/tech-demos.md",
+      "sha256": "55afda333c3aa33576f018ab52acd0ce40aab7116a9b778ac0405a9bcb339c2a"
     },
     {
       "path": ".opencode/commands/factory.md",
-      "sha256": "9de8630cedfea6cda2345f7001ef5b50cebe9f0794f04481daa7363eb329a5af"
+      "sha256": "107c227f3dadc3d45c2bc69b40f99eba38065d90b090d8d094026cb678ce73d6"
     },
     {
       "path": ".opencode/skills/factory-build/SKILL.md",
@@ -116,12 +152,16 @@
       "sha256": "dff744385ed2435036ae255a04bee2ae8445c9c25c54b2a20377b3cf4069da7b"
     },
     {
+      "path": ".opencode/skills/ostack-factory/SKILL.md",
+      "sha256": "a62f14bb24aafe462cffcd6d231fc2881019441f2bd386864e1ec1b5d86ba59a"
+    },
+    {
       "path": "AGENTS.md",
-      "sha256": "b5e4db6ec01c1657f0252fe4a9537bf303aa502bf06149e48d76e331c244b65d"
+      "sha256": "5196ec455a37df5ff046ef428919b903e210afc8f79a94227d7b3085686b95b4"
     },
     {
       "path": "FACTORY.md",
-      "sha256": "22407665ae20dd4d8695612c0733679515bc443fd4987bdd73933a8dda27fa55"
+      "sha256": "1eaf80860b36f247e49ade743bdc4a9eb240a31ada503a2512b626eabfe847c3"
     },
     {
       "path": "LICENSE",
@@ -129,7 +169,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "ce8dcce213f3b4238da6ba1faece02843b0e5afa0aacb6f82bbde27fb62b98a8"
+      "sha256": "a87f2ede0b53633aa33df34af32cb778a32c7a4c3eeb7c7824e128eb17324021"
     },
     {
       "path": "adapters/claude-code/README.md",
@@ -177,15 +217,47 @@
     },
     {
       "path": "adapters/opencode/capabilities.json",
-      "sha256": "6275d10e1e33bcdeb90b40b68d43b2682bf2e8e6e696a2d431a15576c5bdc04f"
+      "sha256": "fe0a98b299af6d22f547b768933160070e6049bf6c3ecce7217342496c611995"
     },
     {
       "path": "adapters/opencode/check.mjs",
-      "sha256": "b745cc0844f9c6bdc68cb153a81b7ba68d95c2d8c60e3f8d274cf1ad81fe232e"
+      "sha256": "a4cd5a1d52d41728dc7dfc13f1b0153d1fc84db111d7a3b4abb7804006816169"
     },
     {
       "path": "adapters/opencode/check.test.mjs",
-      "sha256": "c1f7f012e2c2ad6e57211ec3a6eefc297a8a6d3060c35c1eeb5e89544b9cbf38"
+      "sha256": "59858d34f4113b8e3355561ae3571b66bc000efb7ce1b4dc57af1e0ac32723fd"
+    },
+    {
+      "path": "adapters/opencode/legacy-agents/factory-builder.md",
+      "sha256": "2665d42e0075be7edeb52850ed2c896d47173d4dacf0d9be8668deeef8b4274b"
+    },
+    {
+      "path": "adapters/opencode/legacy-agents/factory-design-engineer.md",
+      "sha256": "8a2eee32691abc0d5c23ddd89bc3e79cb29fc0d6b05926fe342d6cd7080faa14"
+    },
+    {
+      "path": "adapters/opencode/legacy-agents/factory-gardener.md",
+      "sha256": "ab3419b1026881b915bad4d31faeca88409abbd7706bc27373fe6536421bb92f"
+    },
+    {
+      "path": "adapters/opencode/legacy-agents/factory-performance-engineer.md",
+      "sha256": "8ef2a49d5331bdf24edde7e95c796814ae66b2b4adc8ab8d2f5fcbf70940d4c2"
+    },
+    {
+      "path": "adapters/opencode/legacy-agents/factory-research-engineer.md",
+      "sha256": "d5044f062ae199b5fbf367a099c8ee8e26706de5fbbaf6cb39fe1a6903826a71"
+    },
+    {
+      "path": "adapters/opencode/legacy-agents/factory-systems-architect.md",
+      "sha256": "d3468918684251fca811973ab7b715faa502d74e9ef1d0592ae14fb81aa2d6a3"
+    },
+    {
+      "path": "adapters/opencode/legacy-agents/factory-verifier.md",
+      "sha256": "5712d04fa0b3f139e3c243d26ad8080b2c73801533db2f679d74a929665341df"
+    },
+    {
+      "path": "adapters/opencode/legacy-agents/lead.md",
+      "sha256": "1ff039b4eff2bddc1ffe28729fc3bcca018f4140a8e26f7a6bcc595f9bebd91d"
     },
     {
       "path": "adapters/opencode/native-fixture.mjs",
@@ -201,11 +273,11 @@
     },
     {
       "path": "adapters/opencode/routing.mjs",
-      "sha256": "936decc47682bc365be74e45df5386cbc513e99fd810ac7e38a38d51a779f120"
+      "sha256": "b8e82edca2f7734204943db8d13d2f1aafc8eb9dc1a02d98db9f96c2195aa828"
     },
     {
       "path": "adapters/opencode/routing.test.mjs",
-      "sha256": "3a4eb5345eea72edaa580acec5104d70e631281eab4ff0180c901ae6add779e8"
+      "sha256": "008d21a0b2bad5e4101bc4d0218dec4a20ed4676b1846d93ec0ed91065075d37"
     },
     {
       "path": "adapters/opencode/team.mjs",
@@ -226,6 +298,70 @@
     {
       "path": "adapters/v03/normalize.mjs",
       "sha256": "df0c8812866196c870a1702d45eb66a680571536e15058f86c0bbfe3fbef4e46"
+    },
+    {
+      "path": "benchmarks/delegation/accessibility/broken.html",
+      "sha256": "77e5dd5b046e31159bb23fac7bd0adfd65f4773a082b0846c6577a1c8de3d759"
+    },
+    {
+      "path": "benchmarks/delegation/accessibility/fixed.html",
+      "sha256": "c891a3945e1b1eb297f21b7c835b204000dcfab658ccf093677600a14e9a82c0"
+    },
+    {
+      "path": "benchmarks/delegation/accessibility/results.json",
+      "sha256": "1701d2e04f16bba74993d68d85c10fdbbddfbd99f7c70980bc3e2397ea2f8447"
+    },
+    {
+      "path": "benchmarks/delegation/accessibility/run.mjs",
+      "sha256": "5df6f4a3fbafca233a0c8de18aa7371805945c2c5c6af963c5f7c1edc63c6c0b"
+    },
+    {
+      "path": "benchmarks/delegation/performance/benchmark.mjs",
+      "sha256": "a427c5875af2af7f516abf19d018ea8df09a1d6f6005cd32f5f9b20da4b6423f"
+    },
+    {
+      "path": "benchmarks/delegation/performance/cpu-benchmark.mjs",
+      "sha256": "3fabd815c0346a9241f8123c876759284658d34896b067e4826d77a20510202d"
+    },
+    {
+      "path": "benchmarks/delegation/performance/cpu-results.json",
+      "sha256": "70cf692703236e89e9a801c09dc5e9e529608db855e245f68f31c512375415f5"
+    },
+    {
+      "path": "benchmarks/delegation/performance/results.json",
+      "sha256": "53e1abcadba6e1c9da20dd12a6af37d52da437f9549ccc6c566994b78a458942"
+    },
+    {
+      "path": "benchmarks/delegation/run.mjs",
+      "sha256": "47ae86b21593eeb52b5e537843c07c096d2e5443062284c6585f3e1098520776"
+    },
+    {
+      "path": "benchmarks/delegation/visual/check.mjs",
+      "sha256": "f995ec26f01ff73dd1ce9e1a80b25b570224f40725765adf608a94eaad44d57e"
+    },
+    {
+      "path": "benchmarks/delegation/visual/index.html",
+      "sha256": "94eb23271d9f298f26ffd0d2ee4f89ea0bea928b66225fd281b0a2dd5649e68d"
+    },
+    {
+      "path": "benchmarks/delegation/visual/results.json",
+      "sha256": "27d460efd81ed184a9c289ecc708d020bf9b85d8e25e169f1faa4024b15f8750"
+    },
+    {
+      "path": "benchmarks/delegation/visual/viewport-1280.png",
+      "sha256": "63c132b17e809684d99b01fad5fa4ba475d8b2f09748682ebfa71ff7364fe6b2"
+    },
+    {
+      "path": "benchmarks/delegation/visual/viewport-320.png",
+      "sha256": "9ded187c5f088f2673de84e74f43c85eb66f3a81c78286b0f844014dcc67e716"
+    },
+    {
+      "path": "benchmarks/delegation/visual/viewport-390.png",
+      "sha256": "49c111eead9ac49c8050a8e87a44b7d87a5baa339677f8c51880b806027dab8c"
+    },
+    {
+      "path": "benchmarks/five-layer.mjs",
+      "sha256": "5670593d6e1598f8a6edfcd028f4eebc0622891b16a5383aa26f471f10852c08"
     },
     {
       "path": "benchmarks/verified-delivery.mjs",
@@ -324,6 +460,10 @@
       "sha256": "6812566f70cb61e40552316beda837f6253ae555bde6d97942a92583e17dd682"
     },
     {
+      "path": "core/integration/batch.mjs",
+      "sha256": "522ed824f6289552380787354965da68ed30e8358ede54dfab86e43192d284bc"
+    },
+    {
       "path": "core/integration/queue.mjs",
       "sha256": "c444ce890eab65810316651b5ba813dcfd24b8e400a9b117bafd3e27649f1d25"
     },
@@ -338,6 +478,10 @@
     {
       "path": "core/policies/baseline.json",
       "sha256": "da01b739398e0029f7eadde59c209fe333e51665e52f6b5091c0f47a123391e6"
+    },
+    {
+      "path": "core/review/sweep.mjs",
+      "sha256": "d301c57efc4f3942675e37b5c98012dc497b850665650014482b3a946e99a584"
     },
     {
       "path": "core/roles/builder.md",
@@ -388,6 +532,10 @@
       "sha256": "7687d6aaaa14069803b197eccf4bbd5d2f14f01bf915593e79b405780a5a3eb0"
     },
     {
+      "path": "core/skills/project-context.md",
+      "sha256": "8e34da8545f8c46c4ee63be4eaccf782dc99bdd67914f05bf66f84d5519ba457"
+    },
+    {
       "path": "core/skills/understand.md",
       "sha256": "53ca6bbaa3872bc7d927db1638b3dce4353e73a9936fa168e86aef30e78fca08"
     },
@@ -429,11 +577,11 @@
     },
     {
       "path": "delegation/README.md",
-      "sha256": "f418d8a53ccc47608581e484c887ac383632b85b7d60059ccc952df10c5f7911"
+      "sha256": "1e40db652aaee060cb04fb62e2cded052cb9610f3dd99d4a1071cc014c92b7b9"
     },
     {
       "path": "delegation/contract.mjs",
-      "sha256": "ee733a979a3eb625f228c710c7d3bc975ff5f65d3996d57a05c82c0795969f9d"
+      "sha256": "990c215d35a5ec929c34d76b3e6fac7bd9fd84624f8abdebf1dd90fe5191d3a5"
     },
     {
       "path": "delegation/contract.test.mjs",
@@ -444,16 +592,24 @@
       "sha256": "f66b696048754a418b7a131fa75b975edb182e3ffd23eadcca058113b427e848"
     },
     {
+      "path": "delegation/run-plan.mjs",
+      "sha256": "bb354822731f3404ff5617fa65a9650aa3565da2d3c2bd23e4dc1be0fc5f3ece"
+    },
+    {
       "path": "delegation/validate-plan.mjs",
       "sha256": "cda6172cd882a2360c380079b346504d9a66435b92d90a62c10aebd1c8c97751"
     },
     {
       "path": "delegation/validate-plan.test.mjs",
-      "sha256": "8f3840df11292c987f8a208b283b11c15837d90044a67424efdd298f12521319"
+      "sha256": "df775a0a533a9244084eeef2c132b95405c249b586f5db99339ccab0826065a7"
     },
     {
       "path": "docs/architecture.md",
       "sha256": "5dbe489dd790fdf18bb6c8233f96e99457d42c464dd8981b6912c92b5fcee709"
+    },
+    {
+      "path": "docs/delegation-benchmarks.md",
+      "sha256": "387e1b2a37d07ac0534d7eb0560018165c129ce18d23a7fecc768b10c52a5274"
     },
     {
       "path": "docs/delegation-review.md",
@@ -464,12 +620,28 @@
       "sha256": "ec74e61e2ff056f957cf8344e3760d81e494a8d60acdd887d8cc016ed292c747"
     },
     {
+      "path": "docs/factory-reference-map.md",
+      "sha256": "0a8222930e613efc98de0881c1ac0dc5fa20d248d69144cbdd1545d80142e03e"
+    },
+    {
       "path": "docs/feature-verification.md",
       "sha256": "2f57bd1774696a395261be6b1fff4e054b88dbd4931fb17a507cdf89c06e1452"
     },
     {
+      "path": "docs/five-layer-factory.md",
+      "sha256": "f159e97aca7f9de9c5d1a98f141d7af6247d6c3e612df003f74c204c0ea78aa1"
+    },
+    {
+      "path": "docs/five-layer-validation.md",
+      "sha256": "24cf93351146baba1b31855bcc246ccc65ecafbacc4859ba8966f7e985548ada"
+    },
+    {
       "path": "docs/getting-started.md",
       "sha256": "8aed2ba9ae131485af27160903e865a76bd6acf3ba8449cbff7ed8535fb88981"
+    },
+    {
+      "path": "docs/host-dispatch.md",
+      "sha256": "54916900cf6cadb8e55fd7865892442b3eaf1d34b05d567eb5d41d07087ce251"
     },
     {
       "path": "docs/installation.md",
@@ -490,6 +662,10 @@
     {
       "path": "docs/repository-guide.md",
       "sha256": "6d3de5c265b1f8939e946528c682b6e50cbc9ab4ce636fc07791f50cd382d676"
+    },
+    {
+      "path": "docs/review-sweep.md",
+      "sha256": "e2541c313faf6aff57b82d7f943c667fc9aed024f68f0d22b45891e89f0f696b"
     },
     {
       "path": "docs/runtime-adoption.md",
@@ -528,6 +704,18 @@
       "sha256": "6a33d7b95cfa7ad05e6d948a45ce243880ab809eabbcaf25f63cc3d20da157d6"
     },
     {
+      "path": "factory-team/SKILL.md",
+      "sha256": "a62f14bb24aafe462cffcd6d231fc2881019441f2bd386864e1ec1b5d86ba59a"
+    },
+    {
+      "path": "factory-team/roster.mjs",
+      "sha256": "660380974945b44f13f708fa400d671f2a3a0fbca4eead777286d691952d93b1"
+    },
+    {
+      "path": "factory-team/team.json",
+      "sha256": "23eec0b6bcfd6f1724355e5b59e4b807e996898183280513bcd9051540227de1"
+    },
+    {
       "path": "install-ostack.py",
       "sha256": "fd1baa21b21de7a11f468f13158f4addc99619cd1c6788ba67f3c55cfe861289"
     },
@@ -537,11 +725,11 @@
     },
     {
       "path": "opencode.json",
-      "sha256": "755643f7633f1e87848cd48531212d50e452fe648dd23689dc08fc9b188e4b93"
+      "sha256": "85d887e2cb06913de15b5f44a677f6d08346c1fa58b04e9f5cb132045858b42d"
     },
     {
       "path": "package.json",
-      "sha256": "437c8a87527d632a714b8ef7077855a32be53b8a037fa292a9fbb7d8bf5c7b50"
+      "sha256": "fc11c743972238dbf5d367547168df5ac33a741e079d159a7f274b04a1904d7c"
     },
     {
       "path": "pilots/v11-installer/.github/workflows/installer.yml",
@@ -1040,6 +1228,10 @@
       "sha256": "f57c3c046baebdf96743d28e4a93deebd4c619d096fcbf884af9f0086c80cbad"
     },
     {
+      "path": "setup-factory.py",
+      "sha256": "6466ad2c8f134b52d4846154a30918a95e5673f1f3b107f62d0e9b82f2b5d5b0"
+    },
+    {
       "path": "templates/acceptance-record.md",
       "sha256": "7eea29c2becc11eb777e6dd2bcbc6fef57b8689f0ec53a4c0d893e7f155aa7a9"
     },
@@ -1062,6 +1254,18 @@
     {
       "path": "templates/project-brief.md",
       "sha256": "79abd7178197f95a749961c83aba52e41be54e38a4a9a3e8b33d1e6262784623"
+    },
+    {
+      "path": "templates/project-context/design-principles.md",
+      "sha256": "9e2345e62009ed585dd5a47fa5491692b2001d72cee81c0b8d6e7c3c3971c0c7"
+    },
+    {
+      "path": "templates/project-context/empirical-research.md",
+      "sha256": "d613d937fac6fedbad77d5352781c938f671926b6403622d68e4d92cfca60380"
+    },
+    {
+      "path": "templates/project-context/project-goals.md",
+      "sha256": "099b682c86e871c2038fb491001cb7cb92d2b74f2285a6341bb1cd18dade4a9a"
     },
     {
       "path": "templates/task-contract.md",
@@ -1096,8 +1300,16 @@
       "sha256": "bf441dbcfbf5b2a26a57acde7c011bee937511dd77d652bde138e32f96c387f1"
     },
     {
+      "path": "tests/factory/batch-queue.test.mjs",
+      "sha256": "d15451540d45e546197580bbdb051dbfb03bac59b7c090fcdcb41c753ef509f1"
+    },
+    {
       "path": "tests/factory/creative-discovery.test.mjs",
       "sha256": "c40fe3eeb44622dfbab6246b1a5f3edc5f8b1c3d23d094bd1cb7477fa10d4b92"
+    },
+    {
+      "path": "tests/factory/dispatch-runner.test.mjs",
+      "sha256": "72fce1aafc7c2c84a01c41ecfda46e4c6c9a30456adfa087332d8cd813c99221"
     },
     {
       "path": "tests/factory/feature-map.test.mjs",
@@ -1110,6 +1322,18 @@
     {
       "path": "tests/factory/mediation.test.mjs",
       "sha256": "88f035a6d17a290168008107ac6cae5822e098bec389583c3e60f2cdc1559a61"
+    },
+    {
+      "path": "tests/factory/named-team.test.mjs",
+      "sha256": "086963414896b173a060e5ee617907f0b93473c5465d5ea1425e4fd30ecf9c87"
+    },
+    {
+      "path": "tests/factory/review-sweep.test.mjs",
+      "sha256": "85fb48a30f6ce51d867d851f613b2f1989ac547b894e421b50c7af666249af11"
+    },
+    {
+      "path": "tests/installer-python/test_factory_setup.py",
+      "sha256": "e1387953e163b5d0a7e57a44efde291cd3bd53361e9f9212a564ed57855f44cd"
     },
     {
       "path": "tests/installer-python/test_install.py",
@@ -1156,6 +1380,10 @@
       "sha256": "15174fc3e0d16aaacdf08b418c8bbec4f51e6b1d69b438c1247d14f4ba0e46b2"
     },
     {
+      "path": "tools/build-factory-team.py",
+      "sha256": "60d55ae635a8ce830a8860b9dc320246df8e504a64516682741ae83a47d6a12a"
+    },
+    {
       "path": "tools/check-feature-verification.mjs",
       "sha256": "1af525ecb94da68685d38c9f3deb55701645a04d37078d34d4a8e58c635b4f79"
     },
@@ -1172,6 +1400,10 @@
       "sha256": "95bee8c2d4c22da19a5f928db9d0936f9db95138510145efe963f93d960f134a"
     },
     {
+      "path": "tools/review-sweep.mjs",
+      "sha256": "26b685c7409b70d4fd1ce36b65cc13505e0802662374ee6961ee55f93ec7537f"
+    },
+    {
       "path": "tools/support.mjs",
       "sha256": "2de7b87e0e16a959ed70ef2e2d8406662b63d6e6cae190fb67cb87027fb00c8a"
     },
@@ -1182,6 +1414,10 @@
     {
       "path": "tools/v02/telemetry.mjs",
       "sha256": "c8e433575bdd85331270fd3bfd7960f3a8b95ebf13bf4e5498230b403601b57a"
+    },
+    {
+      "path": "validation/five-layer-benchmark.json",
+      "sha256": "28de975ed0aba93e9d19472bf54929ff17df9f67d3cd103f4df585c743a39416"
     }
   ]
 }

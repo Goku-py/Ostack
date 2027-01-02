@@ -68,8 +68,8 @@ test('malformed input and unsupported paths fail closed', t => {
   assert.equal(JSON.parse(wrongDirectory.stderr).ok, false)
 })
 
-test('Lead permits the validator command and asks for arbitrary shell', () => {
-  const source = readFileSync(new URL('../.opencode/agents/lead.md', import.meta.url), 'utf8')
+test('archived Lead permits the validator command and asks for arbitrary shell', () => {
+  const source = readFileSync(new URL('../adapters/opencode/legacy-agents/lead.md', import.meta.url), 'utf8')
   const permissions = parseFrontmatter(source).attributes.permissions
   const allowed = 'node ../../../../delegation/validate-plan.mjs'
   assert.equal(effectiveEffect(permissions, 'shell', allowed), 'allow')

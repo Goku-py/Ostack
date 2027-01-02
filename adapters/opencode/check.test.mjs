@@ -196,7 +196,7 @@ test('frontmatter parser, skill wrappers and factory command are valid and mappe
   assert.match(critique, /keyboard/i)
 
   const command = parseFrontmatter(readFileSync(join(ROOT, '.opencode/commands/factory.md'), 'utf8'))
-  assert.equal(command.attributes.agent, 'lead')
+  assert.equal(command.attributes.agent, 'engineering-manager')
   assert.ok(command.attributes.description.length > 0)
   assert.ok(command.body.includes('$ARGUMENTS'))
 })
@@ -211,7 +211,7 @@ test('design and MCP documents have mapped references and resolvable local links
 test('agent instructions integrate the engineering priorities and role limits', () => {
   const files = ['lead', 'factory-builder', 'factory-verifier', 'factory-gardener']
   const agents = Object.fromEntries(files.map(name => [name,
-    readFileSync(join(ROOT, '.opencode/agents', name + '.md'), 'utf8')]))
+    readFileSync(join(ROOT, 'adapters/opencode/legacy-agents', name + '.md'), 'utf8')]))
   for (const name of files) {
     assert.ok(agents[name].includes('docs/engineering-principles.md'), name)
     assert.match(agents[name], /denial|denied/i, name)
@@ -232,7 +232,7 @@ test('agent instructions integrate the engineering priorities and role limits', 
 
 test('Director skill routing maps observable work to canonical OpenCode wrappers', () => {
   const operation = readFileSync(join(ROOT, 'core/workflows/operation.md'), 'utf8')
-  const director = readFileSync(join(ROOT, '.opencode/agents/lead.md'), 'utf8')
+  const director = readFileSync(join(ROOT, 'adapters/opencode/legacy-agents/lead.md'), 'utf8')
   assert.match(operation, /Load understand and investigate/)
   assert.match(operation, /Use plan to/)
   const routes = [
@@ -305,7 +305,7 @@ test('permission helpers apply last-match-wins and reject broken factory configu
   try {
     writeFileSync(join(dir, 'opencode.json'), JSON.stringify({default_agent:'factory-builder'}))
     assert.ok(validateDefaultAgent(dir).some(error => error.includes('default_agent must be')))
-    writeFileSync(join(dir, 'opencode.json'), JSON.stringify({default_agent:LEAD_AGENT_ID}))
+    writeFileSync(join(dir, 'opencode.json'), JSON.stringify({default_agent:'engineering-manager'}))
     assert.deepEqual(validateDefaultAgent(dir), [])
   } finally { rmSync(dir, {recursive:true,force:true}) }
 

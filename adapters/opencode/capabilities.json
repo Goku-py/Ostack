@@ -28,7 +28,7 @@
     "available": true,
     "classification": "PROCEDURAL",
     "boundary": "Task-scoped exclusive paths come from Director assignments and Builder cooperation; OpenCode edit permissions are role-level globs, not per-task reservations, and Builder can edit any non-protected path. Director inspects changed paths against the assignment.",
-    "evidence": ".opencode/agents/factory-builder.md; adapters/opencode/check.mjs; evidence/observations/opencode-native-20261229-01/builder/handover-stop.json",
+    "evidence": "adapters/opencode/legacy-agents/factory-builder.md; adapters/opencode/check.mjs; evidence/observations/opencode-native-20261229-01/builder/handover-stop.json",
     "fallback": "Serialize tasks, use separate approved plans for sequential edits and require independent human review"
   },
   {
@@ -36,7 +36,7 @@
     "available": true,
     "classification": "UNVERIFIED",
     "boundary": "Static factory-verifier rules deny product edits and allow only verifier evidence plus narrow shell checks; no fixture Verifier session or live Verifier product-write denial was observed. Tool rules do not confine allowed processes or OS access.",
-    "evidence": ".opencode/agents/factory-verifier.md; adapters/opencode/check.mjs; evidence/observations/opencode-native-20261229-01/builder/handover-stop.json",
+    "evidence": "adapters/opencode/legacy-agents/factory-verifier.md; adapters/opencode/check.mjs; evidence/observations/opencode-native-20261229-01/builder/handover-stop.json",
     "fallback": "Stop and block verification if any product write succeeds or a mandatory check is unavailable; require human review"
   },
   {
@@ -44,7 +44,7 @@
     "available": true,
     "classification": "UNVERIFIED",
     "boundary": "Static ordered shell permission rules deny unlisted commands; the incomplete fixture did not establish a completed live Verifier shell-allowlist probe. Pattern matching does not confine allowed commands, chained arguments or spawned processes.",
-    "evidence": ".opencode/agents/factory-verifier.md; adapters/opencode/check.test.mjs; evidence/observations/opencode-native-20261229-01/builder/handover-stop.json",
+    "evidence": "adapters/opencode/legacy-agents/factory-verifier.md; adapters/opencode/check.test.mjs; evidence/observations/opencode-native-20261229-01/builder/handover-stop.json",
     "fallback": "Deny the operation, stop, and require a trusted reviewer for commands outside the observed allowlist"
   },
   {
@@ -52,7 +52,7 @@
     "available": true,
     "classification": "UNVERIFIED",
     "boundary": "Fresh independent Verifier contexts are required procedurally, but the native fixture stopped before any Verifier round. No identity attestation, signed record or separate OS principal is established; sessions share host files and permissions.",
-    "evidence": "evidence/observations/opencode-native-20261229-01/builder/handover-stop.json; .opencode/agents/factory-verifier.md",
+    "evidence": "evidence/observations/opencode-native-20261229-01/builder/handover-stop.json; adapters/opencode/legacy-agents/factory-verifier.md",
     "fallback": "Obtain an independent human review before readiness"
   },
   {
@@ -68,7 +68,7 @@
     "available": false,
     "classification": "UNSUPPORTED",
     "boundary": "Project factory agents deny the browser tool and no rendered UI review is exercised by this adapter; creative wrappers require actual desktop/tablet/mobile renders or honest BLOCKED/SKIPPED with human review.",
-    "evidence": ".opencode/agents/factory-verifier.md; adapters/opencode/README.md; node adapters/opencode/check.mjs",
+    "evidence": "adapters/opencode/legacy-agents/factory-verifier.md; adapters/opencode/README.md; node adapters/opencode/check.mjs",
     "fallback": "Mark rendered criteria BLOCKED or SKIPPED and require human visual review"
   },
   {
@@ -84,7 +84,7 @@
     "available": false,
     "classification": "UNSUPPORTED",
     "boundary": "Child sessions share the host and repository; permission rules are tool-layer controls, and allowed shell commands can run trusted code with host access. No OS sandbox, container or separate user principal is used.",
-    "evidence": ".opencode/agents/factory-builder.md; adapters/opencode/check.mjs; evidence/observations/opencode-native-20261229-01/builder/handover-stop.json",
+    "evidence": "adapters/opencode/legacy-agents/factory-builder.md; adapters/opencode/check.mjs; evidence/observations/opencode-native-20261229-01/builder/handover-stop.json",
     "fallback": "Block workloads requiring OS isolation or untrusted code execution"
   },
   {
@@ -92,7 +92,7 @@
     "available": false,
     "classification": "UNSUPPORTED",
     "boundary": "webfetch, websearch and browser tools are denied at the tool layer for factory agents, but there is no network sandbox; model provider access and allowed shell commands can reach the network.",
-    "evidence": ".opencode/agents/lead.md; adapters/opencode/README.md",
+    "evidence": "adapters/opencode/legacy-agents/lead.md; adapters/opencode/README.md",
     "fallback": "Block workloads requiring network confinement or sensitive network operations"
   },
   {
@@ -124,7 +124,7 @@
     "available": false,
     "classification": "UNSUPPORTED",
     "boundary": "No merge, deploy or release executor exists in the factory or adapter; the workflow stops for a separate human acceptance decision.",
-    "evidence": "core/policies/baseline.json; adapters/opencode/README.md; .opencode/agents/lead.md",
+    "evidence": "core/policies/baseline.json; adapters/opencode/README.md; adapters/opencode/legacy-agents/lead.md",
     "fallback": "Perform any release as a separate human operation outside this baseline"
   }
 ]

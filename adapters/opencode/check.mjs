@@ -14,6 +14,7 @@ import {
 import { PSTACK_WRAPPERS } from './routing.mjs'
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+export const FACTORY_PRIMARY_ID = 'engineering-manager'
 
 export const SKILLS = {
   'factory-understand': 'understand',
@@ -127,7 +128,7 @@ export function parseFrontmatter(source) {
 }
 
 export function readAgentFiles(root = ROOT) {
-  const dir = join(root, '.opencode', 'agents')
+  const dir = join(root, 'adapters', 'opencode', 'legacy-agents')
   const result = []
   for (const file of readdirSync(dir).filter(name => name.endsWith('.md')).sort()) {
     const parsed = parseFrontmatter(readFileSync(join(dir, file), 'utf8'))
@@ -141,7 +142,7 @@ export function readAgentFiles(root = ROOT) {
       description: attributes.description,
       mode: attributes.mode,
       permissions: [...defaults, ...(attributes.permissions || [])],
-      source: '.opencode/agents/' + file
+      source: 'adapters/opencode/legacy-agents/' + file
     })
   }
   return result
@@ -355,11 +356,39 @@ export function validateAgentConfig(input) {
 export function validateDefaultAgent(root = ROOT) {
   try {
     const config = JSON.parse(readFileSync(join(root, 'opencode.json'), 'utf8'))
-    return config?.default_agent === LEAD_AGENT_ID ? [] :
-      [`opencode.json: default_agent must be ${LEAD_AGENT_ID}`]
+    return config?.default_agent === FACTORY_PRIMARY_ID ? [] :
+      [`opencode.json: default_agent must be ${FACTORY_PRIMARY_ID}`]
   } catch (error) {
     return ['opencode.json: ' + error.message]
   }
+}
+
+export function validateFactoryTeam(nativeAgents, root = ROOT) {
+  const errors = []
+  let roster
+  try { roster = JSON.parse(readFileSync(join(root, 'factory-team', 'team.json'), 'utf8')) }
+  catch (error) { return ['factory team: ' + error.message] }
+  if (!Array.isArray(roster) || !roster.length) return ['invalid factory team']
+  const ids = roster.map(a => a.id)
+  if (new Set(ids).size !== ids.length || !ids.includes(FACTORY_PRIMARY_ID)) return ['invalid factory team IDs']
+  const live = nativeAgents && new Map(nativeAgents.map(a => [a.id, a]))
+  for (const agent of roster) {
+    const file = join(root, '.opencode', 'agents', agent.id + '.md')
+    if (!existsSync(file)) { errors.push('missing factory agent ' + agent.id); continue }
+    const parsed = parseFrontmatter(readFileSync(file, 'utf8'))
+    const mode = agent.worker ? 'subagent' : 'all'
+    if (!parsed || parsed.attributes.name !== agent.id || parsed.attributes.mode !== mode) {
+      errors.push('invalid factory agent ' + agent.id); continue
+    }
+    if (['model', 'maxSteps', 'steps', 'temperature'].some(k => k in parsed.attributes))
+      errors.push(agent.id + ': model and usage settings must remain host-owned')
+    if (!agent.worker && effectiveEffect(parsed.attributes.permissions, 'subagent', 'factory-reviewer') !== 'allow')
+      errors.push(agent.id + ': cannot delegate to reviewer')
+    if (live && (!live.has(agent.id) || live.get(agent.id).mode !== mode))
+      errors.push(agent.id + ': missing or incorrect native mode')
+  }
+  if (live && !live.has(FACTORY_PRIMARY_ID)) errors.push('native primary missing')
+  return errors
 }
 
 export function validatePstackFiles(root = ROOT) {
@@ -422,10 +451,10 @@ export function validateSkillAndCommandFiles(root = ROOT) {
       errors.push('missing frontmatter in .opencode/commands/factory.md')
     } else {
       if (!text(parsed.attributes.description)) errors.push('factory command: missing description')
-      if (parsed.attributes.agent !== 'lead')
-        errors.push('factory command: agent must be lead')
+      if (parsed.attributes.agent !== FACTORY_PRIMARY_ID)
+        errors.push('factory command: agent must be ' + FACTORY_PRIMARY_ID)
       if (!parsed.body.includes('$ARGUMENTS')) errors.push('factory command: body must use $ARGUMENTS')
-      if (!parsed.body.includes('FACTORY.md')) errors.push('factory command: body must mention FACTORY.md')
+      if (!parsed.body.includes('ostack-factory')) errors.push('factory command: global skill reference missing')
     }
   }
   return [...errors, ...validatePstackFiles(root)]
@@ -612,7 +641,7 @@ export function runPreflight(root = ROOT) {
   const version = spawnSync(cli, ['--version'], { cwd: root, encoding: 'utf8', timeout: 30000, windowsHide: true })
   const agents = discoverAgents(root)
   const errors = [
-    ...validateAgentConfig(agents),
+    ...validateFactoryTeam(agents, root),
     ...validateAgentConfig(readAgentFiles(root)),
     ...validateDefaultAgent(root),
     ...validateSkillAndCommandFiles(root),
@@ -620,10 +649,11 @@ export function runPreflight(root = ROOT) {
     ...validateCapabilitiesFile(root),
     ...validateNormalizer()
   ]
+  const ids = new Set(JSON.parse(readFileSync(join(root, 'factory-team', 'team.json'), 'utf8')).map(a => a.id))
   return {
     cli,
     version: version.status === 0 ? String(version.stdout).trim() : 'UNVERIFIED',
-    agents: agents.filter(agent => String(agent.id).startsWith('factory-')),
+    agents: agents.filter(agent => ids.has(agent.id)),
     errors
   }
 }
